@@ -9,3 +9,8 @@ dist/
 release/
 __pycache__/
 .playwright-mcp/
+
+# Секреты: файлы окружения в git не кладём (2026-11-23, подготовка к переезду на шаблон)
+.env
+.env.*
+!.env.example
