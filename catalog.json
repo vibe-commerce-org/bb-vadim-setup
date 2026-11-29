@@ -9,7 +9,7 @@
     "folder": "bb-vadim-kit",
     "mirrors": []
   },
-  "checked": "bb 0.50.1 на macOS, сверено 29.11; Windows — bb 0.45.0; Linux-сервер — по документации",
+  "checked": "bb 0.50.1 на macOS, сверено 29.11; сервер bb в Docker на Linux — установка 30.11; Windows — bb 0.45.0",
   "guide": "https://github.com/vibe-commerce-org/bb-vadim-setup/blob/v0.7.0/GUIDE.md",
   "sections": [
     {

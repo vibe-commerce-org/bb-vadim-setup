@@ -199,8 +199,8 @@
   "files": [
     {
       "path": "AGENT-TASK.md",
-      "bytes": 29641,
-      "sha256": "fe7e01e619a6680a7a41a249269a7dd0c59555213afd95293ee246a0754c3a2d"
+      "bytes": 29729,
+      "sha256": "fed99430e9e9a711152bc980cc7e1fc2d4717ea5fa4b9315daa186e8b25b17f1"
     },
     {
       "path": "CHANGELOG.md",
@@ -209,8 +209,8 @@
     },
     {
       "path": "GUIDE.md",
-      "bytes": 145538,
-      "sha256": "76156a023e817d7fd0e1d7ba620b0055cadf7faea6579a32a7739ed8448bb574"
+      "bytes": 145744,
+      "sha256": "3c2dec3b29b87659f770ea9cc28214dcb4b8d91767d510e0401fe5793631c4d2"
     },
     {
       "path": "LICENSE",
@@ -224,8 +224,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13696,
-      "sha256": "7c7cb98713b4d2e54ddee7de14c2139e364e25b8358a5e76bb7c858533abba02"
+      "bytes": 13765,
+      "sha256": "3cec1f4dac38324d760dcbb4bf5ef626f6635056d1207789c7a5dc1061e927b4"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -234,8 +234,8 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 46345,
-      "sha256": "6a62887b73d63406beeb24e6d9b36c26179fbfcd5a665513e0c3f5919cc1294f"
+      "bytes": 46520,
+      "sha256": "9c3f639def687c5f7dddbb58ad04f7e414c3746120f4b3a9c89999221c0108b1"
     },
     {
       "path": "VERSION",
@@ -244,8 +244,8 @@
     },
     {
       "path": "catalog.json",
-      "bytes": 34402,
-      "sha256": "381e1dc23577bc279d5623e8268f7bdabb088475d4f06d33fdde3d7725775e93"
+      "bytes": 34415,
+      "sha256": "fe5173ce41f51c721935a1ac15c6b48be96df660e4908bbe2479135ab121d0f0"
     },
     {
       "path": "examples/README.md",
