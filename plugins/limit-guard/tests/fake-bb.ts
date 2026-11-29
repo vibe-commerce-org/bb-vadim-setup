@@ -113,8 +113,10 @@ export function createFakeBb(world: World, opts: { settings?: Record<string, unk
   let cli: { run(argv: string[], ctx: Record<string, unknown>): Promise<{ exitCode: number; stdout?: string; stderr?: string }> } | null = null;
   let agents: ((ctx: unknown) => { tools: unknown[]; skills: unknown[]; instructions?: string }) | null = null;
   let recheckCount = 0;
-  let rpcHandlers: Record<string, (input: unknown, context?: unknown) => unknown> | null = null;
-  let rpcContract: Record<string, { input: { "~standard": { validate(v: unknown): unknown } }; output: { "~standard": { validate(v: unknown): unknown } } }> | null = null;
+  // Several contracts per plugin, as in BB (the card's and the «Provider usage» source); methods are merged.
+  const rpcHandlers: Record<string, (input: unknown, context?: unknown) => unknown> = {};
+  const rpcContract: Record<string, { input: { "~standard": { validate(v: unknown): unknown } }; output: { "~standard": { validate(v: unknown): unknown } } }> = {};
+  const rpcOptions: Array<Record<string, unknown> | undefined> = [];
 
   const record = (path: string, args: unknown) => calls.push({ path, args: structuredClone(args) });
   const need = (id: string) => {
@@ -124,7 +126,15 @@ export function createFakeBb(world: World, opts: { settings?: Record<string, unk
   };
 
   const sdk = {
+    hosts: {
+      async list() {
+        return [{ id: "host_mac", name: "User’s MacBook Pro", type: "persistent", status: "connected" }];
+      },
+    },
     system: {
+      async config() {
+        return { primaryHostId: "host_mac" };
+      },
       /** The model catalog (Codex here; ids from bb 0.50, 20.11). */
       async executionOptions(args: { providerId?: string }) {
         record("system.executionOptions", { providerId: args.providerId });
@@ -292,9 +302,10 @@ export function createFakeBb(world: World, opts: { settings?: Record<string, unk
     },
     cli: { register: (registration: typeof cli) => void (cli = registration) },
     rpc: {
-      register: (contract: NonNullable<typeof rpcContract>, handlers: NonNullable<typeof rpcHandlers>) => {
-        rpcContract = contract;
-        rpcHandlers = handlers;
+      register: (contract: typeof rpcContract, handlers: typeof rpcHandlers, options?: Record<string, unknown>) => {
+        Object.assign(rpcContract, contract);
+        Object.assign(rpcHandlers, handlers);
+        rpcOptions.push(options);
       },
     },
     agents: { configure: (fn: typeof agents) => void (agents = fn) },
@@ -337,8 +348,8 @@ export function createFakeBb(world: World, opts: { settings?: Record<string, unk
       return await cli.run(argv, ctx);
     },
     async rpc(method: string, input: unknown = null) {
-      const handler = rpcHandlers?.[method];
-      const schemas = rpcContract?.[method];
+      const handler = rpcHandlers[method];
+      const schemas = rpcContract[method];
       if (handler === undefined || schemas === undefined) throw new Error(`no rpc method ${method}`);
       // Like BB at the wire: the input and the output both go through the contract's schemas.
       const inside = (await schemas.input["~standard"].validate(input)) as { issues?: unknown; value?: unknown };
@@ -361,6 +372,7 @@ export function createFakeBb(world: World, opts: { settings?: Record<string, unk
       for (const fn of disposers.reverse()) await fn();
     },
     services,
+    rpcOptions,
   };
 }
 

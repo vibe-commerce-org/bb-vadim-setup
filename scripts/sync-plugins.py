@@ -8,7 +8,8 @@
 Без --apply скрипт только показывает, что изменится.
 
 Правила:
-- не переносятся README.md плагина (в комплекте свои), PLUGIN_OVERVIEW.md, .gitignore,
+- не переносятся README.md и CHANGELOG.md плагина (в комплекте свои: README плагина и CHANGELOG.md
+  комплекта), PLUGIN_OVERVIEW.md, .gitignore,
   docs/, samples/, scratch/, .claude/; исключение — снимки интерфейса docs/screens/*.png
   (README и аудит рядом с ними остаются в источнике: в комплекте подписи — в README плагина,
   гайде и catalog.json);
@@ -35,7 +36,7 @@ OWN = ("markdown-view", "office-preview", "folder-links")
 NEW_OWN = ("russifier", "pult", "repo-tag", "artifacts", "composer-labels", "parakeet-voice", "limit-guard")
 PLUGINS = OWN + ("files-editor", "floating-terminal") + NEW_OWN
 KIT_ADDED = {"LICENSE", "package-lock.json"}
-EXCLUDED_TOP = {"README.md", "PLUGIN_OVERVIEW.md", ".gitignore"}
+EXCLUDED_TOP = {"README.md", "CHANGELOG.md", "PLUGIN_OVERVIEW.md", ".gitignore"}
 EXCLUDED_DIRS = {"docs", "samples", "scratch", ".claude", "node_modules", "dist"}
 SCREENS = "docs/screens/"
 # Файлы источника с личными данными автора (ID проекта и платёжного аккаунта, почта): в комплект не идут.

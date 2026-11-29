@@ -99,5 +99,5 @@ bb пропускает его в Automatic.
 Установка из Git (плагин без движка и модели — `setup.sh` запускается из клона):
 
 ```sh
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/parakeet-voice
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/parakeet-voice
 ```

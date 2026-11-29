@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "created": "2026-11-22",
+  "created": "2026-11-29",
   "name": "bb-vadim-kit",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "license": "MIT",
   "checked_environment": [
     {
@@ -199,18 +199,18 @@
   "files": [
     {
       "path": "AGENT-TASK.md",
-      "bytes": 23629,
-      "sha256": "48b0ca62c12379e4a5d00a6c9f0835c192db0323804e0980727e4c819fb59143"
+      "bytes": 28698,
+      "sha256": "2cb6dca233f616dc8edb39f641e1665ea7f80dc3eba9f193491d8e07c0b7569c"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 33285,
-      "sha256": "d049281a7f3394a2c488cdbb971368bd061a277ade2486cc0337fa92ad44427b"
+      "bytes": 36956,
+      "sha256": "6941c76d5d0da22f6332451e31b431693693a7d187d9467868067d8431a3eea4"
     },
     {
       "path": "GUIDE.md",
-      "bytes": 140977,
-      "sha256": "f766b5d39cc97c8c87bbea40faa3b1e548b72b09bbbd31db02e133b6b41aa1fb"
+      "bytes": 145247,
+      "sha256": "f88fb08092c7270bedfc294b82eefb8a3981f5795c29c089b01382f474fbd13e"
     },
     {
       "path": "LICENSE",
@@ -224,28 +224,28 @@
     },
     {
       "path": "README.md",
-      "bytes": 13668,
-      "sha256": "7a2db45b74d5770e94dc227474bde0df036748cd197558f11c84ea47f5feaab7"
+      "bytes": 13696,
+      "sha256": "7c7cb98713b4d2e54ddee7de14c2139e364e25b8358a5e76bb7c858533abba02"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 11710,
-      "sha256": "7a127d66d31325499f49ee6c94031d35f8b450dbc9bdec4e82cce40b18fe4238"
+      "bytes": 12132,
+      "sha256": "bee5767fe924c8bf4fb3a4f8c68b30d2e925bf6eb6e1edbf87788f360ac5fdf3"
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 41293,
-      "sha256": "527800e6d65d4d0ee657169eea5e5f8408dc88e0964e786effa07befb36ad18b"
+      "bytes": 45264,
+      "sha256": "c2b956f20cb728e83d76ff63a5de2969e616910f242e9e95801006955becaeaa"
     },
     {
       "path": "VERSION",
       "bytes": 6,
-      "sha256": "87b241b275c591694846560e9879f50c9da3150f854efdabd782c539772f3033"
+      "sha256": "967d9afb101346667166f2e76e81910bc190488d7d41d50ca0072e9d92f00e32"
     },
     {
       "path": "catalog.json",
-      "bytes": 32575,
-      "sha256": "148bd8572a72316d6dc7a074e4c76132ec291b3272958ceba6406e9cc06630f2"
+      "bytes": 34402,
+      "sha256": "381e1dc23577bc279d5623e8268f7bdabb088475d4f06d33fdde3d7725775e93"
     },
     {
       "path": "examples/README.md",
@@ -284,8 +284,8 @@
     },
     {
       "path": "plugins/README.md",
-      "bytes": 4899,
-      "sha256": "fc1237533f3fc1111e5cd1aa6327ad1f53a6f8b2855458fef712322c8320bc5a"
+      "bytes": 4966,
+      "sha256": "f39c6ecb98cb6903ab6c3dde18974a38404c678718759319c8dea8f3e0e1c474"
     },
     {
       "path": "plugins/artifacts/LICENSE",
@@ -295,7 +295,7 @@
     {
       "path": "plugins/artifacts/README.md",
       "bytes": 3657,
-      "sha256": "e194788510b7d45f9aae03db507a1828561af5ee605f68202e5ba4ebe36ee265"
+      "sha256": "36b3f0bec40d776838709d4ff9438e2e41bf90624f69ad5cf1584fd21f8270af"
     },
     {
       "path": "plugins/artifacts/app.tsx",
@@ -395,7 +395,7 @@
     {
       "path": "plugins/composer-labels/README.md",
       "bytes": 3145,
-      "sha256": "24c1fc7924e426dbd8b75df3f40b936a250b27644c78936608bcea91aa1b53b9"
+      "sha256": "e7df19e16349b757ea02f0cb14e7c03a542ff722b32887781ac36e8f59789741"
     },
     {
       "path": "plugins/composer-labels/app.css",
@@ -440,7 +440,7 @@
     {
       "path": "plugins/files-editor/README.md",
       "bytes": 4042,
-      "sha256": "1f339539c33bb33d7e1f927fc6a2d98b1e2e971800da92538580d5564ffa0312"
+      "sha256": "a89ada060bc9ff4f3e697255a9ca6de9b18c81b3adf7b9a2c6a4ac440fc5e198"
     },
     {
       "path": "plugins/files-editor/app.tsx",
@@ -924,8 +924,8 @@
     },
     {
       "path": "plugins/files-editor/package-lock.json",
-      "bytes": 276041,
-      "sha256": "d773c46f18143915cb3bdef2a08fce92fd7f3251c8411385efd4548c140cdd7c"
+      "bytes": 276006,
+      "sha256": "2f0529bd351304490c69e9da83c636edbec4c3543416e9757494415a49fbca8f"
     },
     {
       "path": "plugins/files-editor/package.json",
@@ -959,8 +959,8 @@
     },
     {
       "path": "plugins/files-editor/vendor/markdown-view.tgz",
-      "bytes": 44929,
-      "sha256": "de1c133aa8f1bfd137b3c72316321c9e495845d733374bd0aa6b6bbfc4a42a97"
+      "bytes": 44904,
+      "sha256": "deec5cc2e7c699f705b6977adc9442fbc169ecd588e5897a708ab2ef552d4ec5"
     },
     {
       "path": "plugins/files-editor/vendor/office-preview.tgz",
@@ -980,7 +980,7 @@
     {
       "path": "plugins/floating-terminal/README.md",
       "bytes": 4420,
-      "sha256": "c29e50c41054187242d3f21b628257a3df95d874c5f510db7e398bee0091e353"
+      "sha256": "9572d651a9eb9680acfa65f51d310f3b28645640d76812f40b9cc38de36e12b3"
     },
     {
       "path": "plugins/floating-terminal/app.tsx",
@@ -1305,7 +1305,7 @@
     {
       "path": "plugins/folder-links/README.md",
       "bytes": 2703,
-      "sha256": "c4d4a4d47988f32b895ad68b3588a93a85cbadcf5355060a387f48d4aee14336"
+      "sha256": "fac33cc7f33fb2b3239d05a400c247bf6852f2a82a4f486df19f68dc6b61c657"
     },
     {
       "path": "plugins/folder-links/app.tsx",
@@ -1315,12 +1315,12 @@
     {
       "path": "plugins/folder-links/package-lock.json",
       "bytes": 3934,
-      "sha256": "d2dd3e515469d17c750f8905a269d40635a943365d61a6d85f4c34ef716062e1"
+      "sha256": "1909ff0f9538515368b7ee6e3086130f53ca7e45ea4bc65b03820e4d45168a97"
     },
     {
       "path": "plugins/folder-links/package.json",
       "bytes": 923,
-      "sha256": "f45639d9372fa44f169728dde7f8437889f48c0dcbe70edb6760cd6168d736a9"
+      "sha256": "c6c7bd840c1e5fc2f4a222c747fd0fb8a05968304c6c8d57d7a30bd722f4ba7c"
     },
     {
       "path": "plugins/folder-links/rpc.ts",
@@ -1424,18 +1424,23 @@
     },
     {
       "path": "plugins/limit-guard/README.md",
-      "bytes": 8478,
-      "sha256": "0496aa42a8c9037eae348ff6539b6f6a08341ec5727032bbfd15cf5c75836443"
+      "bytes": 10772,
+      "sha256": "bb797f136d4a52307409124139771dbdf771ab8df8fc5a9d2ffbb8bf74de0991"
     },
     {
       "path": "plugins/limit-guard/app.css",
-      "bytes": 3356,
-      "sha256": "b7ba40e625df20565141c19ab542bb7c85e1242d43c6970fe1d0d60a36188464"
+      "bytes": 3754,
+      "sha256": "077754882c516c1602f74cb5ecd7919bac32520dd8a331baaae91d196ef10cce"
     },
     {
       "path": "plugins/limit-guard/app.tsx",
-      "bytes": 11558,
-      "sha256": "bce05a70b92aa0789a69fec976689833f1f1e04a85e26527ed333b9fbdf8cddc"
+      "bytes": 17320,
+      "sha256": "c68f651cdecb83088f5c7f67f95225bbfef87249c7c3c1d3013489f8b078fbe3"
+    },
+    {
+      "path": "plugins/limit-guard/lib/antigravity.ts",
+      "bytes": 12097,
+      "sha256": "ea41a287764c6d8b8a56dbe1527256c0b9d5e7f04710183550a18636c96f04dd"
     },
     {
       "path": "plugins/limit-guard/lib/budget.ts",
@@ -1444,8 +1449,8 @@
     },
     {
       "path": "plugins/limit-guard/lib/card.ts",
-      "bytes": 11283,
-      "sha256": "4cba5cf84324e2d78142494b1500b6ba123ae13c76616d43933bdf79ed399eca"
+      "bytes": 15312,
+      "sha256": "e18c4a404b3f75e772f62c1a1f7ee7f6a981b23805e4b320d6407f7a1265d942"
     },
     {
       "path": "plugins/limit-guard/lib/fallback.ts",
@@ -1454,8 +1459,18 @@
     },
     {
       "path": "plugins/limit-guard/lib/format.ts",
-      "bytes": 14535,
-      "sha256": "6310af8ac6cc1c5fa18b84a01d90631183ca6842ec62fada94c36465557e3c26"
+      "bytes": 14599,
+      "sha256": "9b16a168d92ef1149a124ae4a4bf924af671b899b84262e7b4b1edbee0a2098d"
+    },
+    {
+      "path": "plugins/limit-guard/lib/kimi-logo.ts",
+      "bytes": 1020,
+      "sha256": "7221c2706abe4517045bd6740948e11da8f066c74933ef5b366ab977064f9e75"
+    },
+    {
+      "path": "plugins/limit-guard/lib/kimi.ts",
+      "bytes": 10590,
+      "sha256": "c0d06186e992bfeca5ce22fd389d723953cf9e36faff6d353bf948af2876e4c5"
     },
     {
       "path": "plugins/limit-guard/lib/ledger.ts",
@@ -1495,22 +1510,27 @@
     {
       "path": "plugins/limit-guard/package-lock.json",
       "bytes": 6376,
-      "sha256": "abbab7fbb8275f8a1ace20a4757392966e43e7cfdbed4fea0ab9b17d7f818d6d"
+      "sha256": "ccc7bbdb7c95ab0b840ddbe7cc051c978e3e7c30ec1c76f486f5a70eb53d1899"
     },
     {
       "path": "plugins/limit-guard/package.json",
-      "bytes": 1856,
-      "sha256": "9320f962e8531d31203025ec2a5da10c5c37f23d859a3dcb44983bdbe7b69544"
+      "bytes": 2887,
+      "sha256": "6cbcd6012314c3ec105806a608245484fc55a1628ca6cd2998a192ea0f9f421c"
     },
     {
       "path": "plugins/limit-guard/rpc.ts",
-      "bytes": 4197,
-      "sha256": "bf4c103142d25297bb986e095ff1197befe0e6f49bd004d8d1ef2c4eadd385f4"
+      "bytes": 5592,
+      "sha256": "04a29c128915457455f56d15018d9bf3373e8f8130d65cda7f0388acaa144676"
     },
     {
       "path": "plugins/limit-guard/server.ts",
       "bytes": 2496,
       "sha256": "4de0948c7a40c9b83b7558b891ed683ecfc70c0c0357dda55e359272a1336759"
+    },
+    {
+      "path": "plugins/limit-guard/server/antigravity.ts",
+      "bytes": 14828,
+      "sha256": "2f639c8010b841f0485ec37a35bf4d3064c96c62ad921ac43d5b4e6d8a01395d"
     },
     {
       "path": "plugins/limit-guard/server/budget.ts",
@@ -1519,8 +1539,8 @@
     },
     {
       "path": "plugins/limit-guard/server/cli.ts",
-      "bytes": 17666,
-      "sha256": "89d2d27a612c6f814ed3195b570132930a52a577cea627f3493f0831eeab02c8"
+      "bytes": 20311,
+      "sha256": "f4d9810471ef96cf0acf6ad809060345e8f397d695683919c4ef809249747570"
     },
     {
       "path": "plugins/limit-guard/server/fallback.ts",
@@ -1531,6 +1551,11 @@
       "path": "plugins/limit-guard/server/guard.ts",
       "bytes": 66484,
       "sha256": "1b8b1a1057839dd1d8d293966368f67c265fa89da4e44a38d143323b87891acf"
+    },
+    {
+      "path": "plugins/limit-guard/server/kimi.ts",
+      "bytes": 14969,
+      "sha256": "dc5f40e56a2bdf694b77009d0e6b670075fb3dc933da80e7927db81ead1a9eef"
     },
     {
       "path": "plugins/limit-guard/server/ledger.ts",
@@ -1544,18 +1569,23 @@
     },
     {
       "path": "plugins/limit-guard/server/rpc.ts",
-      "bytes": 3695,
-      "sha256": "0bb9710e3d837cf70efbfbdcf9377d8035403e76f98b49a8bfb09fd5e808ddc6"
+      "bytes": 5074,
+      "sha256": "ada935d34accc7588ffcd8940aaabe2cc5bc785091ceb087c1c57c10c793a781"
     },
     {
       "path": "plugins/limit-guard/server/wire.ts",
-      "bytes": 5943,
-      "sha256": "b1e6519288d3dffed746e1511c0db3be2e1be7171ab7f21605ff0063d96c2478"
+      "bytes": 7883,
+      "sha256": "603691fb3be797d4aee94c1634a8558fff16bf2ab82a6394eb55d86acca349d2"
     },
     {
       "path": "plugins/limit-guard/setup/yandex-billing-viewer.md",
       "bytes": 1875,
       "sha256": "78d908976d087f62b60bdec2272435a3cb5b924d46da4bb7189a2c78b93623eb"
+    },
+    {
+      "path": "plugins/limit-guard/tests/antigravity.test.ts",
+      "bytes": 13711,
+      "sha256": "f5748bd7da3ee6ec8d14e7950f7808c45b6565ef8c5a96e156a4ad40b7a9a70c"
     },
     {
       "path": "plugins/limit-guard/tests/backend.test.ts",
@@ -1589,8 +1619,8 @@
     },
     {
       "path": "plugins/limit-guard/tests/fake-bb.ts",
-      "bytes": 17148,
-      "sha256": "be2650c447148f6540495eeb0fbe0dc85bbc09b4db05ab4ef252bb7bdc8d8679"
+      "bytes": 17634,
+      "sha256": "bb8bf56100075ce69ccfe2be850be0048cdc6ebc25bfd1baa651a36563eb37f9"
     },
     {
       "path": "plugins/limit-guard/tests/fallback-server.test.ts",
@@ -1609,8 +1639,13 @@
     },
     {
       "path": "plugins/limit-guard/tests/harness.ts",
-      "bytes": 2487,
-      "sha256": "c1f83142cf40b49b36ae536df16cd9fc3ee06becba821d3f0293fb206f8c7ebe"
+      "bytes": 3123,
+      "sha256": "311f7804944c24a7795123e5c0eacc785994ea1d973ec911171c40129a3f4518"
+    },
+    {
+      "path": "plugins/limit-guard/tests/kimi.test.ts",
+      "bytes": 17100,
+      "sha256": "d4b823ca99d1372e1c8d9342798245cc99fe6e240684203d1d746f943578f203"
     },
     {
       "path": "plugins/limit-guard/tests/lib.test.ts",
@@ -1640,7 +1675,7 @@
     {
       "path": "plugins/markdown-view/README.md",
       "bytes": 4540,
-      "sha256": "dae80df13056dc6097f5b4859a4a29b656aab398ea2a7554727188e5a4bc2489"
+      "sha256": "ec2300ceafc09f04a32ec13d0c280c1ab16664f4690f71bc2448b5c393ab4ba6"
     },
     {
       "path": "plugins/markdown-view/app.tsx",
@@ -1650,12 +1685,12 @@
     {
       "path": "plugins/markdown-view/package-lock.json",
       "bytes": 7922,
-      "sha256": "3084d0000cf2567843dbdf5ecb5c69f7bc18c19f13562320c31a14a5236f25eb"
+      "sha256": "3a85bf1f8b438effb810d7925f856be0a0e70592f349e0afed5c1030c9fcb0fe"
     },
     {
       "path": "plugins/markdown-view/package.json",
       "bytes": 1184,
-      "sha256": "734d51cbacc50983863e3c1aa36e8df6f35480b9a1aa591598825ba89ba4d0c1"
+      "sha256": "5244f4de353c5aea1cfe9429095371c20383f298681b821506bf805b0c2ecf2c"
     },
     {
       "path": "plugins/markdown-view/server.ts",
@@ -1845,7 +1880,7 @@
     {
       "path": "plugins/office-preview/README.md",
       "bytes": 1914,
-      "sha256": "7e59c41d32eec7c337bb89b25aba846e5c66c7632e467144ea0c65585ee76fcf"
+      "sha256": "a870222c88d6867b97b2052aa357bb792b91ebfbae8786efac85d22d1ba77ce1"
     },
     {
       "path": "plugins/office-preview/app.tsx",
@@ -1855,12 +1890,12 @@
     {
       "path": "plugins/office-preview/package-lock.json",
       "bytes": 49549,
-      "sha256": "3c20fffaea286944ee29fe884bf3b5c15ae4f74e2ae8d011d397b87fdbdbb2a8"
+      "sha256": "f52acf31d6f4a376dac90cd305a2b18f3909dc9daf0c9abeefe8bc2a4b67cddd"
     },
     {
       "path": "plugins/office-preview/package.json",
       "bytes": 1038,
-      "sha256": "fec7767a25a8eed840ae146dc31f0ed271abd44d4ad5f5aa523d3c49b125faca"
+      "sha256": "1b9e29d65bd58a7bc3fb851b31e267690d2b93110e9cbeaf6fe511f5f6e56a18"
     },
     {
       "path": "plugins/office-preview/server.ts",
@@ -2000,7 +2035,7 @@
     {
       "path": "plugins/parakeet-voice/README.md",
       "bytes": 8174,
-      "sha256": "f807751ab4141da091ddc67d5238146402d520f0929cb96d65e2abdb75eec28f"
+      "sha256": "bf1e3c5ff51d50a778d40b83537bed31f00c030d6977bfb549581acaa1073c8b"
     },
     {
       "path": "plugins/parakeet-voice/build-prebuilt.sh",
@@ -2090,7 +2125,7 @@
     {
       "path": "plugins/pult/README.md",
       "bytes": 7516,
-      "sha256": "285415727856d45bbfc51229f585d17c8907b321b4b4bbde779e0f21b0680592"
+      "sha256": "a09516f2628e219fb397ca39e432378717b4c7b867df71733c58619ab529bd62"
     },
     {
       "path": "plugins/pult/app.tsx",
@@ -2455,7 +2490,7 @@
     {
       "path": "plugins/repo-tag/README.md",
       "bytes": 1828,
-      "sha256": "b698508b66dc3bde2781863616c21ed676186be75f9c27cf9628290f3aa0302d"
+      "sha256": "4bbf7459e082cf7849d18a9f258f101b305a7908d471f0cc3b499cdbd57b0ca9"
     },
     {
       "path": "plugins/repo-tag/app.css",
@@ -2535,7 +2570,7 @@
     {
       "path": "plugins/russifier/README.md",
       "bytes": 2909,
-      "sha256": "609e70ae9c415ffd15baf7a6a28f6f181de1610cbb3bef7e6d6442c4dec76587"
+      "sha256": "68ac684858ee20603ae6d857d2f7da2a0ecc5c82965d901b130b6b0e76a26fdb"
     },
     {
       "path": "plugins/russifier/app.tsx",

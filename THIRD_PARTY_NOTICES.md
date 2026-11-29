@@ -1,6 +1,6 @@
 # Сторонние компоненты и лицензии
 
-Last Updated: 2026-10-21
+Last Updated: 2026-11-29
 
 Собственные материалы комплекта распространяются по [MIT](LICENSE). Лицензия
 комплекта не меняет условий сторонних компонентов ниже: для них действуют их
@@ -13,6 +13,7 @@ Last Updated: 2026-10-21
 | `theme/atom-one_vibecom/one-dark.json` | Atom One Dark для VS Code, [akamud/vscode-theme-onedark](https://github.com/akamud/vscode-theme-onedark) 2.3.0, © 2015 Mahmoud Ali | MIT, полный текст — [`theme/atom-one_vibecom/LICENSE-One-Dark.txt`](theme/atom-one_vibecom/LICENSE-One-Dark.txt) |
 | `theme/atom-one_vibecom/theme.css` | Собственный CSS. Цвета тёмного режима — из Atom One Dark (выше); светлого — из Atom One Light ([atom/atom](https://github.com/atom/atom), MIT); терминала — из [One Half](https://github.com/sonph/onehalf) (MIT) | MIT (комплект) |
 | `plugins/files-editor/` (Explorer_vibecom) | Переделка [abdoutelb/bb-plugin-files-editor](https://github.com/abdoutelb/bb-plugin-files-editor) v0.1.6, коммит `10657ef`, © 2026 AbdElrahman Telb. Загрузка, скачивание и проверки путей (`lib/uploads.ts`, `lib/upload-manager.ts`, `lib/transfer.ts`, проверки в `lib/mutations.ts`) перенесены из file-manager, [xMinor-1/bb-plugins](https://github.com/xMinor-1/bb-plugins) v0.9.2, коммит `dfd8e07`, © 2026 Foma. Изменения автора комплекта — MIT (комплект) | MIT, [`plugins/files-editor/LICENSE`](plugins/files-editor/LICENSE); тексты ниже |
+| `plugins/limit-guard/lib/kimi-logo.ts` | Пути SVG знака Kimi из [LobeHub Icons](https://github.com/lobehub/lobe-icons) (`@lobehub/icons-static-svg`, `icons/kimi.svg`), © LobeHub. Знак Kimi — товарный знак Moonshot AI, используется только как иконка провайдера Kimi Code | MIT (пути SVG) |
 | `plugins/files-editor/vendor/*.tgz` | Пакеты `@vibecommerce/markdown-view` и `@vibecommerce/office-preview` — код Markdown_vibecom и Office_vibecom из этого комплекта | MIT (комплект) |
 | `plugins/floating-terminal/` (Terminal_vibecom) | Переделка [vburojevic/bb-plugin-floating-terminal](https://github.com/vburojevic/bb-plugin-floating-terminal) v0.5.3, коммит `ff6df634885a`, © 2026 Vedran Burojević. Изменения автора комплекта — MIT (комплект) | MIT, [`plugins/floating-terminal/LICENSE`](plugins/floating-terminal/LICENSE); текст ниже |
 | `plugins/floating-terminal/fonts/nerd-symbols.css` | Symbols Nerd Font Mono из [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts), © 2014 Ryan L McIntyre. Входящие в шрифт наборы иконок (Powerline, Font Awesome, Devicons, Octicons, Codicons, Font Logos, Material Design Icons, Weather Icons) — под своими лицензиями, перечень — в проекте Nerd Fonts | MIT, [`plugins/floating-terminal/fonts/LICENSE-nerd-fonts`](plugins/floating-terminal/fonts/LICENSE-nerd-fonts); текст ниже |
@@ -46,6 +47,7 @@ Last Updated: 2026-10-21
 | Русификатор_vibecom, Важные артефакты_vibecom | zod | 4.6.7; 4.6.5 | MIT |
 | Пульт_vibecom | zod, @radix-ui/react-checkbox, @radix-ui/react-slot (с react, react-dom из дерева radix) | 4.6.6, 1.3.12, 1.4.0 | MIT |
 | Repo tags_vibecom | — (зависимостей нет) | | |
+| Сторож лимитов_vibecom | zod | 4.6.7 | MIT |
 
 Инструменты сборки и тестов (devDependencies): `typescript` (Apache-2.0),
 `@types/*` (MIT), `vitest` (MIT), `jsdom` (MIT), `better-sqlite3` (MIT, у Пульта и Артефактов), `@get-bb/plugin-sdk` —

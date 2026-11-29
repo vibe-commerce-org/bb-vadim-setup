@@ -21,8 +21,8 @@ export interface NotifyRecord {
   message: string;
 }
 
-/** Claude/Codex stages and consent; `<budget>-warn|stop|consent` — the budget guards (lib/budget.ts). */
-export type NotifyKind = "enter-1" | "enter-2" | "consent" | BudgetNotifyKind | "fallback-open";
+/** Claude/Codex stages and consent; `<budget>-warn|stop|consent` — budgets; `antigravity` and `kimi` — subscription buckets at 85 / 100 %. */
+export type NotifyKind = "enter-1" | "enter-2" | "consent" | BudgetNotifyKind | "fallback-open" | "antigravity" | "kimi";
 
 export interface ReseatStats {
   copied: number;

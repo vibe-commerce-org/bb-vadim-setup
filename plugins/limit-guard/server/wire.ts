@@ -1,5 +1,6 @@
-// Two guards — Claude Code and Codex (lib/profile.ts) — and the budget guards
-// (Gemini, Yandex, Cloud.ru: lib/budget.ts, server/budget.ts) in one plugin.
+// Two guards — Claude Code and Codex (lib/profile.ts) — the budget guards
+// (Gemini, Yandex, Cloud.ru: lib/budget.ts, server/budget.ts) and the Antigravity/Kimi
+// watchers (show and notify only: lib/{antigravity,kimi}.ts, server/{antigravity,kimi}.ts) in one plugin.
 //
 // The SDK allows some registrations only once per plugin: «At most one handler
 // per hook per plugin; registering a second replaces» (PluginHooks.on), one
@@ -13,6 +14,8 @@ import { CLAUDE_PROFILE, CODEX_PROFILE, SETTINGS, type GuardKey } from "../lib/p
 import { registerCli } from "./cli.ts";
 import { BUDGET_KEYS, BUDGET_PROFILES, type BudgetKey } from "../lib/budget.ts";
 import { createBudgetGuard, type BudgetFact, type BudgetGuard } from "./budget.ts";
+import { agyInstalled, createAntigravityWatcher, defaultAgyRunner, registerUsageSource, type AgyProbe, type AgyRunner, type AntigravityWatcher } from "./antigravity.ts";
+import { createKimiWatcher, defaultKimiRunner, kimiInstalled, type KimiProbe, type KimiRunner, type KimiWatcher } from "./kimi.ts";
 import { createFallback, type GeminiFallback } from "./fallback.ts";
 import { createGuard, type Guard, type GuardOptions } from "./guard.ts";
 import { createPiLedger, defaultPiSessionDirs } from "./ledger.ts";
@@ -29,6 +32,10 @@ export type InstallOptions = Omit<GuardOptions, "settings"> & {
   facts?: Partial<Record<BudgetKey, BudgetFact[]>>;
   /** The auto-switch message waits this long for neighbours that shut with the first model (default 2 s). */
   fallbackJoinMs?: number;
+  /** How the Antigravity watcher runs agy (tests pass a stub; default — the real ~/.gemini/bin/agy). */
+  agy?: { runner: AgyRunner; installed: AgyProbe };
+  /** How the Kimi watcher reads the official CLI (tests pass a stub; default — a temporary kimi web). */
+  kimi?: { runner: KimiRunner; installed: KimiProbe };
 };
 
 const PROCEED: DispatchDecision = { action: "proceed" };
@@ -42,8 +49,11 @@ function proceedAfter(ms: number): Promise<DispatchDecision> {
   });
 }
 
-export function installGuards(bb: BbPluginApi, opts: InstallOptions): Guards & Budgets & { budgets: Budgets; fallback: GeminiFallback } {
-  const { piSessionDirs, facts, fallbackJoinMs, ...guardOpts } = opts;
+export function installGuards(
+  bb: BbPluginApi,
+  opts: InstallOptions,
+): Guards & Budgets & { budgets: Budgets; fallback: GeminiFallback; antigravity: AntigravityWatcher; kimi: KimiWatcher } {
+  const { piSessionDirs, facts, fallbackJoinMs, agy, kimi, ...guardOpts } = opts;
   const settings = bb.settings.define(SETTINGS);
   const source = {
     get: async () => (await settings.get()) as Record<string, unknown>,
@@ -85,11 +95,32 @@ export function installGuards(bb: BbPluginApi, opts: InstallOptions): Guards & B
     ...(fallbackJoinMs !== undefined ? { joinMs: fallbackJoinMs } : {}),
   });
   const fallbackRef = fallback;
+  // Show and notify only: the Antigravity watcher never answers the hook and switches nothing.
+  const agyInstalledProbe = agy?.installed ?? agyInstalled();
+  const antigravity = createAntigravityWatcher(bb, {
+    runner: agy?.runner ?? defaultAgyRunner(),
+    installed: agyInstalledProbe,
+    notifier: opts.notifier,
+    settings: source,
+    ...(opts.now !== undefined ? { now: opts.now } : {}),
+  });
+  const kimiInstalledProbe = kimi?.installed ?? kimiInstalled();
+  const kimiWatcher = createKimiWatcher(bb, {
+    runner: kimi?.runner ?? defaultKimiRunner(),
+    installed: kimiInstalledProbe,
+    notifier: opts.notifier,
+    settings: source,
+    ...(opts.now !== undefined ? { now: opts.now } : {}),
+  });
+  // One discoverable contract per plugin: this registration lists both subscription sources.
+  registerUsageSource(bb, antigravity, agyInstalledProbe, { watcher: kimiWatcher, installed: kimiInstalledProbe });
   const list: Array<Pick<Guard, "dispatch">> = [guards.claude, guards.codex, ...budgetList];
 
   settings.onChange((next) => {
     for (const guard of [guards.claude, guards.codex, ...budgetList]) guard.onSettings(next as Record<string, unknown>);
     fallbackRef.onSettings(next as Record<string, unknown>);
+    antigravity.onSettings(next as Record<string, unknown>);
+    kimiWatcher.onSettings(next as Record<string, unknown>);
   });
 
   // Every guard sees every dispatch (it learns thread providers from them) and answers
@@ -111,7 +142,7 @@ export function installGuards(bb: BbPluginApi, opts: InstallOptions): Guards & B
     return hints.length === 0 ? { tools: [], skills: [] } : { tools: [], skills: [], instructions: hints.join("\n") };
   });
 
-  registerCli(bb, guards, budgets);
-  registerRpc(bb, guards, budgets);
-  return { ...guards, ...budgets, budgets, fallback: fallbackRef };
+  registerCli(bb, guards, budgets, antigravity, kimiWatcher);
+  registerRpc(bb, guards, budgets, antigravity, kimiWatcher);
+  return { ...guards, ...budgets, budgets, fallback: fallbackRef, antigravity, kimi: kimiWatcher };
 }

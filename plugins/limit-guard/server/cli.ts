@@ -9,12 +9,16 @@
 // rules on his side (README «Ограничения»). Every such call is logged with the
 // calling thread and shown in `status` (who gave the consent).
 import type { BbPluginApi, PluginCliContext, PluginCliResult } from "@get-bb/plugin-sdk";
+import { formatAntigravityStatus } from "../lib/antigravity.ts";
 import { BUDGET_KEYS, formatBudgetStatus, type BudgetKey } from "../lib/budget.ts";
 import { formatStatus } from "../lib/format.ts";
+import { formatKimiStatus } from "../lib/kimi.ts";
 import { GUARD_KEYS, type GuardKey } from "../lib/profile.ts";
 import { THREAD_ID } from "../lib/saved.ts";
+import type { AntigravityWatcher } from "./antigravity.ts";
 import type { BudgetGuard } from "./budget.ts";
 import type { Guard } from "./guard.ts";
+import type { KimiWatcher } from "./kimi.ts";
 
 export const USAGE = [
   "bb limit-guard — Сторож лимитов: недельные лимиты Claude Code и Codex и недельные бюджеты Gemini ($), Яндекса и Cloud.ru (₽), у каждого свой выключатель и пороги",
@@ -22,12 +26,14 @@ export const USAGE = [
   "  Codex (выключен по умолчанию): 85 % → effort ниже (модель — по настройке), 93 % → стоп до согласия",
   "  Gemini (включён по умолчанию): бюджет в $ за неделю (пн 00:00 МСК) для тредов Pi на google-vertex/*; 80 % → предупреждение, 100 % → стоп до согласия",
   "  Яндекс и Cloud.ru (включены по умолчанию): то же в ₽ для тредов Pi на yandex/* и cloudru/* (по умолчанию 1 000 ₽ в неделю)",
+  "  Antigravity (подписка Google): лимиты из agy -p \"/usage\" раз в 10 мин, уведомления на 85 % и 100 %; только показ, ничего не переключает",
+  "  Kimi Code (подписка Kimi, включён по умолчанию): реальные квоты официального CLI раз в 10 мин, Telegram на 85 % и 100 %; только показ",
   "",
-  "Команды (сторож — словом claude, codex, gemini, yandex или cloudru после команды; без него — claude):",
-  "  bb limit-guard status [claude|codex|gemini|yandex|cloudru] [--json]  все сторожа или один: процент недели, сброс, стадия, согласие, треды, проверка, ошибка",
+  "Команды (сторож — словом claude, codex, gemini, yandex, cloudru, antigravity или kimi после команды; без него — claude):",
+  "  bb limit-guard status [claude|codex|gemini|yandex|cloudru|antigravity|kimi] [--json]  все сторожа или один: проценты, сбросы, состояние, проверка, ошибка",
   "  bb limit-guard resume [codex|gemini|yandex|cloudru]           согласие продолжать после стопа до сброса недели; со стадии 1 — заранее (только вы)",
-  "  bb limit-guard off [codex|gemini|yandex|cloudru]              выключить сторожа: не держит ходы, не останавливает и не переключает треды (только вы)",
-  "  bb limit-guard on [codex|gemini|yandex|cloudru]               включить сторожа, стадия пересчитывается сразу (только вы)",
+  "  bb limit-guard off [codex|gemini|yandex|cloudru|kimi]         выключить сторожа (Kimi — остановить опрос и Telegram) (только вы)",
+  "  bb limit-guard on [codex|gemini|yandex|cloudru|kimi]          включить сторожа, проверить лимит сразу (только вы)",
   "  bb limit-guard limit gemini|yandex|cloudru <сумма>            недельный бюджет: доллары у Gemini, рубли (₽) у Яндекса и Cloud.ru, например limit yandex 1000 (только вы)",
   "  bb limit-guard restore-models [codex]                         вернуть тредам прежние модели (сторож выключен или стадия 0)",
   "  bb limit-guard test [codex] --threads <id1,id2> --percent <N> тест-режим: стадия от N, действия только с этими тредами (только вы)",
@@ -41,8 +47,8 @@ export const USAGE = [
 const COMMANDS = [
   {
     name: "status",
-    summary: "Состояние сторожей Claude Code, Codex и бюджетов Gemini, Яндекса, Cloud.ru: процент недели, стадия, согласие, треды",
-    usage: "bb limit-guard status [claude|codex|gemini|yandex|cloudru] [--json]",
+    summary: "Состояние сторожей Claude Code, Codex, бюджетов и подписок Antigravity и Kimi: проценты, сбросы, стадии, треды",
+    usage: "bb limit-guard status [claude|codex|gemini|yandex|cloudru|antigravity|kimi] [--json]",
   },
   {
     name: "resume",
@@ -52,12 +58,12 @@ const COMMANDS = [
   {
     name: "off",
     summary: "Выключить сторожа: он читает лимит, но ничего не держит, не останавливает и не переключает — ТОЛЬКО пользователь, агентам не вызывать",
-    usage: "bb limit-guard off [codex|gemini|yandex|cloudru]",
+    usage: "bb limit-guard off [codex|gemini|yandex|cloudru|kimi]",
   },
   {
     name: "on",
     summary: "Включить сторожа (Codex по умолчанию выключен; за порогом остановки работа встанет сразу) — ТОЛЬКО пользователь, агентам не вызывать",
-    usage: "bb limit-guard on [codex|gemini|yandex|cloudru]",
+    usage: "bb limit-guard on [codex|gemini|yandex|cloudru|kimi]",
   },
   {
     name: "limit",
@@ -76,8 +82,8 @@ const COMMANDS = [
   },
 ];
 
-/** Who a command addresses: a Claude/Codex guard or a budget guard. */
-export type Target = GuardKey | BudgetKey;
+/** Who a command addresses: a guard, a budget or a show-only subscription watcher. */
+export type Target = GuardKey | BudgetKey | "antigravity" | "kimi";
 
 /** `guard` is absent when no provider word was given: Claude, or all for `status`. */
 type Addressed = { guard?: Target };
@@ -106,7 +112,7 @@ function isBudget(target: Target | undefined): target is BudgetKey {
 }
 
 function isTarget(word: string): word is Target {
-  return (BUDGET_KEYS as readonly string[]).includes(word) || (GUARD_KEYS as readonly string[]).includes(word);
+  return word === "antigravity" || word === "kimi" || (BUDGET_KEYS as readonly string[]).includes(word) || (GUARD_KEYS as readonly string[]).includes(word);
 }
 
 const AMOUNT = /^\d{1,7}([.,]\d{1,2})?$/;
@@ -137,6 +143,8 @@ export function parseArgs(argv: readonly string[]): ParsedCommand {
   const guards = [...new Set(words.filter(isTarget))];
   if (guards.length > 1) return { kind: "error", message: "Одна команда — один сторож: claude, codex, gemini, yandex или cloudru." };
   const guard = guards[0];
+  if (guard === "antigravity" && command !== "status") return { kind: "error", message: "У Antigravity есть только status: он показывает лимиты и уведомляет, ничего не переключает и не останавливает." };
+  if (guard === "kimi" && command !== "status" && command !== "on" && command !== "off") return { kind: "error", message: "У Kimi есть status, on и off: он показывает лимиты и уведомляет, ничего не переключает и не останавливает." };
   if (command === "limit") {
     if (!isBudget(guard) || amounts.length !== 1) return { kind: "error", message: "Использование: bb limit-guard limit gemini|yandex|cloudru <сумма>, например limit yandex 1000 (лимит есть только у бюджетов)" };
     return { kind: "limit", amount: Number(amounts[0]!.replace(",", ".")), guard };
@@ -231,11 +239,34 @@ async function runBudget(guard: BudgetGuard, parsed: Exclude<ParsedCommand, { ki
   }
 }
 
-export async function runCommand(guards: Record<GuardKey, Guard>, argv: readonly string[], ctx: PluginCliContext, budgets?: Partial<Record<BudgetKey, BudgetGuard>>): Promise<PluginCliResult> {
+export async function runCommand(
+  guards: Record<GuardKey, Guard>,
+  argv: readonly string[],
+  ctx: PluginCliContext,
+  budgets?: Partial<Record<BudgetKey, BudgetGuard>>,
+  antigravity?: AntigravityWatcher,
+  kimi?: KimiWatcher,
+): Promise<PluginCliResult> {
   const caller = ctx.threadId ?? "shell";
   const parsed = parseArgs(argv);
   if (parsed.kind === "help") return ok(USAGE);
   if (parsed.kind === "error") return fail(parsed.message);
+  if (parsed.guard === "antigravity") {
+    if (antigravity === undefined) return fail("Сторож antigravity не подключён");
+    await antigravity.ready;
+    const snapshot = antigravity.snapshot();
+    return ok(parsed.kind === "status" && parsed.json ? JSON.stringify(snapshot) : formatAntigravityStatus(snapshot));
+  }
+  if (parsed.guard === "kimi") {
+    if (kimi === undefined) return fail("Сторож kimi не подключён");
+    await kimi.ready;
+    if (parsed.kind === "status") return ok(parsed.json ? JSON.stringify(kimi.snapshot()) : formatKimiStatus(kimi.snapshot()));
+    if (parsed.kind === "on" || parsed.kind === "off") {
+      const result = await kimi.setEnabled(parsed.kind === "on", caller);
+      return result.ok ? ok(result.text) : fail(result.text);
+    }
+    return fail("У Kimi есть status, on и off: он только показывает лимиты и уведомляет.");
+  }
   if (isBudget(parsed.guard)) {
     const budget = budgets?.[parsed.guard];
     if (budget === undefined) return fail(`Сторож ${parsed.guard} не подключён`);
@@ -255,6 +286,14 @@ export async function runCommand(guards: Record<GuardKey, Guard>, argv: readonly
           if (budget === undefined) continue;
           await budget.ready;
           blocks.push(formatBudgetStatus(budget.snapshot()));
+        }
+        if (antigravity !== undefined) {
+          await antigravity.ready;
+          blocks.push(formatAntigravityStatus(antigravity.snapshot()));
+        }
+        if (kimi !== undefined) {
+          await kimi.ready;
+          blocks.push(formatKimiStatus(kimi.snapshot()));
         }
         return ok(blocks.join("\n\n"));
       }
@@ -287,14 +326,14 @@ export async function runCommand(guards: Record<GuardKey, Guard>, argv: readonly
   }
 }
 
-export function registerCli(bb: BbPluginApi, guards: Record<GuardKey, Guard>, budgets?: Partial<Record<BudgetKey, BudgetGuard>>): void {
+export function registerCli(bb: BbPluginApi, guards: Record<GuardKey, Guard>, budgets?: Partial<Record<BudgetKey, BudgetGuard>>, antigravity?: AntigravityWatcher, kimi?: KimiWatcher): void {
   bb.cli.register({
     name: "limit-guard",
     summary: "Сторож лимитов: недельные лимиты Claude Code и Codex (экономный режим на 85 %, стоп на 93 %) и бюджеты Gemini ($), Яндекса и Cloud.ru (₽) (стоп на 100 %) до вашего согласия",
     commands: COMMANDS,
     async run(argv, ctx) {
       try {
-        return await runCommand(guards, argv, ctx, budgets);
+        return await runCommand(guards, argv, ctx, budgets, antigravity, kimi);
       } catch (error) {
         return fail(error instanceof Error ? error.message : String(error));
       }

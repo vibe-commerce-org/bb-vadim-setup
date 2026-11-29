@@ -5,6 +5,10 @@
 // and the switch that turns that guard off (and on). A second button gives the
 // guard's saved previous models back (after a confirmation). Below them — the
 // budget blocks (Gemini in dollars, Yandex and Cloud.ru in rubles): spent of the weekly limit, today, per model, outside figures.
+// Last — Google Antigravity and Kimi Code: subscription buckets from their official CLIs
+// (show/notify only; Kimi has its own collection switch).
+// 0.5.1: the Kimi «K» mark in Kimi blue is registered for the provider `acp-kimi-code`, so bb
+// draws it wherever it shows that provider (model picker, thread list, Provider usage).
 // Consent (resume) is not a button on purpose: any local agent can call the RPC.
 // All logic is the backend's (server/guard.ts via the RPC in rpc.ts); the words
 // are in lib/card.ts.
@@ -16,6 +20,8 @@ import { definePluginApp, useRpc, type ExperimentalSidebarFooterDisclosureProps 
 // Type-only: the frontend must not bundle zod or the server SDK.
 import type { LimitGuardContract } from "@/rpc";
 import {
+  antigravityHeadline,
+  antigravityRows,
   barGeometry,
   budgetBar,
   budgetFactRows,
@@ -25,11 +31,17 @@ import {
   canRestore,
   countsLine,
   headline,
+  kimiHeadline,
+  kimiRows,
   threadsWord,
   weekLine,
+  type AntigravityCardStatus,
   type BudgetCardStatus,
   type CardStatus,
+  type KimiCardStatus,
 } from "@/lib/card";
+import { KIMI_PROVIDER } from "@/lib/kimi";
+import { KIMI_BLUE, KIMI_MARK_PATHS } from "@/lib/kimi-logo";
 import "./app.css";
 
 const REFRESH_MS = 4_000;
@@ -197,12 +209,121 @@ function BudgetSection(props: { status: BudgetCardStatus; busy: boolean; onToggl
   );
 }
 
+/** Google Antigravity: one bar per subscription bucket; nothing to switch — the watcher only shows and notifies. */
+function AntigravitySection(props: { status: AntigravityCardStatus }) {
+  const { status } = props;
+  const head = antigravityHeadline(status);
+  const rows = antigravityRows(status);
+  return (
+    <section className={`vblg-section vblg-tone-${head.tone}`} aria-label="Лимиты Google Antigravity" data-testid="limit-guard-antigravity">
+      <div className="vblg-head">
+        <span className="vblg-name">Google Antigravity</span>
+      </div>
+      <div>
+        <div className="vblg-headline">{head.title}</div>
+        <div className="vblg-hint">{head.hint}</div>
+      </div>
+      {rows.map((row) => (
+        <div key={row.label}>
+          <div className="vblg-bar" aria-hidden="true">
+            <div className="vblg-fill" style={{ width: `${row.fill}%` }} />
+            <div className="vblg-tick" style={{ left: "85%" }} />
+          </div>
+          <div className="vblg-row">
+            <span>{row.label}</span>
+            <span>{row.value}</span>
+          </div>
+        </div>
+      ))}
+      {status.error !== null && rows.length > 0 ? <div className="vblg-error">Последняя ошибка: {status.error}</div> : null}
+    </section>
+  );
+}
+
+/** A narrow card wraps an address after «@», not in the middle of a word. */
+function emailParts(email: string) {
+  const at = email.indexOf("@");
+  if (at < 0) return email;
+  return (
+    <>
+      {email.slice(0, at + 1)}
+      <wbr />
+      {email.slice(at + 1)}
+    </>
+  );
+}
+
+/**
+ * The Kimi «K» mark, one flat Kimi blue; the host passes its sizing class.
+ * width/height give the SVG a natural size: bb's icon wrapper is `min-w-max`, and WebKit
+ * (iPhone, Safari) sizes an SVG with only a viewBox as 300×150 — the mark slid onto the title.
+ * 12 px is below every slot (14–16 px), so the slot's class sets the real size.
+ */
+function KimiLogo(props: { className?: string }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill={KIMI_BLUE} fillRule="evenodd" aria-hidden="true" focusable="false" className={props.className}>
+      {KIMI_MARK_PATHS.map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  );
+}
+
+function KimiSection(props: { status: KimiCardStatus; busy: boolean; message: string | null; onToggle: () => void }) {
+  const { status } = props;
+  const head = kimiHeadline(status);
+  const rows = kimiRows(status);
+  return (
+    <section className={`vblg-section vblg-tone-${head.tone}`} aria-label="Лимиты Kimi Code" data-testid="limit-guard-kimi">
+      <div className="vblg-head">
+        <span className="vblg-provider">
+          <KimiLogo className="vblg-logo" />
+          <span className="vblg-provider-text">
+            <span className="vblg-name">Kimi Code{status.planLabel === null ? "" : ` · ${status.planLabel}`}</span>
+            {status.accountEmail !== null ? <span className="vblg-account">{emailParts(status.accountEmail)}</span> : null}
+          </span>
+        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={status.enabled}
+          aria-label="Сторож лимитов Kimi Code"
+          aria-disabled={props.busy}
+          title={status.enabled ? "Выключить опрос и уведомления Kimi" : "Включить сторожа Kimi"}
+          className="vblg-switch"
+          onClick={props.onToggle}
+        />
+      </div>
+      <div>
+        <div className="vblg-headline">{head.title}</div>
+        <div className="vblg-hint">{head.hint}</div>
+      </div>
+      {rows.map((row) => (
+        <div key={row.id}>
+          <div className="vblg-bar" aria-hidden="true">
+            <div className="vblg-fill" style={{ width: `${row.fill}%` }} />
+            <div className="vblg-tick" style={{ left: "85%" }} />
+          </div>
+          <div className="vblg-row">
+            <span>{row.label}</span>
+            <span>{row.value}</span>
+          </div>
+        </div>
+      ))}
+      {props.message !== null ? <div className="vblg-message">{props.message}</div> : null}
+      {status.error !== null && rows.length > 0 ? <div className="vblg-error">Последняя ошибка: {status.error}</div> : null}
+    </section>
+  );
+}
+
 function GuardCard(_props: ExperimentalSidebarFooterDisclosureProps) {
   const rpc = useRpc<LimitGuardContract>();
   const [statuses, setStatuses] = useState<CardStatus[] | null>(null);
   const [budgets, setBudgets] = useState<BudgetCardStatus[]>([]);
+  const [antigravity, setAntigravity] = useState<AntigravityCardStatus | null>(null);
+  const [kimi, setKimi] = useState<KimiCardStatus | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  type BusyKey = Provider | BudgetCardStatus["key"];
+  type BusyKey = Provider | BudgetCardStatus["key"] | "kimi";
   const [busy, setBusy] = useState<BusyKey | null>(null);
   const [message, setMessage] = useState<{ provider: BusyKey; text: string } | null>(null);
   // Only the newest answer counts: a slow poll must not overwrite the status read after a button press.
@@ -211,14 +332,18 @@ function GuardCard(_props: ExperimentalSidebarFooterDisclosureProps) {
   const load = useCallback(async () => {
     const mine = ++requestSeq.current;
     try {
-      const [next, budgetList] = await Promise.all([
+      const [next, budgetList, agy, kimiStatus] = await Promise.all([
         Promise.all(PROVIDERS.map((provider) => rpc.call("status", { provider }))),
         // An older backend without the budget guards must not take the whole card down.
         rpc.call("budgets", null).catch(() => [] as BudgetCardStatus[]),
+        rpc.call("antigravity", null).catch(() => null),
+        rpc.call("kimi", null).catch(() => null),
       ]);
       if (mine !== requestSeq.current) return;
       setStatuses(next);
       setBudgets(budgetList);
+      setAntigravity(agy);
+      setKimi(kimiStatus);
       setProblem(null);
     } catch (cause) {
       if (mine === requestSeq.current) setProblem(errorText(cause));
@@ -283,12 +408,22 @@ function GuardCard(_props: ExperimentalSidebarFooterDisclosureProps) {
           onToggle={() => void press(budget.key, () => rpc.call("budgetSetEnabled", { key: budget.key, enabled: !budget.enabled }))}
         />
       ))}
+      {antigravity !== null && antigravity.installed ? <AntigravitySection status={antigravity} /> : null}
+      {kimi !== null && kimi.installed ? (
+        <KimiSection
+          status={kimi}
+          busy={busy !== null}
+          message={message !== null && message.provider === "kimi" ? message.text : null}
+          onToggle={() => void press("kimi", () => rpc.call("kimiSetEnabled", { enabled: !kimi.enabled }))}
+        />
+      ) : null}
       {problem !== null ? <div className="vblg-error">Нет связи со сторожем: {problem}</div> : null}
     </div>
   );
 }
 
 export default definePluginApp((app) => {
+  app.slots.experimental_providerIcon({ providerKind: "agent", providerId: KIMI_PROVIDER, icon: KimiLogo });
   app.experimental_sidebarFooter.register({
     kind: "disclosure",
     id: "limit-guard",

@@ -1,15 +1,15 @@
 # BB как у Вадима — комплект настройки
 
-Last Updated: 2026-10-30
-Версия: 0.6.1 · Лицензия: [MIT](LICENSE) для собственных материалов ·
+Last Updated: 2026-11-29
+Версия: 0.7.0 · Лицензия: [MIT](LICENSE) для собственных материалов ·
 Сторонние части: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 Инструкция и комплект, чтобы установить [bb](https://github.com/get-bb/bb) и настроить
-его так же, как у меня: подключение моделей (в том числе российских), русский интерфейс,
+его так же, как у меня: подключение моделей (в том числе российских и Kimi K3.1 через Kimi Code), русский интерфейс,
 тема, просмотр и правка Markdown, офисные файлы рядом с чатом, проводник проекта, терминал
 в панели треда, ссылки на папки, теги репозиториев у тредов, эффорт модели в узком поле
 ввода, Пульт «чей ход» с лентой всех тредов, важные артефакты треда (бета), диктовка без облака (bb 0.50+),
-сторож недельных лимитов и бюджетов моделей, шаблон правил для агентов. Подходит для кода, документов,
+сторож недельных лимитов, бюджетов моделей и квот Kimi, шаблон правил для агентов. Подходит для кода, документов,
 исследований и работы селлера. Доступ к другим репозиториям не нужен.
 
 Это единственный источник комплекта: из него собираются архив `08-BB-VADIM-KIT.zip`,
@@ -53,18 +53,18 @@ Last Updated: 2026-10-30
 и потом обновляет командой; ставьте только нужные:
 
 ```sh
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/markdown-view
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/office-preview
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/folder-links
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/files-editor
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/floating-terminal
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/russifier
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/repo-tag
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/pult
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/artifacts
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/composer-labels
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/limit-guard
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.6.0" --subdirectory plugins/parakeet-voice   # движок и модель — bash setup.sh из клона, нужен bb 0.50+
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/markdown-view
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/office-preview
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/folder-links
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/files-editor
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/floating-terminal
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/russifier
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/repo-tag
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/pult
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/artifacts
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/composer-labels
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/limit-guard
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/parakeet-voice   # движок и модель — bash setup.sh из клона, нужен bb 0.50+
 bb plugin list
 ```
 
@@ -86,9 +86,9 @@ Explorer_vibecom показывает `.md` через Markdown_vibecom — ст
 | Тема | скопировать новую папку `atom-one_vibecom` | резервная копия темы или `bb theme reset` |
 | Правила | сравнить новый шаблон со своим `AGENTS.md` и перенести нужное | ваш файл остаётся вашим |
 
-Выпуски 0.6.x будут совместимы между собой; опубликованные теги не передвигаются.
-Диапазоны `~0.2.0`, `~0.3.0`, `~0.4.0` и `~0.5.0` выпуски 0.6.x не принимают: переустановите плагин
-(`bb plugin remove ИМЯ`, затем установка с `@semver:~0.6.0`). Тема с 0.2.0 называется
+Выпуски 0.7.x будут совместимы между собой; опубликованные теги не передвигаются.
+Диапазоны `~0.2.0`…`~0.6.0` выпуски 0.7.x не принимают: переустановите плагин
+(`bb plugin remove ИМЯ`, затем установка с `@semver:~0.7.0`). Тема с 0.2.0 называется
 `atom-one_vibecom`. ИМЯ — id из `bb plugin list`: `markdown-view`, `office-preview`,
 `folder-links`, `files-editor`, `floating-terminal`, `russifier`, `repo-tag`, `composer-labels`, `pult`,
 `artifacts`, `limit-guard`, `parakeet-voice`.

@@ -5,13 +5,15 @@ import type { BbPluginApi } from "@get-bb/plugin-sdk";
 import { targetLabel, targetShort, type GuardKey } from "../lib/profile.ts";
 import { rpcContract } from "../rpc.ts";
 import { BUDGET_KEYS, type BudgetKey } from "../lib/budget.ts";
+import type { AntigravityWatcher } from "./antigravity.ts";
 import type { BudgetGuard } from "./budget.ts";
 import type { Guard } from "./guard.ts";
+import type { KimiWatcher } from "./kimi.ts";
 
 // The app, the CLI and agents all arrive as `client` (d.ts ExperimentalPluginRpcCaller) — the card cannot be told from an agent.
 const CALLER = "rpc";
 
-export function registerRpc(bb: BbPluginApi, guards: Record<GuardKey, Guard>, budgets: Record<BudgetKey, BudgetGuard>): void {
+export function registerRpc(bb: BbPluginApi, guards: Record<GuardKey, Guard>, budgets: Record<BudgetKey, BudgetGuard>, antigravity: AntigravityWatcher, kimi: KimiWatcher): void {
   const pick = (input: { provider?: GuardKey } | null | undefined): Guard => guards[input?.provider ?? "claude"];
   bb.rpc.register(rpcContract, {
     status: async (input) => {
@@ -79,5 +81,33 @@ export function registerRpc(bb: BbPluginApi, guards: Record<GuardKey, Guard>, bu
       );
     },
     budgetSetEnabled: async ({ key, enabled }) => await budgets[key].setEnabled(enabled, CALLER),
+    antigravity: async () => {
+      await antigravity.ready;
+      const s = antigravity.snapshot();
+      const failed = s.lastError !== null && (s.reading === null || s.lastError.at > s.reading.at) ? s.lastError.message : null;
+      return {
+        installed: s.installed,
+        buckets: (s.reading?.buckets ?? []).map(({ id, label, usedPercent, resetsAt }) => ({ id, label, usedPercent, resetsAt })),
+        readAt: s.reading?.at ?? null,
+        error: failed,
+        telegram: s.telegram,
+      };
+    },
+    kimi: async () => {
+      await kimi.ready;
+      const s = kimi.snapshot();
+      const failed = s.lastError !== null && (s.reading === null || s.lastError.at > s.reading.at) ? s.lastError.message : null;
+      return {
+        installed: s.installed,
+        enabled: s.enabled,
+        buckets: (s.reading?.buckets ?? []).map(({ id, label, usedPercent, resetsAt }) => ({ id, label, usedPercent, resetsAt })),
+        readAt: s.reading?.at ?? null,
+        error: failed,
+        telegram: s.telegram,
+        planLabel: s.reading?.planLabel ?? null,
+        accountEmail: s.reading?.email ?? null,
+      };
+    },
+    kimiSetEnabled: async ({ enabled }) => await kimi.setEnabled(enabled, CALLER),
   });
 }

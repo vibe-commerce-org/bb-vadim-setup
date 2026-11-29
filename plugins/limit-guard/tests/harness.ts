@@ -12,7 +12,10 @@ export const PI = "thr_pi000000";
 
 export const CLAUDE_AGENT = { id: "claude-code" };
 
-export function setup(world: World, extra: { interim?: string | null; settings?: Record<string, unknown>; stopBudgetMs?: number; piDirs?: string[]; facts?: InstallOptions["facts"] } = {}) {
+export function setup(
+  world: World,
+  extra: { interim?: string | null; settings?: Record<string, unknown>; stopBudgetMs?: number; piDirs?: string[]; facts?: InstallOptions["facts"]; agy?: InstallOptions["agy"]; kimi?: InstallOptions["kimi"] } = {},
+) {
   const host = createFakeBb(world, { settings: extra.settings ?? {} });
   const notes: Array<{ kind: NotifyKind; note: Note }> = [];
   let now = T0;
@@ -30,6 +33,10 @@ export function setup(world: World, extra: { interim?: string | null; settings?:
     // Never the real ~/.bb: the Gemini counter reads only what a test gives it.
     piSessionDirs: extra.piDirs ?? [],
     fallbackJoinMs: 10,
+    // Never the real agy: without a stub the watcher sees no agy on the machine.
+    agy: extra.agy ?? { installed: async () => false, runner: async () => { throw new Error("agy не должен запускаться в тестах"); } },
+    // Never the real Kimi CLI: tests inject a sanitized stub or leave the watcher unavailable.
+    kimi: extra.kimi ?? { installed: async () => false, runner: async () => { throw new Error("Kimi CLI не должен запускаться в тестах"); } },
     ...(extra.facts !== undefined ? { facts: extra.facts } : {}),
     ...(extra.stopBudgetMs !== undefined ? { stopBudgetMs: extra.stopBudgetMs } : {}),
   });
@@ -41,6 +48,8 @@ export function setup(world: World, extra: { interim?: string | null; settings?:
     yandex: guards.yandex,
     cloudru: guards.cloudru,
     fallback: guards.fallback,
+    antigravity: guards.antigravity,
+    kimi: guards.kimi,
     notes,
     advance(ms: number) {
       now += ms;

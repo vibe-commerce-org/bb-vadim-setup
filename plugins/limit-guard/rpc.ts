@@ -81,6 +81,29 @@ export const budgetStatusSchema = z.object({
   facts: z.array(z.object({ label: z.string(), value: z.string(), kind: z.enum(["ok", "error", "off"]) })),
 });
 
+/** The Antigravity block of the card (server/antigravity.ts): subscription buckets from `agy -p "/usage"`. */
+export const antigravityStatusSchema = z.object({
+  installed: z.boolean(),
+  buckets: z.array(z.object({ id: z.string(), label: z.string(), usedPercent: z.number(), resetsAt: z.string().nullable() })),
+  /** When the shown buckets were read, ms; null — never. */
+  readAt: z.number().nullable(),
+  /** The latest attempt failed after the shown reading (or there is none). */
+  error: z.string().nullable(),
+  telegram: z.boolean(),
+});
+
+export const kimiStatusSchema = z.object({
+  installed: z.boolean(),
+  enabled: z.boolean(),
+  buckets: z.array(z.object({ id: z.string(), label: z.string(), usedPercent: z.number(), resetsAt: z.string().nullable() })),
+  readAt: z.number().nullable(),
+  error: z.string().nullable(),
+  telegram: z.boolean(),
+  planLabel: z.string().nullable(),
+  /** Kimi account email from the official CLI (0.5.1); null when Kimi does not tell it. */
+  accountEmail: z.string().nullable(),
+});
+
 export const rpcContract = defineRpcContract({
   /** Card data of one guard: stage, week percent, counts. */
   status: { input: which, output: statusSchema },
@@ -92,6 +115,11 @@ export const rpcContract = defineRpcContract({
   budgets: { input: z.null(), output: z.array(budgetStatusSchema) },
   /** Switch one budget guard on or off. Consent (resume) is deliberately not here: it is the user's, by CLI. */
   budgetSetEnabled: { input: z.object({ key: budgetKey, enabled: z.boolean() }), output: commandResult },
+  /** Card data of the Antigravity watcher (show only — it has no switch). */
+  antigravity: { input: z.null(), output: antigravityStatusSchema },
+  /** Card data and switch of the Kimi watcher (show/notify only). */
+  kimi: { input: z.null(), output: kimiStatusSchema },
+  kimiSetEnabled: { input: z.object({ enabled: z.boolean() }), output: commandResult },
 });
 
 export type LimitGuardContract = typeof rpcContract;

@@ -163,6 +163,32 @@
   font-weight: 600;
 }
 
+/* Provider mark + name + account email (Kimi Code, 0.5.1) */
+.vblg-provider {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vblg-logo {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+.vblg-provider-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vblg-account {
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
 /* Gemini budget block: today and per-model rows */
 .vblg-rows {
   display: grid;

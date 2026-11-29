@@ -1,7 +1,7 @@
 // What the sidebar-footer card says — pure functions over the `status` RPC
 // result, so the wording is tested without React (tests/card.test.ts). The card
-// has one block per guard (Claude Code, Codex) and one for the Gemini budget;
-// every text names its provider and its target.
+// has blocks for guards (Claude Code, Codex), budgets and show-only subscription
+// watchers (Antigravity, Kimi); every text names its provider and its target.
 import { formatMsk, limitMoney, money, percentText } from "./budget.ts";
 export interface CardStatus {
   /** Which guard: "claude" | "codex". */
@@ -226,4 +226,64 @@ export function budgetFactRows(s: BudgetCardStatus): Array<{ label: string; valu
 export function budgetBar(s: BudgetCardStatus): { fill: number; warn: number; stop: number } {
   const clamp = (n: number) => Math.max(0, Math.min(100, n));
   return { fill: clamp(s.percent ?? 0), warn: clamp(s.warnPercent), stop: 99.5 };
+}
+
+// ── Antigravity (0.4.0): show only, no switch ─────────────────────────────
+
+export interface AntigravityCardStatus {
+  installed: boolean;
+  buckets: Array<{ id: string; label: string; usedPercent: number; resetsAt: string | null }>;
+  readAt: number | null;
+  error: string | null;
+  telegram: boolean;
+}
+
+/** Tone and words of the Antigravity block: the fullest bucket decides. */
+export function antigravityHeadline(s: AntigravityCardStatus): Headline {
+  if (!s.installed) return { tone: "off", title: "agy не установлен", hint: "Лимиты подписки читаются командой agy; на этой машине её нет." };
+  if (s.buckets.length === 0) return { tone: "off", title: "Лимиты ещё не прочитаны", hint: s.error ?? "Первое чтение — в течение 10 минут." };
+  const top = s.buckets.reduce((a, b) => (b.usedPercent > a.usedPercent ? b : a));
+  const hint = "Сторож только показывает и уведомляет: модель или провайдера в треде выбирайте сами.";
+  if (top.usedPercent >= 100) return { tone: "stop", title: `Лимит «${top.label}» исчерпан`, hint };
+  if (top.usedPercent >= 85) return { tone: "warn", title: `«${top.label}» — ${percentText(top.usedPercent)}`, hint };
+  return { tone: "ok", title: "Лимиты подписки в норме", hint };
+}
+
+/** One row per bucket: «Gemini · неделя» — «2,4 % · сброс 02.12 17:46» (viewer's local time). */
+export function antigravityRows(s: AntigravityCardStatus): Array<{ label: string; value: string; fill: number }> {
+  return s.buckets.map((b) => {
+    const reset = formatReset(b.resetsAt);
+    return { label: b.label, value: `${percentText(b.usedPercent)}${reset === "" ? "" : ` · сброс ${reset}`}`, fill: Math.max(0, Math.min(100, b.usedPercent)) };
+  });
+}
+
+// ── Kimi Code (0.5.0): show/notify only, with its own collection switch ─────
+
+export interface KimiCardStatus {
+  installed: boolean;
+  enabled: boolean;
+  buckets: Array<{ id: string; label: string; usedPercent: number; resetsAt: string | null }>;
+  readAt: number | null;
+  error: string | null;
+  telegram: boolean;
+  planLabel: string | null;
+  accountEmail: string | null;
+}
+
+export function kimiHeadline(s: KimiCardStatus): Headline {
+  if (!s.installed) return { tone: "off", title: "Kimi Code не настроен", hint: "Нет ~/.kimi-code/config.toml: официальному CLI нечем прочитать квоту." };
+  if (!s.enabled) return { tone: "off", title: "Выключен", hint: "Опрос и Telegram остановлены, последнее чтение сохранено. Включить: bb limit-guard on kimi" };
+  if (s.buckets.length === 0) return { tone: "off", title: "Лимиты ещё не прочитаны", hint: s.error ?? "Первое чтение — в течение 10 минут." };
+  const top = s.buckets.reduce((a, b) => (b.usedPercent > a.usedPercent ? b : a));
+  const hint = "Сторож только показывает и уведомляет: модель или провайдера в треде выбирайте сами.";
+  if (top.usedPercent >= 100) return { tone: "stop", title: `Лимит «${top.label}» исчерпан`, hint };
+  if (top.usedPercent >= 85) return { tone: "warn", title: `«${top.label}» — ${percentText(top.usedPercent)}`, hint };
+  return { tone: "ok", title: "Лимиты Kimi в норме", hint };
+}
+
+export function kimiRows(s: KimiCardStatus): Array<{ id: string; label: string; value: string; fill: number }> {
+  return s.buckets.map((b) => {
+    const reset = formatReset(b.resetsAt);
+    return { id: b.id, label: b.label, value: `${percentText(b.usedPercent)}${reset === "" ? "" : ` · сброс ${reset}`}`, fill: Math.max(0, Math.min(100, b.usedPercent)) };
+  });
 }

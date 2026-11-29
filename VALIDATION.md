@@ -1,4 +1,22 @@
-# Проверка выпуска 0.6.1
+# Проверка выпуска 0.7.0
+
+Last Updated: 2026-11-29
+
+Минорный выпуск: Сторож лимитов 0.5.1 (квоты Kimi Code и Antigravity), пункт `kimi-code` (агент Kimi Code, модели K3.1),
+раздел «Сервер в контейнере» в `AGENT-TASK.md`, исправление `npm ci` у Explorer_vibecom. Среда: macOS, bb 0.50.1 (npm в
+составе bb 11.21.2), Node.js 25.2.1, npm 11.6.2.
+
+| Проверка | Результат |
+|---|---|
+| Перенос | Сторож лимитов 0.5.1 — коммит источника `3b8d3ce` (0.4.0–0.5.1 закоммичены 29.11 по решению автора; до коммита код перенесён из его рабочей папки). Скопировано без `node_modules`, `dist`, `README.md`, `CHANGELOG.md`, `setup/google-month-spend.sh`; правки комплекта 0.3.1 (обезличенные тексты, `STOP_MARK`, скрипт уведомлений) наложены патчем, два отказа патча (`package.json`, `server/cli.ts`) внесены вручную; в новых файлах имя автора заменено на «the author» / «the user», адреса в тестах — на `example.com`. После коммита: расхождения `plugins/limit-guard` с `3b8d3ce` — только правки комплекта; `scripts/plugins-source-commit.txt` = `3b8d3ce`, `sync-plugins.py` — «изменений нет». Остальные плагины — без изменений кода |
+| Сборка с нуля и тесты | `scripts/test-plugins.sh`: Markdown 66/66, Office 10/10, Folder links 56/56, Terminal 86/86, Русификатор 24/24, Repo tags 20/20, Пульт 210/210, Артефакты 5 + 1, Parakeet 8/8, **Сторож лимитов 175/175** (+ `tsc --noEmit`), «Модель и эффорт» собран (тестов нет). **Explorer_vibecom:** после `npm run pack-viewers` — `npm ci --ignore-scripts` с lock-файлом комплекта проходит, тесты 393/393 (до перепаковки `npm ci` падал на `@napi-rs/canvas`, как с 07.11, а тест вложенного просмотрщика — на расхождении `html-pin.ts`) |
+| Запасной путь Explorer | на старом lock-файле `npm install --ignore-scripts --no-save`: lock-файл не изменился, сборка прошла |
+| Установка как у bb из Git | `scripts/check-git-install.sh`: временный репозиторий из рабочей копии, тег `v0.7.0`, npm из bb 11.21.2, `bb plugin build` — все двенадцать собраны |
+| Kimi Code | у автора 29.11: `bb acp add kimi-code` → `npx -y @moonshot-ai/kimi-code@2.8.1 acp`, вход `login --region global`, `bb provider models acp-kimi-code` — шесть моделей, среди них `kimi-code/k3.1-pro` и `kimi-code/k3.1-pro-highspeed`; пробный тред ответил. Сторож 0.5.1 у автора `running`, квоты Kimi читаются. По шагам комплекта на чистой машине не проверялось |
+| Комплект | `scripts/check-kit.py` с частными шаблонами: ZIP, манифест, файл для агента, извлечение, каталог (`v0.7.0`, 24 пункта) — прошли; поиск личного — 0 совпадений |
+| Не проверено | Kimi Code и Сторож на Linux-сервере и в Docker (раздел «Сервер в контейнере» — по устройству образа, не испытан); вход Kimi на аккаунте `mainland-cn`; квоты Kimi на тарифах, отличных от авторского; Antigravity в комплекте (агента нет в комплекте) |
+
+## Итоги выпуска 0.6.1
 
 Last Updated: 2026-11-22
 
