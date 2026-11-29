@@ -37,6 +37,7 @@ bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@s
 Плагин с тем же id от автора сначала удалите: `bb plugin remove files-editor`.
 
 Локально, в этой папке: npm ci --ignore-scripts, bb plugin build ., bb plugin install .
+Нужен npm 11 или новее; с npm 10 (Node 22) — `npx -y npm@11.21.2 ci --ignore-scripts`.
 (`--ignore-scripts` пропускает нативную сборку `better-sqlite3`: он нужен только
 для разработки). Тесты: npm test; проверка типов: npm run typecheck.
 

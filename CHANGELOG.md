@@ -1,6 +1,6 @@
 # Changelog
 
-Last Updated: 2026-11-29
+Last Updated: 2026-11-30
 
 Формат — по [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версии — по [SemVer](https://semver.org/lang/ru/).
@@ -37,6 +37,14 @@ Last Updated: 2026-11-29
   (`npm run pack-viewers`), в lock-файле обновлён только необязательный `@napi-rs/canvas` (1.0.11 → 1.2.1). Из архива
   `vendor/markdown-view.tgz` ушёл комментарий с именем автора и путём к его плану. Если реестр снова выпустит новый
   `@napi-rs/canvas`, `AGENT-TASK.md` даёт запасной путь: `npm install --ignore-scripts --no-save` (lock-файл не меняется).
+- По установке на сервер bb в Docker (Linux, Node 22.23.5, npm 10.9.9, 30.11):
+  - Explorer_vibecom: «Дублировать» папку на Linux с Node 22 падал с `EEXIST` — копия папки теперь создаётся и заполняется
+    по одному элементу, ссылки по-прежнему копируются как ссылки.
+  - Explorer_vibecom ставится npm 11 или новее: npm 10 (идёт с Node 22) падает на `Missing: pdfjs-dist`. `AGENT-TASK.md`,
+    GUIDE.md и README плагина дают команду с npm из bb или `npx -y npm@11.21.2`; lock-файл не меняется.
+  - Сторож лимитов: два теста под Node 22 отменялись раннером (таймеры бюджета сняты с цикла событий — так и нужно в bb);
+    тест держит цикл сам. Код плагина не менялся.
+  - `AGENT-TASK.md`, шаг 11: `npm test` — только где есть скрипт `test`; у «Модели и эффорта» тестов нет.
 
 ## [0.6.1] — 2026-11-22
 

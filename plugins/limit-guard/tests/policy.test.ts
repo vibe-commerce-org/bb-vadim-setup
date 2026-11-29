@@ -184,7 +184,11 @@ test("hook fail-open: a throw anywhere answers proceed", async () => {
   assert.equal((await reseatThrows.handler(context())).action, "wait", "the decision stands even if the re-queue is not planned");
 });
 
-test("hook fail-open: a hanging SDK call or load never holds the send past its budget", async () => {
+test("hook fail-open: a hanging SDK call or load never holds the send past its budget", async (t) => {
+  // The hook's budget timers are unref'd (they must not keep the bb server alive); with only them pending,
+  // the Node 22 test runner sees an empty event loop and cancels the test. A ref'd timer keeps it running.
+  const keepAlive = setInterval(() => undefined, 1_000);
+  t.after(() => clearInterval(keepAlive));
   const consented = view(1, { consent: true, dripFrom: NOW - 1000 });
   const hanging = hookWith({ view: () => consented, countRunningClaude: () => new Promise<number>(() => undefined) });
   const started = Date.now();

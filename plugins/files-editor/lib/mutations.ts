@@ -31,6 +31,7 @@ import {
   lstat,
   mkdir,
   open,
+  readdir,
   readlink,
   realpath,
   rename,
@@ -371,16 +372,20 @@ async function copyWithoutOverwrite(source: ResolvedEntry, destination: string):
     return;
   }
   if (source.stats.isDirectory()) {
-    // Claim the name first (mkdir fails if taken), then copy into it. Links
+    // Claim the name first (mkdir fails if taken), then copy the children into
+    // it one by one: `cp` into an existing folder with `errorOnExist` throws
+    // EEXIST on Linux with Node 22 (seen on a bb server in Docker, 30.11). Links
     // inside are copied as links, so one pointing outside is not followed.
     await mkdir(destination);
-    await cp(source.absolutePath, destination, {
-      recursive: true,
-      force: false,
-      errorOnExist: true,
-      verbatimSymlinks: true,
-      preserveTimestamps: true,
-    });
+    for (const child of await readdir(source.absolutePath)) {
+      await cp(path.join(source.absolutePath, child), path.join(destination, child), {
+        recursive: true,
+        force: false,
+        errorOnExist: true,
+        verbatimSymlinks: true,
+        preserveTimestamps: true,
+      });
+    }
     return;
   }
   throw new MutationError("unsupported", `${source.name} is not a file or a folder.`);

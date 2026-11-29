@@ -1,6 +1,6 @@
 {
   "format": 3,
-  "created": "2026-11-29",
+  "created": "2026-11-30",
   "name": "bb-vadim-kit",
   "version": "0.7.0",
   "license": "MIT",
@@ -199,18 +199,18 @@
   "files": [
     {
       "path": "AGENT-TASK.md",
-      "bytes": 28698,
-      "sha256": "2cb6dca233f616dc8edb39f641e1665ea7f80dc3eba9f193491d8e07c0b7569c"
+      "bytes": 29641,
+      "sha256": "fe7e01e619a6680a7a41a249269a7dd0c59555213afd95293ee246a0754c3a2d"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 36956,
-      "sha256": "6941c76d5d0da22f6332451e31b431693693a7d187d9467868067d8431a3eea4"
+      "bytes": 38105,
+      "sha256": "430115623ff25d7afbff38868d32a8630bcbde5b5d2952df176b461e84e37340"
     },
     {
       "path": "GUIDE.md",
-      "bytes": 145247,
-      "sha256": "f88fb08092c7270bedfc294b82eefb8a3981f5795c29c089b01382f474fbd13e"
+      "bytes": 145538,
+      "sha256": "76156a023e817d7fd0e1d7ba620b0055cadf7faea6579a32a7739ed8448bb574"
     },
     {
       "path": "LICENSE",
@@ -234,8 +234,8 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 45264,
-      "sha256": "c2b956f20cb728e83d76ff63a5de2969e616910f242e9e95801006955becaeaa"
+      "bytes": 46345,
+      "sha256": "6a62887b73d63406beeb24e6d9b36c26179fbfcd5a665513e0c3f5919cc1294f"
     },
     {
       "path": "VERSION",
@@ -439,8 +439,8 @@
     },
     {
       "path": "plugins/files-editor/README.md",
-      "bytes": 4042,
-      "sha256": "a89ada060bc9ff4f3e697255a9ca6de9b18c81b3adf7b9a2c6a4ac440fc5e198"
+      "bytes": 4145,
+      "sha256": "61a4b45cabdf475925b6a680fa3c4dc2ad3d926fec67e202a33a9cd567c208fa"
     },
     {
       "path": "plugins/files-editor/app.tsx",
@@ -749,8 +749,8 @@
     },
     {
       "path": "plugins/files-editor/lib/mutations.ts",
-      "bytes": 25344,
-      "sha256": "e0db2162285ddcf714282dc3a9e5f5922fb7307d1a85139c261e04b7e7b899d0"
+      "bytes": 25636,
+      "sha256": "8d2a38336114c448cb6beb8b1f409032958453b47473f7a336e71b132abe346d"
     },
     {
       "path": "plugins/files-editor/lib/open-with.test.ts",
@@ -1654,8 +1654,8 @@
     },
     {
       "path": "plugins/limit-guard/tests/policy.test.ts",
-      "bytes": 10205,
-      "sha256": "b9b0009599f3c71024b59515745a5a2e7ecb604b969eb469345f4180d23f91d1"
+      "bytes": 10522,
+      "sha256": "556e7a58b43a92b551fe7f69a12d996ace8a030a03890f91740b927507b5a14e"
     },
     {
       "path": "plugins/limit-guard/tests/profile.test.ts",
