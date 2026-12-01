@@ -1,47 +1,46 @@
 // bb-plugin-limit-guard — frontend entry.
 //
-// An icon in the sidebar footer opens a small card with one block per guard
-// (Claude Code, Codex): where the week stands, which stage the guard enforces,
-// and the switch that turns that guard off (and on). A second button gives the
-// guard's saved previous models back (after a confirmation). Below them — the
-// budget blocks (Gemini in dollars, Yandex and Cloud.ru in rubles): spent of the weekly limit, today, per model, outside figures.
-// Last — Google Antigravity and Kimi Code: subscription buckets from their official CLIs
-// (show/notify only; Kimi has its own collection switch).
-// 0.5.1: the Kimi «K» mark in Kimi blue is registered for the provider `acp-kimi-code`, so bb
-// draws it wherever it shows that provider (model picker, thread list, Provider usage).
-// Consent (resume) is not a button on purpose: any local agent can call the RPC.
-// All logic is the backend's (server/guard.ts via the RPC in rpc.ts); the words
-// are in lib/card.ts.
+// An icon in the sidebar footer opens a provider overview: fullest window, current
+// rule, long meter and switch. Each row discloses its own details independently;
+// restore-models stays behind a confirmation and consent (resume) has no button.
+// 0.5.1: the Kimi «K» mark is registered for `acp-kimi-code` across bb.
+// 0.6.0: a cleanup-safe content script also compacts narrow Provider usage panels.
+// All guard logic is the backend's (server/guard.ts via RPC); summary words are in lib/card.ts.
 //
 // React and @get-bb/plugin-sdk/app are provided by the BB app at load time;
 // `bb plugin build` compiles this file into dist/app.js + dist/app.css.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { definePluginApp, useRpc, type ExperimentalSidebarFooterDisclosureProps } from "@get-bb/plugin-sdk/app";
 // Type-only: the frontend must not bundle zod or the server SDK.
 import type { LimitGuardContract } from "@/rpc";
 import {
   antigravityHeadline,
   antigravityRows,
-  barGeometry,
-  budgetBar,
+  antigravitySummary,
   budgetFactRows,
   budgetHeadline,
   budgetRows,
+  budgetSummary,
   budgetWeekLine,
   canRestore,
   countsLine,
+  guardOverview,
+  guardSummary,
   headline,
   kimiHeadline,
   kimiRows,
+  kimiSummary,
   threadsWord,
   weekLine,
   type AntigravityCardStatus,
   type BudgetCardStatus,
   type CardStatus,
   type KimiCardStatus,
+  type ProviderSummary,
 } from "@/lib/card";
 import { KIMI_PROVIDER } from "@/lib/kimi";
 import { KIMI_BLUE, KIMI_MARK_PATHS } from "@/lib/kimi-logo";
+import { mountProviderUsageMobile } from "@/lib/provider-usage-mobile";
 import "./app.css";
 
 const REFRESH_MS = 4_000;
@@ -55,6 +54,77 @@ function errorText(cause: unknown): string {
 
 type Provider = CardStatus["provider"];
 const PROVIDERS: readonly Provider[] = ["claude", "codex"];
+
+interface SwitchControl {
+  checked: boolean;
+  busy: boolean;
+  label: string;
+  title: string;
+  onToggle: () => void;
+}
+
+function DisclosureSection(props: {
+  id: string;
+  summary: ProviderSummary;
+  label: string;
+  switchControl?: SwitchControl;
+  icon?: ReactNode;
+  testId?: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const detailId = `vblg-detail-${props.id}`;
+  const { summary } = props;
+  return (
+    <section
+      className={`vblg-section vblg-summary-section vblg-tone-${summary.tone}`}
+      aria-label={props.label}
+      {...(props.testId === undefined ? {} : { "data-testid": props.testId })}
+    >
+      <div className="vblg-summary-head">
+        <button
+          type="button"
+          className="vblg-disclosure"
+          aria-expanded={open}
+          aria-controls={detailId}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="vblg-summary-title">
+            <span className={`vblg-chevron${open ? " vblg-chevron-open" : ""}`} aria-hidden="true">›</span>
+            {props.icon}
+            <span className="vblg-name">{summary.name}</span>
+            <span className="vblg-summary-percent">{summary.percentLabel}</span>
+          </span>
+          <span className="vblg-summary-state">{summary.state}</span>
+          <span
+            className="vblg-bar vblg-summary-bar"
+            role="meter"
+            aria-label={`${summary.name}: ${summary.percentLabel}`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={summary.percent ?? undefined}
+          >
+            <span className="vblg-fill" style={{ width: `${summary.fill}%` }} />
+            {summary.ticks.map((tick, index) => <span className="vblg-tick" key={`${tick}-${index}`} style={{ left: `${tick}%` }} />)}
+          </span>
+        </button>
+        {props.switchControl !== undefined ? (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={props.switchControl.checked}
+            aria-label={props.switchControl.label}
+            aria-disabled={props.switchControl.busy}
+            title={props.switchControl.title}
+            className="vblg-switch"
+            onClick={props.switchControl.onToggle}
+          />
+        ) : null}
+      </div>
+      {open ? <div className="vblg-details" id={detailId}>{props.children}</div> : null}
+    </section>
+  );
+}
 
 /** One guard's block: its week, what it does now, its switch and «return the models». */
 function GuardSection(props: {
@@ -73,67 +143,44 @@ function GuardSection(props: {
   }, [restorable]);
 
   const head = headline(status);
-  const bar = barGeometry(status);
+  const summary = guardSummary(status);
   const counts = countsLine(status);
 
   return (
-    <section className={`vblg-section vblg-tone-${head.tone}`} aria-label={`Сторож лимитов ${status.name}`}>
-      <div className="vblg-head">
-        <span className="vblg-name">{status.name}</span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={status.enabled}
-          aria-label={`Сторож лимитов ${status.name}`}
-          aria-disabled={busy}
-          title={status.enabled ? `Выключить сторожа ${status.name}` : `Включить сторожа ${status.name}`}
-          className="vblg-switch"
-          onClick={() => {
-            setConfirmRestore(false);
-            props.onToggle();
-          }}
-        />
-      </div>
-
-      <div>
-        <div className="vblg-bar" aria-hidden="true">
-          <div className="vblg-fill" style={{ width: `${bar.fill}%` }} />
-          <div className="vblg-tick" style={{ left: `${bar.sonnet}%` }} />
-          <div className="vblg-tick" style={{ left: `${bar.stop}%` }} />
-        </div>
-        <div className="vblg-week">{weekLine(status)}</div>
-      </div>
-
+    <DisclosureSection
+      id={`guard-${status.provider}`}
+      summary={summary}
+      label={`Сторож лимитов ${status.name}`}
+      switchControl={{
+        checked: status.enabled,
+        busy,
+        label: `Сторож лимитов ${status.name}`,
+        title: status.enabled ? `Выключить сторожа ${status.name}` : `Включить сторожа ${status.name}`,
+        onToggle: () => {
+          setConfirmRestore(false);
+          props.onToggle();
+        },
+      }}
+    >
+      <div className="vblg-week">{weekLine(status)}</div>
       <div>
         <div className="vblg-headline">{head.title}</div>
         <div className="vblg-hint">{head.hint}</div>
         {counts !== "" ? <div className="vblg-counts">{counts}</div> : null}
       </div>
-
       <div aria-live="polite">
         {status.restoring ? <div className="vblg-message">Возвращаю прежние модели… осталось {threadsWord(status.saved)}</div> : null}
         {props.message !== null ? <div className="vblg-message">{props.message}</div> : null}
         {status.error !== null ? <div className="vblg-error">Последняя ошибка: {status.error}</div> : null}
       </div>
-
       {restorable ? (
         <div className="vblg-actions">
           {confirmRestore ? (
             <>
-              <button
-                type="button"
-                className="vblg-button"
-                disabled={busy}
-                onClick={() => {
-                  setConfirmRestore(false);
-                  props.onRestore();
-                }}
-              >
+              <button type="button" className="vblg-button" disabled={busy} onClick={() => { setConfirmRestore(false); props.onRestore(); }}>
                 Да, вернуть {threadsWord(status.saved)}
               </button>
-              <button type="button" className="vblg-button" onClick={() => setConfirmRestore(false)}>
-                Отмена
-              </button>
+              <button type="button" className="vblg-button" onClick={() => setConfirmRestore(false)}>Отмена</button>
             </>
           ) : (
             <button type="button" className="vblg-button" disabled={busy} onClick={() => setConfirmRestore(true)}>
@@ -142,101 +189,67 @@ function GuardSection(props: {
           )}
         </div>
       ) : null}
-    </section>
+    </DisclosureSection>
   );
 }
 
-/** One budget block: the week in its own currency, today and per model, outside figures, its switch. */
+/** One budget block: current rule in the summary, money details on request. */
 function BudgetSection(props: { status: BudgetCardStatus; busy: boolean; onToggle: () => void; message: string | null }) {
   const { status, busy } = props;
   const head = budgetHeadline(status);
-  const bar = budgetBar(status);
+  const summary = budgetSummary(status);
   const rows = budgetRows(status);
   const facts = budgetFactRows(status);
   return (
-    <section className={`vblg-section vblg-tone-${head.tone}`} aria-label={`Сторож лимитов ${status.word}`} data-testid={`limit-guard-budget-${status.key}`}>
-      <div className="vblg-head">
-        <span className="vblg-name">{status.title}</span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={status.enabled}
-          aria-label={`Сторож лимитов ${status.word}`}
-          aria-disabled={busy}
-          title={status.enabled ? `Выключить сторожа ${status.word}` : `Включить сторожа ${status.word}`}
-          className="vblg-switch"
-          onClick={props.onToggle}
-        />
-      </div>
-      <div>
-        <div className="vblg-bar" aria-hidden="true">
-          <div className="vblg-fill" style={{ width: `${bar.fill}%` }} />
-          <div className="vblg-tick" style={{ left: `${bar.warn}%` }} />
-          <div className="vblg-tick" style={{ left: `${bar.stop}%` }} />
-        </div>
-        <div className="vblg-week">{budgetWeekLine(status)}</div>
-      </div>
+    <DisclosureSection
+      id={`budget-${status.key}`}
+      summary={summary}
+      label={`Сторож лимитов ${status.word}`}
+      testId={`limit-guard-budget-${status.key}`}
+      switchControl={{
+        checked: status.enabled,
+        busy,
+        label: `Сторож лимитов ${status.word}`,
+        title: status.enabled ? `Выключить сторожа ${status.word}` : `Включить сторожа ${status.word}`,
+        onToggle: props.onToggle,
+      }}
+    >
+      <div className="vblg-week">{budgetWeekLine(status)}</div>
       <div>
         <div className="vblg-headline">{head.title}</div>
-        {head.tone !== "ok" ? <div className="vblg-hint">{head.hint}</div> : null}
+        <div className="vblg-hint">{head.hint}</div>
         {status.stopped > 0 ? <div className="vblg-counts">остановлено {threadsWord(status.stopped)}</div> : null}
       </div>
-      {rows.length > 0 ? (
-        <div className="vblg-rows">
-          {rows.map((row) => (
-            <div className="vblg-row" key={row.label}>
-              <span>{row.label}</span>
-              <span>{row.value}</span>
-            </div>
-          ))}
-        </div>
-      ) : null}
-      {facts.length > 0 ? (
-        <div className="vblg-rows">
-          {facts.map((fact) => (
-            <div className={fact.error ? "vblg-row vblg-row-error" : "vblg-row"} key={fact.label}>
-              <span>{fact.label}</span>
-              <span>{fact.value}</span>
-            </div>
-          ))}
-        </div>
-      ) : null}
+      {rows.length > 0 ? <div className="vblg-rows">{rows.map((row) => <div className="vblg-row" key={row.label}><span>{row.label}</span><span>{row.value}</span></div>)}</div> : null}
+      {facts.length > 0 ? <div className="vblg-rows">{facts.map((fact) => <div className={fact.error ? "vblg-row vblg-row-error" : "vblg-row"} key={fact.label}><span>{fact.label}</span><span>{fact.value}</span></div>)}</div> : null}
       <div aria-live="polite">
         {props.message !== null ? <div className="vblg-message">{props.message}</div> : null}
         {status.error !== null ? <div className="vblg-error">Последняя ошибка: {status.error}</div> : null}
       </div>
-    </section>
+    </DisclosureSection>
   );
 }
 
-/** Google Antigravity: one bar per subscription bucket; nothing to switch — the watcher only shows and notifies. */
+/** Google Antigravity: subscription summary; every bucket stays in the details. */
 function AntigravitySection(props: { status: AntigravityCardStatus }) {
   const { status } = props;
   const head = antigravityHeadline(status);
+  const summary = antigravitySummary(status);
   const rows = antigravityRows(status);
   return (
-    <section className={`vblg-section vblg-tone-${head.tone}`} aria-label="Лимиты Google Antigravity" data-testid="limit-guard-antigravity">
-      <div className="vblg-head">
-        <span className="vblg-name">Google Antigravity</span>
-      </div>
+    <DisclosureSection id="antigravity" summary={summary} label="Лимиты Google Antigravity" testId="limit-guard-antigravity">
       <div>
         <div className="vblg-headline">{head.title}</div>
         <div className="vblg-hint">{head.hint}</div>
       </div>
       {rows.map((row) => (
         <div key={row.label}>
-          <div className="vblg-bar" aria-hidden="true">
-            <div className="vblg-fill" style={{ width: `${row.fill}%` }} />
-            <div className="vblg-tick" style={{ left: "85%" }} />
-          </div>
-          <div className="vblg-row">
-            <span>{row.label}</span>
-            <span>{row.value}</span>
-          </div>
+          <div className="vblg-bar" aria-hidden="true"><div className="vblg-fill" style={{ width: `${row.fill}%` }} /><div className="vblg-tick" style={{ left: "85%" }} /></div>
+          <div className="vblg-row"><span>{row.label}</span><span>{row.value}</span></div>
         </div>
       ))}
       {status.error !== null && rows.length > 0 ? <div className="vblg-error">Последняя ошибка: {status.error}</div> : null}
-    </section>
+    </DisclosureSection>
   );
 }
 
@@ -272,47 +285,37 @@ function KimiLogo(props: { className?: string }) {
 function KimiSection(props: { status: KimiCardStatus; busy: boolean; message: string | null; onToggle: () => void }) {
   const { status } = props;
   const head = kimiHeadline(status);
+  const summary = kimiSummary(status);
   const rows = kimiRows(status);
   return (
-    <section className={`vblg-section vblg-tone-${head.tone}`} aria-label="Лимиты Kimi Code" data-testid="limit-guard-kimi">
-      <div className="vblg-head">
-        <span className="vblg-provider">
-          <KimiLogo className="vblg-logo" />
-          <span className="vblg-provider-text">
-            <span className="vblg-name">Kimi Code{status.planLabel === null ? "" : ` · ${status.planLabel}`}</span>
-            {status.accountEmail !== null ? <span className="vblg-account">{emailParts(status.accountEmail)}</span> : null}
-          </span>
-        </span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={status.enabled}
-          aria-label="Сторож лимитов Kimi Code"
-          aria-disabled={props.busy}
-          title={status.enabled ? "Выключить опрос и уведомления Kimi" : "Включить сторожа Kimi"}
-          className="vblg-switch"
-          onClick={props.onToggle}
-        />
-      </div>
+    <DisclosureSection
+      id="kimi"
+      summary={summary}
+      label="Лимиты Kimi Code"
+      testId="limit-guard-kimi"
+      icon={<KimiLogo className="vblg-logo vblg-summary-logo" />}
+      switchControl={{
+        checked: status.enabled,
+        busy: props.busy,
+        label: "Сторож лимитов Kimi Code",
+        title: status.enabled ? "Выключить опрос и уведомления Kimi" : "Включить сторожа Kimi",
+        onToggle: props.onToggle,
+      }}
+    >
+      {status.accountEmail !== null ? <div className="vblg-account">{emailParts(status.accountEmail)}</div> : null}
       <div>
         <div className="vblg-headline">{head.title}</div>
         <div className="vblg-hint">{head.hint}</div>
       </div>
       {rows.map((row) => (
         <div key={row.id}>
-          <div className="vblg-bar" aria-hidden="true">
-            <div className="vblg-fill" style={{ width: `${row.fill}%` }} />
-            <div className="vblg-tick" style={{ left: "85%" }} />
-          </div>
-          <div className="vblg-row">
-            <span>{row.label}</span>
-            <span>{row.value}</span>
-          </div>
+          <div className="vblg-bar" aria-hidden="true"><div className="vblg-fill" style={{ width: `${row.fill}%` }} /><div className="vblg-tick" style={{ left: "85%" }} /></div>
+          <div className="vblg-row"><span>{row.label}</span><span>{row.value}</span></div>
         </div>
       ))}
       {props.message !== null ? <div className="vblg-message">{props.message}</div> : null}
       {status.error !== null && rows.length > 0 ? <div className="vblg-error">Последняя ошибка: {status.error}</div> : null}
-    </section>
+    </DisclosureSection>
   );
 }
 
@@ -386,9 +389,18 @@ function GuardCard(_props: ExperimentalSidebarFooterDisclosureProps) {
     );
   }
 
+  const overview = guardOverview(statuses, budgets, antigravity, kimi);
+
   return (
     <div className="vblg-card">
-      <div className="vblg-title">Сторож лимитов</div>
+      <div className="vblg-card-titlebar">
+        <span className="vblg-title">Сторож лимитов</span>
+        <span className="vblg-card-meta">{overview.total} провайдеров</span>
+      </div>
+      <div className="vblg-overview">
+        <span>{overview.enabled} вкл · {overview.disabled} выкл</span>
+        {overview.stopped > 0 ? <span className="vblg-overview-stop">{overview.stopped} стоп</span> : null}
+      </div>
       {statuses.map((status) => (
         <GuardSection
           key={status.provider}
@@ -399,6 +411,15 @@ function GuardCard(_props: ExperimentalSidebarFooterDisclosureProps) {
           onRestore={() => void press(status.provider, () => rpc.call("restoreModels", { provider: status.provider }))}
         />
       ))}
+      {kimi !== null && kimi.installed ? (
+        <KimiSection
+          status={kimi}
+          busy={busy !== null}
+          message={message !== null && message.provider === "kimi" ? message.text : null}
+          onToggle={() => void press("kimi", () => rpc.call("kimiSetEnabled", { enabled: !kimi.enabled }))}
+        />
+      ) : null}
+      {antigravity !== null && antigravity.installed ? <AntigravitySection status={antigravity} /> : null}
       {budgets.map((budget) => (
         <BudgetSection
           key={budget.key}
@@ -408,15 +429,6 @@ function GuardCard(_props: ExperimentalSidebarFooterDisclosureProps) {
           onToggle={() => void press(budget.key, () => rpc.call("budgetSetEnabled", { key: budget.key, enabled: !budget.enabled }))}
         />
       ))}
-      {antigravity !== null && antigravity.installed ? <AntigravitySection status={antigravity} /> : null}
-      {kimi !== null && kimi.installed ? (
-        <KimiSection
-          status={kimi}
-          busy={busy !== null}
-          message={message !== null && message.provider === "kimi" ? message.text : null}
-          onToggle={() => void press("kimi", () => rpc.call("kimiSetEnabled", { enabled: !kimi.enabled }))}
-        />
-      ) : null}
       {problem !== null ? <div className="vblg-error">Нет связи со сторожем: {problem}</div> : null}
     </div>
   );
@@ -424,6 +436,7 @@ function GuardCard(_props: ExperimentalSidebarFooterDisclosureProps) {
 
 export default definePluginApp((app) => {
   app.slots.experimental_providerIcon({ providerKind: "agent", providerId: KIMI_PROVIDER, icon: KimiLogo });
+  app.contentScripts.register({ id: "provider-usage-mobile", mount: mountProviderUsageMobile });
   app.experimental_sidebarFooter.register({
     kind: "disclosure",
     id: "limit-guard",

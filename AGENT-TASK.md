@@ -1,9 +1,9 @@
 # Задание агенту: настрой bb как у Вадима
 
-Last Updated: 2026-11-30
+Last Updated: 2026-12-01
 
-Комплект 0.7.0 проверен на bb 0.50.1, macOS: 29.11 все двенадцать плагинов собраны с нуля (`npm ci`,
-`bb plugin build .`) и прошли тесты; 21.11 — то же для 0.6.1; до 07.11 комплект проверялся на 0.46.1, до 11.10 — на 0.45.0. На bb 0.48 проверена только сборка и
+Комплект 0.8.0 проверен на bb 0.50.1, macOS: 01.12 все двенадцать плагинов собраны с нуля (`npm ci`,
+`bb plugin build .`) и прошли тесты; 29.11 — то же для 0.7.0, 21.11 — для 0.6.1; до 07.11 комплект проверялся на 0.46.1, до 11.10 — на 0.45.0. На bb 0.48 проверена только сборка и
 тесты против его SDK (GUIDE.md, раздел 21): если у пользователя bb 0.48, после установки проверь, что
 панели Explorer_vibecom, Terminal_vibecom, Пульта и Артефактов открываются, и скажи пользователю, что работа на 0.48
 не подтверждена. Windows проверена Вадимом 08.10.2026 на 0.45.0;
@@ -62,7 +62,7 @@ bb и хотя бы один агент уже должны работать. В
    переустанавливай, а пересобери: `npm ci` (для `files-editor` и `floating-terminal` — `npm ci --ignore-scripts`),
    `bb plugin build .`, `bb plugin reload <id>` (ID — имя папки, не имя с `_vibecom`); сверь версию
    в `bb plugin list` (`floating-terminal@0.6.2`, `files-editor@0.1.6`, `russifier@0.3.0`, `pult@0.4.6`,
-   `repo-tag@0.1.0`, `artifacts@0.1.0`, `composer-labels@0.1.0`, `limit-guard@0.5.1`, `parakeet-voice@0.2.0`, три просмотрщика — `@0.7.0`). Explorer_vibecom показывает
+   `repo-tag@0.1.0`, `artifacts@0.1.0`, `composer-labels@0.1.0`, `limit-guard@0.6.0`, `parakeet-voice@0.2.0`, три просмотрщика — `@0.8.0`). Explorer_vibecom показывает
    Markdown через сервер Markdown_vibecom: без `markdown-view` его не ставь. Lockfile и версии не меняй. `files-editor` ставь npm 11 или новее: npm 10 (идёт с Node 22) падает на
    `Missing: pdfjs-dist@… from lock file`. Если `npm --version` ниже 11 — возьми npm из bb: bb из npm (сервер) —
    `node "$(npm root -g)/bb-app/node_modules/npm/bin/npm-cli.js" ci --ignore-scripts`, приложение bb на Mac —

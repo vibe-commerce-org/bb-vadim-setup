@@ -287,3 +287,87 @@ export function kimiRows(s: KimiCardStatus): Array<{ id: string; label: string; 
     return { id: b.id, label: b.label, value: `${percentText(b.usedPercent)}${reset === "" ? "" : ` · сброс ${reset}`}`, fill: Math.max(0, Math.min(100, b.usedPercent)) };
   });
 }
+
+// ── Mobile summary (0.6.0): primary state first, details on request ─────────
+
+export interface ProviderSummary {
+  name: string;
+  percent: number | null;
+  percentLabel: string;
+  state: string;
+  tone: Tone;
+  fill: number;
+  ticks: number[];
+}
+
+function summary(name: string, percent: number | null, state: string, tone: Tone, fill: number, ticks: number[]): ProviderSummary {
+  return { name, percent, percentLabel: percent === null ? "—" : percentText(percent), state, tone, fill, ticks };
+}
+
+export function guardSummary(s: CardStatus): ProviderSummary {
+  const head = headline(s);
+  const bar = barGeometry(s);
+  let state: string;
+  if (s.testActive) state = `Тест · ${head.title}`;
+  else if (!s.enabled) state = "Выключен · расход только читается";
+  else if (s.stage === 2 && !s.consent) state = "СТОП · ждёт вашего «да»";
+  else if (s.stage === 2) state = "Согласие дано · до сброса";
+  else if (s.stage === 1) state = `${s.target} · стоп ${s.thresholds.stop} %`;
+  else state = `Сигнал ${s.thresholds.sonnet} % · стоп ${s.thresholds.stop} %`;
+  return summary(s.name, s.percent, state, head.tone, bar.fill, [bar.sonnet, bar.stop]);
+}
+
+export function budgetSummary(s: BudgetCardStatus): ProviderSummary {
+  const head = budgetHeadline(s);
+  const bar = budgetBar(s);
+  const left = s.spent === null ? null : Math.max(0, s.limit - s.spent);
+  let state: string;
+  if (s.testActive) state = `Тест · ${head.title}`;
+  else if (!s.enabled) state = "Выключен · расход только читается";
+  else if (s.spent === null) state = "Расход не прочитан";
+  else if (s.stage === 2 && !s.consent) state = "СТОП · ждёт вашего «да»";
+  else if (s.stage === 2) state = "Согласие дано · до сброса";
+  else if (s.stage === 1) state = `Осталось ${money(left ?? 0, s.currency)} · стоп 100 %`;
+  else state = `Сигнал ${s.warnPercent} % · стоп 100 %`;
+  return summary(s.title, s.percent, state, head.tone, bar.fill, [bar.warn, bar.stop]);
+}
+
+function fullest(buckets: Array<{ usedPercent: number }>): number | null {
+  return buckets.length === 0 ? null : Math.max(...buckets.map((b) => b.usedPercent));
+}
+
+export function antigravitySummary(s: AntigravityCardStatus): ProviderSummary {
+  const percent = fullest(s.buckets);
+  const head = antigravityHeadline(s);
+  const state = !s.installed ? "Не установлен" : percent === null ? "Лимиты ещё не прочитаны" : "Только показ · Telegram 85/100 %";
+  return summary("Antigravity", percent, state, head.tone, Math.max(0, Math.min(100, percent ?? 0)), [85]);
+}
+
+export function kimiSummary(s: KimiCardStatus): ProviderSummary {
+  const percent = fullest(s.buckets);
+  const head = kimiHeadline(s);
+  const state = !s.installed ? "Kimi Code не настроен" : !s.enabled ? "Выключен · расход только читается" : percent === null ? "Лимиты ещё не прочитаны" : "Только показ · Telegram 85/100 %";
+  return summary(`Kimi Code${s.planLabel === null ? "" : ` · ${s.planLabel}`}`, percent, state, head.tone, Math.max(0, Math.min(100, percent ?? 0)), [85]);
+}
+
+export interface GuardOverview {
+  total: number;
+  enabled: number;
+  disabled: number;
+  stopped: number;
+}
+
+export function guardOverview(
+  guards: CardStatus[],
+  budgets: BudgetCardStatus[],
+  antigravity: AntigravityCardStatus | null,
+  kimi: KimiCardStatus | null,
+): GuardOverview {
+  const installedKimi = kimi !== null && kimi.installed ? kimi : null;
+  return {
+    total: guards.length + budgets.length + (antigravity !== null && antigravity.installed ? 1 : 0) + (installedKimi !== null ? 1 : 0),
+    enabled: guards.filter((s) => s.enabled).length + budgets.filter((s) => s.enabled).length + (installedKimi?.enabled ? 1 : 0),
+    disabled: guards.filter((s) => !s.enabled).length + budgets.filter((s) => !s.enabled).length + (installedKimi !== null && !installedKimi.enabled ? 1 : 0),
+    stopped: guards.filter((s) => s.enabled && s.stage === 2 && !s.consent).length + budgets.filter((s) => s.enabled && s.stage === 2 && !s.consent).length,
+  };
+}

@@ -1,6 +1,6 @@
 # Как установить и настроить bb как у Вадима
 
-Last Updated: 2026-11-30 · Комплект **0.7.0** (история версий — `CHANGELOG.md` в комплекте)
+Last Updated: 2026-12-01 · Комплект **0.8.0** (история версий — `CHANGELOG.md` в комплекте)
 Проверенная среда: **bb 0.50.1, macOS на Apple Silicon** (21.11 все двенадцать плагинов комплекта собраны с нуля
 и прошли тесты; до 07.11 комплект проверялся на 0.46.1, до 11.10 — на 0.45.0). **На bb 0.48** (вышел 28.10) комплект проверен только
 сборкой и тестами против его SDK, живой bb 0.48 не запускался — [раздел 21](#21-как-проверена-инструкция). **Windows проверена Вадимом 08.10.2026** на 0.45.0;
@@ -909,9 +909,9 @@ bb. Они не привязаны к конкретному репозитор�
 
 | Папка (ID) | Имя в bb | Версия | macOS | Linux-сервер | Windows |
 |---|---|---|---|---|---|
-| `markdown-view` | Markdown_vibecom | 0.7.0, bb 0.45+ | ✅ | ⚠️ должен работать | ⚠️ ссылки между файлами могут не работать |
-| `office-preview` | Office_vibecom | 0.7.0, bb 0.45+ | ✅ | ⚠️ без `.doc/.rtf/.odt` | ⚠️ без `.doc/.rtf/.odt` |
-| `folder-links` | Folder links_vibecom | 0.7.0 | ✅ | ⚠️ проверено тестами | ⚠️ проверено тестами; ссылки — `file:///C:/…` |
+| `markdown-view` | Markdown_vibecom | 0.8.0, bb 0.45+ | ✅ | ⚠️ должен работать | ⚠️ ссылки между файлами могут не работать |
+| `office-preview` | Office_vibecom | 0.8.0, bb 0.45+ | ✅ | ⚠️ без `.doc/.rtf/.odt` | ⚠️ без `.doc/.rtf/.odt` |
+| `folder-links` | Folder links_vibecom | 0.8.0 | ✅ | ⚠️ проверено тестами | ⚠️ проверено тестами; ссылки — `file:///C:/…` |
 | `floating-terminal` | Terminal_vibecom | 0.6.2 | ✅ | ⚠️ | ⚠️ |
 | `files-editor` | Explorer_vibecom | 0.1.6 с правками | ✅ | ⚠️ без `Mac app` | ⚠️ без `Mac app` |
 | `russifier` | Русификатор_vibecom | 0.3.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
@@ -920,7 +920,7 @@ bb. Они не привязаны к конкретному репозитор�
 | `artifacts` | Важные артефакты_vibecom | 0.1.0, **бета**, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `composer-labels` | Модель и эффорт_vibecom | 0.1.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `parakeet-voice` | Parakeet_vibecom | 0.2.0, **bb 0.50+** | ✅ Apple silicon | ⚠️ сборка движка самим, не проверялась | ✗ готового движка нет |
-| `limit-guard` | Сторож лимитов_vibecom | 0.5.1, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
+| `limit-guard` | Сторож лимитов_vibecom | 0.6.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 
 Три просмотрщика нумеруются версией комплекта, у Русификатора, тега, Пульта, Артефактов, «Модели и эффорта», Parakeet и Сторожа лимитов — свои версии; у копий
 чужих плагинов версии продолжают версии их авторов.
@@ -974,18 +974,18 @@ bb plugin config files-editor set openDocumentsIn "This panel"
 зависимости, соберёт плагин и сможет обновлять его командой. Ставьте только нужные:
 
 ```text
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/markdown-view
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/office-preview
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/folder-links
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/files-editor
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/floating-terminal
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/russifier
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/repo-tag
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/pult
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/artifacts
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/composer-labels
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/limit-guard
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.7.0" --subdirectory plugins/parakeet-voice   # движок и модель — bash setup.sh из клона, нужен bb 0.50+
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/markdown-view
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/office-preview
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/folder-links
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/files-editor
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/floating-terminal
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/russifier
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/repo-tag
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/pult
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/artifacts
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/composer-labels
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/limit-guard
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/parakeet-voice   # движок и модель — bash setup.sh из клона, нужен bb 0.50+
 ```
 
 bb покажет источник и попросит подтвердить. Диапазон `~0.6.0` принимает выпуски 0.6.x: новую совместимую
@@ -1200,6 +1200,11 @@ Ultra (740 МБ, 25 языков, русский WER 5,6 %); на Mac с Apple s
 - **Уведомления** (необязательно): если есть ваш скрипт `~/.bb/limit-guard/notify/send.py`, сторож вызывает его при
   входе в стадии; скрипта нет — сторож работает так же, без уведомлений.
 
+С 0.6.0 карточка открывается сводкой всех провайдеров в порядке Claude Code → Codex → Kimi Code → Google Antigravity,
+затем бюджеты: у каждого процент, действующее правило, длинная шкала и выключатель; подробности раскрываются по нажатию
+на строку, каждая отдельно. На телефоне карточка читается без прокрутки вбок. В узкой панели bb «Расход провайдеров»
+(до 480 px) подписи становятся короче и по-русски, шкалы — длиннее; сам bb плагин не меняет.
+
 Запретите агентам команды `resume`, `off`, `on` и `limit` правилами `Bash(bb limit-guard resume*)` и подобными в
 настройках Claude Code: согласие и выключение — решение человека. Аварийно выключить — `bb plugin disable limit-guard`.
 Подробности — `plugins/limit-guard/README.md`. Тесты: `npm test`. Живая проверка сторожа Codex не выполнялась —
@@ -1345,27 +1350,28 @@ bb provider-retry status
 - Агентам **вне** bb можно поставить те же skills: `bb skill cli-skills-status`, затем
   `bb skill install-cli-skills` (меняет глобальные папки агентов).
 
-### 17. Полный снимок настроек Вадима на 29.11
+### 17. Полный снимок настроек Вадима на 01.12
 
 | Группа | Значения |
 |---|---|
 | bb | 0.50.1, приложение на Mac |
-| Плагины | 59 всего: 48 running, 11 disabled |
-| Свои (в bb — `_vibecom`) | все двенадцать из комплекта. Версии у Вадима: `parakeet-voice` 0.2.0, `limit-guard` 0.5.1, `russifier` 0.3.0, `repo-tag` 0.1.0, `artifacts` 0.1.0, `composer-labels` 0.1.0, `floating-terminal` 0.6.2, `files-editor` 0.1.6, `pult` 0.4.6 — как в комплекте; `folder-links` 0.4.0, `markdown-view` и `office-preview` 0.1.0 из рабочей папки — код тот же, в комплекте нумеруются по комплекту, 0.7.0 |
-| Свои, не в комплекте | `provider-icons` 0.1.2 — иконка Gemini у провайдера Google Antigravity, самого провайдера в комплекте нет; `focus-probe` 0.1.0 — личная диагностика; `seller-workplace` 0.1.1 — рабочее место селлера из другого репозитория |
-| Внешние | нет: `file-manager` удалён, его заменяет Explorer_vibecom |
+| Плагины | 62 всего: 51 running, 11 disabled |
+| Свои (в bb — `_vibecom`) | все двенадцать из комплекта. Версии у Вадима: `parakeet-voice` 0.2.0, `limit-guard` 0.6.0, `russifier` 0.3.0, `repo-tag` 0.1.0, `artifacts` 0.1.0, `composer-labels` 0.1.0, `floating-terminal` 0.6.2, `files-editor` 0.1.6, `pult` 0.4.6 — как в комплекте; `folder-links` 0.4.0, `markdown-view` и `office-preview` 0.1.0 из рабочей папки — код тот же, в комплекте нумеруются по комплекту, 0.8.0 |
+| Свои, не в комплекте | `provider-icons` 0.1.2 — иконка Gemini у провайдера Google Antigravity, самого провайдера в комплекте нет; `image-viewer` и `media-player` 0.1.0 — просмотр картинок и видео в Explorer, ещё в работе; `focus-probe` 0.1.0 — личная диагностика; `seller-workplace` 0.1.1 — рабочее место селлера из другого репозитория |
+| Внешние | `media-viewer` 0.1.0 из Git (`dhiyaancnirmal/bb-plugin-media-viewer`); `file-tree` 0.19.4 из Git — выключен; `file-manager` удалён, его заменяет Explorer_vibecom |
 | Настройки плагинов | `floating-terminal`: `fontSize=13`; `files-editor`: `excludedDirectories` по умолчанию, `openDocumentsIn=This panel`; `russifier`: `language=ru`, `collectMissing=true`; `repo-tag`: `tagLength=3`, `compactTagLength=3`; `pult`: `llmTriage=false` (в комплекте этот разбор отключён в коде), `llmModel` по умолчанию; `provider-retry`: `maximumWait=24 hours`; `bb-guide`: всё включено; у `composer-labels`, `artifacts`, `folder-links`, `markdown-view`, `office-preview` настроек нет |
-| Встроенные активные | automations, bb--provider-usage, bb-account, bb-ai, bb-guide, concurrency-limit, connect, custom-instructions, drafts, environment-git-worktree, environment-personal-workspace, environment-project-checkout, inline-vis, keep-awake, monaco-editor, pdf-preview, provider-acp, provider-claude-code, provider-codex, provider-pi, provider-retry, push-notifications, scheduled-send, secrets, side-chat, simple-notes (Docs), tasks, thread-list |
-| Отключены | account-pool, agent-annotations, ask-user-question, bb--mcp, bb--prompt-library, bb--provider-acp-next, bb--storage-retention, file-tree, plugin-api-docs, plugin-api-tester, workflows — включать ради совпадения не нужно |
+| Встроенные активные | ask-user-question, automations, bb--composer, bb--git, bb--github-pr-status, bb--github-star, bb--provider-usage, bb-account, bb-ai, bb-guide, concurrency-limit, connect, custom-instructions, drafts, environment-personal-workspace, environment-project-checkout, inline-vis, keep-awake, monaco-editor, navigation, pdf-preview, provider-acp, provider-claude-code, provider-codex, provider-pi, provider-retry, push-notifications, scheduled-send, secrets, side-chat, simple-notes (Docs), tasks, thread-list |
+| Отключены | account-pool, agent-annotations, bb--connect-next, bb--mcp, bb--prompt-library, bb--storage-retention, environment-git-worktree, file-tree, plugin-api-docs, plugin-api-tester, workflows — включать ради совпадения не нужно |
 | Агенты | Claude Code (по умолчанию), Codex, Pi, ACP-агенты Kimi Code (`acp-kimi-code`, модели K3.1 — раздел 5) и Google Antigravity (в комплект не входит); Pi — Яндекс, Cloud.ru, LM Studio. Завершённые ответы Claude Code свёрнуты (`bb settings completed-turns claude-code collapse`) |
 | Клавиши | 4 переназначения: переход между панелями — Cmd+Shift+стрелки (mac) |
 | Тема | `atom-one_vibecom`, файлы темы совпадают с комплектом; подсветка кода — `atom-one_vibecom:dark` / `one-light` |
 | Боковая панель | в навигации — Tasks, New thread, Docs, Search threads; на строке треда — быстрое действие «В архив» |
 | Прочее | `confirmThreadArchive=true`, `allowFastServiceTier=true`, `showGitChanges=true`, `voiceTranscriptionEnabled=true`, AI-сервисы bb — Automatic (bb cloud), эксперименты `changelogPreview=false`, `serverMove=false`, `performanceDiagnostics=false`, `timelinePush=false` |
 
-С 30.10 изменились bb (0.50.1), версии плагинов комплекта, появились Kimi Code и Сторож лимитов с его квотами; клавиши,
-тема и общие настройки из комплекта те же (сверено 29.11 `bb settings show`, `bb plugin list`, `bb provider list`,
-`bb theme show`). Строки «Встроенные активные», «Отключены», «Боковая панель» и «Прочее» сверялись 30.10.
+С 29.11 изменились Сторож лимитов (0.6.0), появились свои просмотрщики картинок и видео (в работе, в комплект не входят) и
+внешний `media-viewer`; модели Kimi Code и тема те же (сверено 01.12 `bb plugin list`, `bb provider list`,
+`bb provider models acp-kimi-code`, `bb theme show`). Клавиши и общие настройки из комплекта сверены 29.11 `bb settings show`;
+«Боковая панель» и «Прочее» — 30.10.
 
 Правила агентам у Вадима — его `~/.bb/AGENTS.md`. Общие из них перенесены в шаблон комплекта
 (раздел 15); личные — бот-секретарь, выбор модели и effort для его тредов, инструкции по macOS на английском,
@@ -1463,6 +1469,10 @@ Get-Content -Path "$env:USERPROFILE\.bb\logs\host-daemon-stdio.log" -Tail 40
 - **Mac Вадима, bb 0.45.0, 04–11.10.2026; bb 0.46.0 — 11.10:** настройки и плагины сняты командами `bb settings`,
   `bb plugin list/source/config`, `bb provider models`; 11.10 снимок повторён на 0.46.0 и совпал, кроме
   списка встроенных плагинов (раздел 17).
+- **Комплект 0.8.0, bb 0.50.1, 01.12 (Сторож лимитов 0.6.0 — сводка провайдеров в карточке, узкая панель «Расход
+  провайдеров»):** двенадцать плагинов собраны с нуля, тесты прошли: Сторож лимитов 185/185 (+ `tsc --noEmit`), Explorer
+  393/393, остальные — с теми же числами, что в 0.7.0; установка как у bb из Git — все двенадцать. Сторож 0.6.0 работает у
+  Вадима. На сервере в контейнере 0.8.0 не ставился.
 - **Комплект 0.7.0, bb 0.50.1, 29.11 (Kimi Code с моделями K3.1, Сторож лимитов 0.5.1, сервер в контейнере):** двенадцать
   плагинов собраны с нуля, тесты прошли, Сторож лимитов 175/175, Explorer 393/393 — `npm ci` с lock-файлом комплекта снова
   проходит; установка как у bb из Git — все двенадцать. Kimi Code подключён и работает у Вадима (вход, модели K3.1, квоты в
