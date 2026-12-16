@@ -63,7 +63,7 @@ bb и хотя бы один агент уже должны работать. В
    удалённого плагина пропадут. Если плагин уже стоит из этой же папки комплекта (прошлый ZIP), не
    переустанавливай, а пересобери: `npm ci` (для `files-editor` и `floating-terminal` — `npm ci --ignore-scripts`),
    `bb plugin build .`, `bb plugin reload <id>` (ID — имя папки, не имя с `_vibecom`); сверь версию
-   в `bb plugin list` (`floating-terminal@0.6.2`, `files-editor@0.1.6`, `russifier@0.4.0`, `pult@0.4.6`,
+   в `bb plugin list` (`floating-terminal@0.6.2`, `files-editor@0.1.6`, `russifier@0.4.1`, `pult@0.4.6`,
    `repo-tag@0.1.0`, `artifacts@0.1.0`, `composer-labels@0.1.0`, `limit-guard@0.6.0`, `pi-models@0.2.0`, `parakeet-voice@0.2.0`, три просмотрщика — `@0.8.0`). Explorer_vibecom показывает
    Markdown через сервер Markdown_vibecom: без `markdown-view` его не ставь. Lockfile и версии не меняй. `files-editor` ставь npm 11 или новее: npm 10 (идёт с Node 22) падает на
    `Missing: pdfjs-dist@… from lock file`. Если `npm --version` ниже 11 — возьми npm из bb: bb из npm (сервер) —

@@ -1,6 +1,6 @@
 # Как установить и настроить bb как у Вадима
 
-Last Updated: 2026-12-17 · Комплект **0.9.1** · [История версий](CHANGELOG.md)
+Last Updated: 2026-12-17 · Комплект **0.9.2** · [История версий](CHANGELOG.md)
 
 Сборка проверена на macOS с bb 0.52.0. Для «Управления LLM-моделями» нужен bb 0.51+. Проверки прежних версий, Windows и Linux описаны в [разделе 21](#21-как-проверена-инструкция).
 
@@ -836,7 +836,7 @@ bb. Они не привязаны к конкретному репозитор�
 | `folder-links` | Folder links_vibecom | 0.8.0 | ✅ | ⚠️ проверено тестами | ⚠️ проверено тестами; ссылки — `file:///C:/…` |
 | `floating-terminal` | Terminal_vibecom | 0.6.2 | ✅ | ⚠️ | ⚠️ |
 | `files-editor` | Explorer_vibecom | 0.1.6 с правками | ✅ | ⚠️ без `Mac app` | ⚠️ без `Mac app` |
-| `russifier` | Русификатор_vibecom | 0.4.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
+| `russifier` | Русификатор_vibecom | 0.4.1, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `repo-tag` | Repo tags_vibecom | 0.1.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `pult` | Пульт_vibecom | 0.4.6, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `artifacts` | Важные артефакты_vibecom | 0.1.0, **бета**, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
@@ -978,7 +978,7 @@ bb покажет источник и попросит подтвердить. �
 
 Переводит подписи, меню, подсказки и ленту действий агента bb, встроенные плагины, Explorer_vibecom и
 Terminal_vibecom — в приложении и в браузере телефона. Переписку, код, поле ввода, названия тредов, проектов и
-файлов не трогает. Тред в переводе — «тред», effort — «Усилие», project checkout — «чекаут». Режимы доступа —
+файлов не трогает. Тред в переводе — «тред», в том числе окна и боковой тред, effort — «Усилие», project checkout — «чекаут». Режимы доступа —
 «Полный доступ», «Правки без подтверждения», «Автоподтверждение», «Режим планирования».
 
 По-английски остаётся то, что так видно в документации, интерфейсе провайдера и командах: уровни усилия
@@ -1281,7 +1281,7 @@ bb provider-retry status
 |---|---|
 | bb | 0.50.1, приложение на Mac |
 | Плагины | 62 всего: 51 running, 11 disabled |
-| Свои (в bb — `_vibecom`) | все двенадцать из комплекта. Версии у Вадима: `parakeet-voice` 0.2.0, `limit-guard` 0.6.0, `russifier` 0.4.0, `repo-tag` 0.1.0, `artifacts` 0.1.0, `composer-labels` 0.1.0, `floating-terminal` 0.6.2, `files-editor` 0.1.6, `pult` 0.4.6 — как в комплекте; `folder-links` 0.4.0, `markdown-view` и `office-preview` 0.1.0 из рабочей папки — код тот же, в комплекте нумеруются по комплекту, 0.8.0 |
+| Свои (в bb — `_vibecom`) | все двенадцать из комплекта. Версии у Вадима: `parakeet-voice` 0.2.0, `limit-guard` 0.6.0, `russifier` 0.4.1, `repo-tag` 0.1.0, `artifacts` 0.1.0, `composer-labels` 0.1.0, `floating-terminal` 0.6.2, `files-editor` 0.1.6, `pult` 0.4.6 — как в комплекте; `folder-links` 0.4.0, `markdown-view` и `office-preview` 0.1.0 из рабочей папки — код тот же, в комплекте нумеруются по комплекту, 0.8.0 |
 | Свои, не в комплекте | `provider-icons` 0.1.2 — иконка Gemini у провайдера Google Antigravity, самого провайдера в комплекте нет; `image-viewer` и `media-player` 0.1.0 — просмотр картинок и видео в Explorer, ещё в работе; `focus-probe` 0.1.0 — личная диагностика; `seller-workplace` 0.1.1 — рабочее место селлера из другого репозитория |
 | Внешние | `media-viewer` 0.1.0 из Git (`dhiyaancnirmal/bb-plugin-media-viewer`); `file-tree` 0.19.4 из Git — выключен; `file-manager` удалён, его заменяет Explorer_vibecom |
 | Настройки плагинов | `floating-terminal`: `fontSize=13`; `files-editor`: `excludedDirectories` по умолчанию, `openDocumentsIn=This panel`; `russifier`: `language=ru`, `collectMissing=true`; `repo-tag`: `tagLength=3`, `compactTagLength=3`; `pult`: `llmTriage=false` (в комплекте этот разбор отключён в коде), `llmModel` по умолчанию; `provider-retry`: `maximumWait=24 hours`; `bb-guide`: всё включено; у `composer-labels`, `artifacts`, `folder-links`, `markdown-view`, `office-preview` настроек нет |

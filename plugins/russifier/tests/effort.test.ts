@@ -57,3 +57,13 @@ test("effort levels in the menu and the composer stay English, task priorities d
   assert.equal(doc.querySelector("[role=radio]")!.getAttribute("aria-label"), "Low");
   assert.deepEqual([...doc.querySelectorAll("[data-bb-plugin=tasks] span")].map((s) => s.textContent), ["Высокий", "Средний"]);
 });
+
+test("the word «чат» is not used: thread, chat and conversation are all «тред»", () => {
+  for (const f of ["core.json", "builtin.json", "vibecom.json", "extra.json"]) {
+    for (const [en, ru] of Object.entries(load(f) as Record<string, string>)) {
+      assert.doesNotMatch(ru, /(?<![а-яё])чат/i, `${f}: ${en}`);
+    }
+  }
+  assert.equal(engine.translate("Side chat"), "Боковой тред");
+  assert.equal(engine.translate("Close focused chat pane"), "Закрыть активное окно треда");
+});

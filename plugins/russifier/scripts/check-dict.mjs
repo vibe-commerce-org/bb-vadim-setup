@@ -13,10 +13,10 @@ const quiet = process.argv.includes("--quiet");
 const files = ["core.json", "builtin.json", "vibecom.json", "extra.json", "skip.json"];
 
 // Rejected words: the user's decisions of 2026-10-13/14 (GLOSSARY.md).
-// A third item limits a rule to some keys: «чат» stays for bb's chat
-// (Side chat, chat pane), the thread itself is «тред» (the user, 2026-12-16).
+// A third item limits a rule to some keys. Thread, chat and conversation
+// are all «тред», no exceptions (the user, 2026-12-16 and 2026-12-17).
 const REJECTED = [
-  [/(?<![а-яё])чат/i, "thread → «тред»", (en) => /\bthreads?\b|thread's/i.test(en) && !/chat/i.test(en)],
+  [/(?<![а-яё])чат/i, "thread, chat → «тред»"],
   [/сайдбар/i, "sidebar → «боковая панель»"],
   [/одобр/i, "approval → «подтверждение»"],
   [/дифф/i, "diff → «изменения»"],
