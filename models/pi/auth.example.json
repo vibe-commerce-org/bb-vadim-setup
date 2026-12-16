@@ -1,4 +1,7 @@
 {
+  "neuraldeep": { "type": "api_key", "key": "YOUR_NEURALDEEP_API_KEY" },
+  "neuraldeep-free": { "type": "api_key", "key": "YOUR_NEURALDEEP_FREE_API_KEY" },
+  "mws": { "type": "api_key", "key": "YOUR_MWS_SERVICE_KEY" },
   "yandex": { "type": "api_key", "key": "YOUR_YANDEX_API_KEY" },
   "cloudru": { "type": "api_key", "key": "YOUR_CLOUD_RU_KEY_SECRET" }
 }

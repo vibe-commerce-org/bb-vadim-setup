@@ -1,19 +1,373 @@
 {
   "providers": {
+    "neuraldeep": {
+      "baseUrl": "https://api.neuraldeep.ru/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen 4 35B-A3B · NeuralDeep",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 7.5013,
+            "output": 45.0077,
+            "cacheRead": 1.8753,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash · NeuralDeep",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 30.9,
+            "output": 144.2,
+            "cacheRead": 0.927,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro · NeuralDeep",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 126.072,
+            "output": 317.8065,
+            "cacheRead": 3.559,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "glm-5.4",
+          "name": "GLM-5.4 · NeuralDeep",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 183.855,
+            "output": 577.83,
+            "cacheRead": 34.1445,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "glm-5.3-flash",
+          "name": "GLM-5.3 Flash · NeuralDeep",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1310720,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 22.0626,
+            "output": 73.542,
+            "cacheRead": 4.4125,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro · NeuralDeep",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 262.65,
+            "output": 1313.25,
+            "cacheRead": 26.265,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3.7-flash",
+          "name": "Qwen3.7 Flash · NeuralDeep",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 4.4125,
+            "output": 19.1209,
+            "cacheRead": 0.8825,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    "neuraldeep-free": {
+      "baseUrl": "https://api.neuraldeep.ru/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "qwen3.6-35b-a3b-noreason",
+          "name": "Qwen3.6 35B noreason · NeuralDeep Free",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 40000,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
     "yandex": {
       "baseUrl": "https://ai.api.cloud.yandex.net/v1",
       "api": "openai-completions",
       "models": [
-        { "id": "gpt://YOUR_FOLDER_ID/deepseek-v4.1-flash/latest", "name": "DeepSeek V4.1 Flash · Yandex", "reasoning": false, "input": ["text"], "contextWindow": 131072, "maxTokens": 16384 },
-        { "id": "gpt://YOUR_FOLDER_ID/qwen3.6-35b-a3b/latest", "name": "Qwen3.6 35B · Yandex", "reasoning": false, "input": ["text"], "contextWindow": 131072, "maxTokens": 16384 }
+        {
+          "id": "gpt://YOUR_FOLDER_ID/deepseek-v4.1-flash/latest",
+          "name": "DeepSeek V4.1 Flash · Yandex",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 16384
+        },
+        {
+          "id": "gpt://YOUR_FOLDER_ID/qwen3.6-35b-a3b/latest",
+          "name": "Qwen3.6 35B · Yandex",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 16384
+        },
+        {
+          "id": "gpt://YOUR_FOLDER_ID/aliceai-llm",
+          "name": "Алиса · Alice AI LLM · Яндекс Cloud",
+          "input": [
+            "text"
+          ],
+          "reasoning": false,
+          "contextWindow": 65536,
+          "maxTokens": 8192
+        }
+      ]
+    },
+    "mws": {
+      "baseUrl": "https://gpt.mwsapis.ru/projects/YOUR_MWS_PROJECT/openai/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "YOUR_MWS_GLM",
+          "name": "GLM-5.3 · MWS",
+          "input": [
+            "text"
+          ],
+          "reasoning": false,
+          "contextWindow": 131072,
+          "maxTokens": 16384
+        },
+        {
+          "id": "YOUR_MWS_KIMI",
+          "name": "Kimi K2.6 · MWS",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": false,
+          "contextWindow": 131072,
+          "maxTokens": 16384
+        }
       ]
     },
     "cloudru": {
       "baseUrl": "https://foundation-models.api.cloud.ru/v1",
       "api": "openai-completions",
       "models": [
-        { "id": "zai-org/GLM-5.2", "name": "GLM-5.2 · Cloud.ru", "reasoning": false, "input": ["text"], "contextWindow": 262144, "maxTokens": 32768 },
-        { "id": "moonshotai/Kimi-K2.6", "name": "Kimi K2.6 · Cloud.ru", "reasoning": false, "input": ["text"], "contextWindow": 262144, "maxTokens": 32768 }
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Pro",
+          "name": "DeepSeek V4 Pro · Cloud.ru",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 183,
+            "output": 732,
+            "cacheRead": 183,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "zai-org/GLM-5.3",
+          "name": "GLM-5.3 · Cloud.ru",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 32768,
+          "compat": {
+            "supportsDeveloperRole": false,
+            "thinkingFormat": "zai"
+          },
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "low",
+            "high": "high",
+            "xhigh": "high",
+            "max": "max"
+          },
+          "cost": {
+            "input": 173.1546,
+            "output": 606.0472,
+            "cacheRead": 43.2978,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "moonshotai/kimi-k3",
+          "name": "kimi-k3 · Cloud.ru",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 533.98,
+            "output": 2669.88,
+            "cacheRead": 53.4,
+            "cacheWrite": 533.98
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "name": "DeepSeek V4.1 Flash-1017 · Cloud.ru",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 64.94,
+            "output": 194.81,
+            "cacheRead": 6.5,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "name": "GLM-5.3-Flash · Cloud.ru",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 32768,
+          "compat": {
+            "supportsDeveloperRole": false,
+            "thinkingFormat": "zai"
+          },
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "low",
+            "high": "high",
+            "xhigh": "high",
+            "max": "max"
+          },
+          "cost": {
+            "input": 26.71,
+            "output": 89,
+            "cacheRead": 5.34,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "z-ai/glm-5.3-flashx",
+          "name": "GLM-5.3-FlashX · Cloud.ru",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 32768,
+          "compat": {
+            "supportsDeveloperRole": false,
+            "thinkingFormat": "zai"
+          },
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "low",
+            "high": "high",
+            "xhigh": "high",
+            "max": "max"
+          },
+          "cost": {
+            "input": 65.86,
+            "output": 222.49,
+            "cacheRead": 13.36,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-OCR-2",
+          "name": "DeepSeek OCR-2 · Cloud.ru (сканы)",
+          "reasoning": false,
+          "input": [
+            "image",
+            "text"
+          ],
+          "contextWindow": 8192,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 54.9,
+            "output": 61,
+            "cacheRead": 54.9,
+            "cacheWrite": 0
+          }
+        }
       ]
     },
     "lmstudio": {
@@ -21,9 +375,60 @@
       "api": "openai-completions",
       "apiKey": "lm-studio",
       "models": [
-        { "id": "qwen/qwen3.8-27b", "name": "Qwen3.8 27B · LM Studio", "reasoning": false, "input": ["text"], "contextWindow": 65536, "maxTokens": 16384 },
-        { "id": "qwen/qwen3.6-35b-a3b", "name": "Qwen3.6 35B A3B · LM Studio", "reasoning": false, "input": ["text"], "contextWindow": 65536, "maxTokens": 16384 }
+        {
+          "id": "qwen/qwen3.8-27b",
+          "name": "Qwen3.8 27B · LM Studio",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 65536,
+          "maxTokens": 16384
+        },
+        {
+          "id": "qwen/qwen3.6-35b-a3b",
+          "name": "Qwen3.6 35B A3B · LM Studio",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 65536,
+          "maxTokens": 16384
+        }
       ]
+    },
+    "omlx": {
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "Qwen3.5-2B-4bit",
+          "name": "Qwen3.5 2B · oMLX",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 4096,
+          "compat": {
+            "supportsDeveloperRole": false
+          }
+        },
+        {
+          "id": "Qwen2.5-0.5B-Instruct-4bit",
+          "name": "Qwen2.5 0.5B · oMLX",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "compat": {
+            "supportsDeveloperRole": false
+          }
+        }
+      ],
+      "apiKey": "omlx"
     }
   }
 }

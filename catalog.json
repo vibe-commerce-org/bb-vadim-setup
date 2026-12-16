@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "version": "0.8.0",
-  "tag": "v0.8.0",
+  "version": "0.9.1",
+  "tag": "v0.9.1",
   "repository": "https://github.com/vibe-commerce-org/bb-vadim-setup",
   "archive": {
     "name": "08-BB-VADIM-KIT.zip",
-    "url": "https://github.com/vibe-commerce-org/bb-vadim-setup/releases/download/v0.8.0/08-BB-VADIM-KIT.zip",
+    "url": "https://github.com/vibe-commerce-org/bb-vadim-setup/releases/download/v0.9.1/08-BB-VADIM-KIT.zip",
     "folder": "bb-vadim-kit",
     "mirrors": []
   },
-  "checked": "bb 0.50.1 на macOS, сверено 01.12; сервер bb в Docker на Linux — установка 30.11; Windows — bb 0.45.0",
-  "guide": "https://github.com/vibe-commerce-org/bb-vadim-setup/blob/v0.8.0/GUIDE.md",
+  "checked": "Для «Управления LLM-моделями» нужен bb 0.51 или новее. Проверки отдельных подключений и ограничения ОС указаны в руководстве.",
+  "guide": "https://github.com/vibe-commerce-org/bb-vadim-setup/blob/v0.9.1/GUIDE.md",
   "sections": [
     {
       "id": "theme",
@@ -33,9 +33,19 @@
       "intro": "Общие настройки bb, как у Вадима. Вашего агента, модель и разрешения агент не меняет."
     },
     {
+      "id": "accounts",
+      "title": "По аккаунту",
+      "intro": "Войдите в свой аккаунт. Набор моделей зависит от вашей подписки. Для этих агентов Pi не нужен."
+    },
+    {
       "id": "models",
-      "title": "Модели",
-      "intro": "Российские облака без VPN и локальная модель через агента Pi, модели Kimi K3.1 через агента Kimi Code. Регистрация, подписки и ключи — ваши: агент положит шаблоны или подключит агента, ключи вы впишете и в аккаунт войдёте сами."
+      "title": "По API через Pi",
+      "intro": "Отметьте одно или несколько облаков. Ключи добавите на своём компьютере. С каждым API идут управление моделями, Сторож лимитов и проверка панели расходов."
+    },
+    {
+      "id": "local-models",
+      "title": "Локально через Pi",
+      "intro": "Для моделей на вашем компьютере нужен запущенный сервер LM Studio или oMLX."
     }
   ],
   "items": [
@@ -164,8 +174,8 @@
       "id": "russifier",
       "section": "plugins",
       "name": "Русификатор_vibecom",
-      "version": "0.3.0",
-      "gives": "Подписи, меню и подсказки bb — на русском, в приложении и на телефоне. Переписку, код и названия файлов не трогает. Effort, режимы доступа, названия моделей и команды остаются по-английски — как в документации и у провайдера. Вернуть английский — одна настройка.",
+      "version": "0.4.0",
+      "gives": "Подписи, меню и подсказки bb — на русском, в приложении и на телефоне. Переписку, код и названия файлов не трогает. Треды, «Усилие» и режимы доступа — тоже по-русски; уровни усилия, названия моделей и команды остаются по-английски — как в документации и у провайдера. Вернуть английский — одна настройка.",
       "for": "Тем, кому удобнее интерфейс на русском",
       "os": {
         "macos": "yes",
@@ -311,7 +321,7 @@
       "section": "plugins",
       "name": "Сторож лимитов_vibecom",
       "version": "0.6.0",
-      "gives": "Следит за недельными лимитами Claude Code и Codex и за бюджетами платных моделей Pi (Gemini на Vertex, Яндекс, Cloud.ru). С 85 % недели переводит треды Claude на Sonnet и снижает effort, на 93 % и на 100 % бюджета держит новые ходы до вашего согласия, а при ошибке 429 у Gemini переводит тред на следующую модель цепочки. Квоты подписок Kimi Code и Google Antigravity показывает полосами и в панели bb «Расход провайдеров», ничего не переключая; у Kimi — своя иконка. Карточка — в подвале боковой панели: сводка всех провайдеров с действующими правилами и длинными шкалами, подробности раскрываются по нажатию, удобно и на телефоне. Сторож Codex по умолчанию выключен: он сам меняет effort тредов, включайте осознанно. Бюджеты Яндекса и Cloud.ru считают расход по ценам из настроек Pi — в шаблонах комплекта цен нет, блок покажет «расход не прочитан», пока вы их не впишете.",
+      "gives": "Следит за лимитами Claude Code, а по выбору и Codex. Показывает доступные квоты Kimi Code и Antigravity. Недельные бюджеты для API Яндекса и Cloud.ru требуют настроенных цен. Для NeuralDeep и MWS остановки по бюджету нет.",
       "for": "Тем, у кого лимит подписки кончается посреди недели или кто платит за модели Pi по токенам",
       "os": {
         "macos": "yes",
@@ -322,10 +332,18 @@
         "windows": "на Windows не проверялся",
         "linux": "на Linux не проверялся"
       },
-      "default": false,
+      "default": true,
       "docs": "#сторож-лимитов_vibecom--недельные-лимиты-и-бюджеты",
-      "tier": 3,
-      "short": "Лимиты подписок, бюджеты моделей и квоты Kimi под присмотром"
+      "tier": 1,
+      "short": "Лимиты подписок и бюджеты облаков",
+      "screens": [
+        {
+          "file": "plugins/limit-guard/docs/screens/guard.png",
+          "alt": "Сторож лимитов в bb. Лимиты подписок и бюджеты Яндекс Cloud и Cloud.ru",
+          "caption": "Сторож лимитов показывает расход, пороги предупреждения и остановки. Правила можно отключать по отдельности.",
+          "demo": true
+        }
+      ]
     },
     {
       "id": "parakeet-voice",
@@ -465,10 +483,166 @@
       "short": "Компьютер не засыпает при работе"
     },
     {
+      "id": "pi-models",
+      "section": "plugins",
+      "name": "Управление LLM-моделями",
+      "short": "Все агенты и модели в одном окне",
+      "gives": "Сравнение подключений по агентам и моделям. В Pi можно менять видимость и порядок моделей и проверять их ответы. Для облачных моделей проверка может быть платной. Требуется bb 0.51+.",
+      "os": {
+        "macos": "candidate",
+        "windows": "candidate",
+        "linux": "candidate"
+      },
+      "default": true,
+      "docs": "plugins/pi-models/README.md",
+      "version": "0.2.0",
+      "tier": 1,
+      "screens": [
+        {
+          "file": "plugins/pi-models/docs/screens/api.png",
+          "alt": "Выбор моделей по API в Pi. Список NeuralDeep, Яндекс Cloud, MWS GPT и Cloud.ru",
+          "caption": "В «Настроить Pi» откройте нужного провайдера и включите модели для меню треда.",
+          "demo": true
+        },
+        {
+          "file": "plugins/pi-models/docs/screens/local.png",
+          "alt": "Локальные модели Qwen в LM Studio и oMLX с отдельными переключателями в Pi",
+          "caption": "Откройте LM Studio или oMLX в Pi и включите модели, доступные на вашем компьютере.",
+          "demo": true
+        }
+      ]
+    },
+    {
+      "id": "provider-usage",
+      "section": "settings",
+      "name": "Расход провайдеров",
+      "short": "Проверка встроенной панели bb",
+      "gives": "Проверьте встроенную панель bb с доступными квотами и сроками сброса. Отдельная установка не нужна.",
+      "os": {
+        "macos": "candidate",
+        "windows": "candidate",
+        "linux": "candidate"
+      },
+      "default": true,
+      "docs": "models/pi/README.md",
+      "tier": 1,
+      "screens": [
+        {
+          "file": "plugins/provider-usage/docs/screens/usage.png",
+          "alt": "Расход провайдеров в bb. Квоты четырёх аккаунтов и время до сброса",
+          "caption": "В панели «Расход провайдеров» видно, сколько квоты использовано и когда она обновится.",
+          "demo": true
+        }
+      ]
+    },
+    {
+      "id": "claude-code",
+      "section": "accounts",
+      "name": "Claude Code",
+      "short": "Opus, Sonnet, Haiku и Fable",
+      "gives": "Проверка Claude Code в bb и вход в аккаунт Anthropic. Модели и режимы определяет ваш доступ.",
+      "os": {
+        "macos": "candidate",
+        "windows": "candidate",
+        "linux": "candidate"
+      },
+      "default": false,
+      "docs": "models/pi/README.md",
+      "recommends": [
+        "pi-models",
+        "limit-guard",
+        "provider-usage"
+      ]
+    },
+    {
+      "id": "codex",
+      "section": "accounts",
+      "name": "Codex",
+      "short": "Модели GPT в bb",
+      "gives": "Проверка агента Codex. Войдите в свой аккаунт ChatGPT и выберите доступную модель GPT.",
+      "os": {
+        "macos": "candidate",
+        "windows": "candidate",
+        "linux": "candidate"
+      },
+      "default": false,
+      "docs": "models/pi/README.md",
+      "recommends": [
+        "pi-models",
+        "limit-guard",
+        "provider-usage"
+      ]
+    },
+    {
+      "id": "kimi-code",
+      "section": "accounts",
+      "name": "Kimi Code",
+      "gives": "Отдельный агент через ACP. Войдите в свой аккаунт Kimi Code. Каталог зависит от подписки. Для работы по API вместо подписки выберите подходящее облако в разделе Pi.",
+      "for": "Тем, у кого есть подписка Kimi Code или кто хочет второго агента помимо Claude и Codex",
+      "os": {
+        "macos": "yes",
+        "windows": "candidate",
+        "linux": "candidate"
+      },
+      "os_notes": {
+        "windows": "на Windows не проверялся",
+        "linux": "в комплекте на Linux не проверялся; нужны Node.js и npx на сервере bb, вход — из окружения bb"
+      },
+      "default": false,
+      "docs": "#kimi-code-по-подписке--модели-k31",
+      "tier": 3,
+      "short": "Kimi по подписке",
+      "recommends": [
+        "pi-models",
+        "limit-guard",
+        "provider-usage"
+      ]
+    },
+    {
+      "id": "antigravity",
+      "section": "accounts",
+      "name": "Google Antigravity",
+      "short": "Gemini через аккаунт Google",
+      "gives": "Официальный агент Google через ACP. Проверьте доступность входа и каталога на своём устройстве. Иконка Gemini сама по себе не даёт доступа к моделям.",
+      "os": {
+        "macos": "candidate",
+        "windows": "candidate",
+        "linux": "candidate"
+      },
+      "default": false,
+      "docs": "models/pi/README.md",
+      "recommends": [
+        "pi-models",
+        "limit-guard",
+        "provider-usage"
+      ]
+    },
+    {
+      "id": "models-neuraldeep",
+      "section": "models",
+      "name": "NeuralDeep",
+      "short": "DeepSeek, Kimi, GLM и Qwen",
+      "gives": "DeepSeek V4.1 Flash и V4 Pro, Kimi K3.1 Pro, GLM-5.4 и 5.3 Flash, Qwen 4 35B и Qwen3.7 Flash. Для Free есть отдельная Qwen3.6 35B. Доступ определяется ключом и тарифом.",
+      "os": {
+        "macos": "candidate",
+        "windows": "candidate",
+        "linux": "candidate"
+      },
+      "default": false,
+      "docs": "models/pi/README.md",
+      "href": "https://hub.neuraldeep.ru/login?ref=8BFR2XQ",
+      "ref": true,
+      "requires": [
+        "pi-models",
+        "limit-guard",
+        "provider-usage"
+      ]
+    },
+    {
       "id": "models-yandex",
       "section": "models",
-      "name": "Яндекс AI Studio",
-      "gives": "DeepSeek V4.1 Flash через агента Pi: без VPN, оплата рублями российской картой, грант 4 000 ₽ на 60 дней новым пользователям. Яндекс письменно подтверждает работу в России — подходит для персональных данных покупателей.",
+      "name": "Яндекс Cloud",
+      "gives": "Подключение к AI Studio по своему API-ключу и ID каталога. Доступны Alice AI LLM, DeepSeek V4.1 Flash и Qwen3.6 35B.",
       "for": "Тем, кому нужна модель без VPN",
       "os": {
         "macos": "yes",
@@ -476,15 +650,43 @@
         "linux": "candidate"
       },
       "default": true,
-      "docs": "#6-путь-2-российское-облако-через-агента-pi",
-      "short": "DeepSeek без VPN, оплата рублями",
-      "tier": 1
+      "docs": "models/pi/README.md",
+      "short": "Алиса, DeepSeek и Qwen",
+      "tier": 1,
+      "href": "https://yandex.cloud/ru/services/ai-studio",
+      "ref": false,
+      "requires": [
+        "pi-models",
+        "limit-guard",
+        "provider-usage"
+      ]
+    },
+    {
+      "id": "models-mws",
+      "section": "models",
+      "name": "MWS GPT",
+      "short": "Модели вашего проекта MWS",
+      "gives": "Подключите активные развёртывания GPT Model Hub, например GLM и Kimi. Нужны ключ, имя проекта и имена развёртываний.",
+      "os": {
+        "macos": "candidate",
+        "windows": "candidate",
+        "linux": "candidate"
+      },
+      "default": false,
+      "docs": "models/pi/README.md",
+      "href": "https://mws.ru/services/mws-gpt/",
+      "ref": false,
+      "requires": [
+        "pi-models",
+        "limit-guard",
+        "provider-usage"
+      ]
     },
     {
       "id": "models-cloudru",
       "section": "models",
       "name": "Cloud.ru",
-      "gives": "GLM-5.2 и Kimi K2.6 через агента Pi: без VPN, оплата рублями по токенам; приветственный грант Cloud.ru на модели не тратится. Компании и ИП — по договору и счёту.",
+      "gives": "DeepSeek V4 Pro и V4.1 Flash-1017, GLM-5.3, Flash, FlashX и Kimi K3. Для распознавания сканов предусмотрена отдельная DeepSeek OCR-2.",
       "for": "Тем, кому нужна модель без VPN; компаниям с оплатой по счёту",
       "os": {
         "macos": "yes",
@@ -492,13 +694,20 @@
         "linux": "candidate"
       },
       "default": true,
-      "docs": "#6-путь-2-российское-облако-через-агента-pi",
-      "short": "GLM и Kimi без VPN, оплата рублями",
-      "tier": 1
+      "docs": "models/pi/README.md",
+      "short": "DeepSeek, GLM, Kimi и OCR",
+      "tier": 1,
+      "href": "https://cloud.ru/partners/referral/form?referralCode=761019344822",
+      "ref": true,
+      "requires": [
+        "pi-models",
+        "limit-guard",
+        "provider-usage"
+      ]
     },
     {
       "id": "models-lmstudio",
-      "section": "models",
+      "section": "local-models",
       "name": "Локальная модель (LM Studio)",
       "gives": "Qwen на вашем компьютере: бесплатно и без интернета, данные не покидают компьютер. Медленнее и слабее облака — результат проверяйте внимательно.",
       "for": "Владельцам мощных компьютеров: проверено на Mac M4 Pro с 48 ГБ памяти",
@@ -516,24 +725,18 @@
       "tier": 1
     },
     {
-      "id": "kimi-code",
-      "section": "models",
-      "name": "Kimi Code — модели K3.1",
-      "gives": "Агент Kimi Code от Moonshot AI в списке провайдеров bb, как Codex: модели Kimi K3.1 Pro и K3.1 Pro Highspeed, K3, K2.8 — набор приходит от вашего аккаунта и зависит от тарифа. Подключается из реестра агентов bb, версия Kimi Code закреплена (2.8.1). Нужна подписка Kimi Code на kimi.ai; входите вы сами по ссылке с кодом, ключей в чат не нужно. Квоты подписки показывает Сторож лимитов.",
-      "for": "Тем, у кого есть подписка Kimi Code или кто хочет второго агента помимо Claude и Codex",
+      "id": "models-omlx",
+      "section": "local-models",
+      "name": "Локальная модель (oMLX)",
+      "short": "Локальные модели Qwen на Mac",
+      "gives": "Подключите работающий сервер oMLX на Mac. Шаблон для Qwen3.5 2B и Qwen2.5 0.5B. Сверьте точные имена с локальным каталогом.",
       "os": {
-        "macos": "yes",
-        "windows": "candidate",
-        "linux": "candidate"
-      },
-      "os_notes": {
-        "windows": "на Windows не проверялся",
-        "linux": "в комплекте на Linux не проверялся; нужны Node.js и npx на сервере bb, вход — из окружения bb"
+        "macos": "candidate",
+        "windows": "no",
+        "linux": "no"
       },
       "default": false,
-      "docs": "#kimi-code-по-подписке--модели-k31",
-      "tier": 3,
-      "short": "Модели Kimi K3.1 вторым агентом"
+      "docs": "models/pi/README.md"
     }
   ],
   "presets": [
@@ -554,7 +757,7 @@
       "title": "Всё как у Вадима",
       "tier": 3,
       "default": true,
-      "intro": "Всё, что стоит у Вадима: ещё Пульт, «Важные артефакты» (бета), ссылки на папки, сторож лимитов, Kimi Code с моделями K3.1, голос без облака (bb 0.50+), его клавиши и компьютер без сна."
+      "intro": "Расширенный набор, Пульт, артефакты, ссылки на папки, Kimi Code, голос, клавиши и режим без сна. Дополнительные облака и аккаунты можно выбрать вручную."
     }
   ],
   "prompts": {

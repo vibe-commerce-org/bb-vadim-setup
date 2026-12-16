@@ -1,10 +1,17 @@
 {
   "format": 3,
-  "created": "2026-12-01",
+  "created": "2026-12-17",
   "name": "bb-vadim-kit",
-  "version": "0.8.0",
+  "version": "0.9.1",
   "license": "MIT",
   "checked_environment": [
+    {
+      "bb": "0.52.0",
+      "bb_sdk": "0.6.255",
+      "node": "25.2.1",
+      "os": "macOS",
+      "scope": "0.9.0 local candidate, 13 plugin builds, offline Pi configuration. No live installation or paid probes."
+    },
     {
       "bb": "0.46.1",
       "bb_sdk": "0.6.49",
@@ -56,15 +63,15 @@
     {
       "id": "markdown-view",
       "name": "Markdown_vibecom",
-      "version": "0.5.2",
+      "version": "0.8.0",
       "path": "plugins/markdown-view",
       "pinned_sdk": "0.6.15",
-      "tests": 29
+      "tests": 66
     },
     {
       "id": "office-preview",
       "name": "Office_vibecom",
-      "version": "0.5.2",
+      "version": "0.8.0",
       "path": "plugins/office-preview",
       "pinned_sdk": "0.6.15",
       "tests": 10
@@ -72,7 +79,7 @@
     {
       "id": "folder-links",
       "name": "Folder links_vibecom",
-      "version": "0.5.2",
+      "version": "0.8.0",
       "path": "plugins/folder-links",
       "pinned_sdk": "0.5.9",
       "tests": 56,
@@ -127,10 +134,10 @@
     {
       "id": "russifier",
       "name": "Русификатор_vibecom",
-      "version": "0.2.0",
+      "version": "0.4.0",
       "path": "plugins/russifier",
       "pinned_sdk": "0.6.37",
-      "tests": 19,
+      "tests": 26,
       "requires_bb": "0.46"
     },
     {
@@ -154,10 +161,10 @@
     {
       "id": "pult",
       "name": "Пульт_vibecom",
-      "version": "0.4.4",
+      "version": "0.4.6",
       "path": "plugins/pult",
       "pinned_sdk": "0.6.37",
-      "tests": 199,
+      "tests": 210,
       "requires_bb": "0.46"
     },
     {
@@ -169,6 +176,33 @@
       "tests": 6,
       "requires_bb": "0.46",
       "stage": "beta"
+    },
+    {
+      "id": "pi-models",
+      "path": "plugins/pi-models",
+      "version": "0.2.0",
+      "pinned_sdk": "0.6.216",
+      "tests": 15,
+      "name": "Управление LLM-моделями",
+      "requires_bb": "0.51.0"
+    },
+    {
+      "id": "limit-guard",
+      "path": "plugins/limit-guard",
+      "version": "0.6.0",
+      "pinned_sdk": "0.6.37",
+      "tests": 185,
+      "name": "Сторож лимитов_vibecom",
+      "requires_bb": "0.46"
+    },
+    {
+      "id": "parakeet-voice",
+      "path": "plugins/parakeet-voice",
+      "version": "0.2.0",
+      "pinned_sdk": "0.6.157",
+      "tests": 8,
+      "name": "Parakeet_vibecom",
+      "requires_bb": "0.50"
     }
   ],
   "theme": {
@@ -180,7 +214,8 @@
   },
   "models_templates": [
     "models/pi/models.json",
-    "models/pi/auth.example.json"
+    "models/pi/auth.example.json",
+    "models/pi/connect.mjs"
   ],
   "distribution": {
     "repository": "https://github.com/vibe-commerce-org/bb-vadim-setup",
@@ -199,18 +234,18 @@
   "files": [
     {
       "path": "AGENT-TASK.md",
-      "bytes": 29753,
-      "sha256": "ac8008d7f44b07c6536f9f12f09d1bb6faa5ef17ff63fa475e75aa3de9cc2722"
+      "bytes": 32570,
+      "sha256": "2df7c188e1a5b1f46d0691f2b53e14720f8f81e8ddbba9623ae603d520b951ac"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 39782,
-      "sha256": "99d012c393122535260f6bd26c2471bab213c2fbf6b35c2c183c0d502ec7bff5"
+      "bytes": 41371,
+      "sha256": "206327f18cc00a91525f9809bad9dce6d8b45e8a71cd902c13f76ebbb75e868b"
     },
     {
       "path": "GUIDE.md",
-      "bytes": 147525,
-      "sha256": "5414d2a6063c2d174106154981570d6c9f561c1c8d6f09b3a3bcb251e4f8168e"
+      "bytes": 145746,
+      "sha256": "4b76e143a29266151d572b87ec1c12263038aba7d374d0f0b246f47dae0a0531"
     },
     {
       "path": "LICENSE",
@@ -224,8 +259,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13765,
-      "sha256": "4eabe5e0242a717106ce80efa30aaadbfb3af827a90483f49fc100e00c2b8e49"
+      "bytes": 14940,
+      "sha256": "7cb1771c28e59244de44f50aeb5aae65c8f88cf9a5051f42908e9dbb03b351af"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -234,18 +269,18 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 49648,
-      "sha256": "4ddaa8404e2608d10035959641e53c036d16789674d55a4a522516de8e8ee18d"
+      "bytes": 54390,
+      "sha256": "4d3e6414217a3c83dfdafe39654b64a88ca694f758dceea8c4b28b3044a68ff3"
     },
     {
       "path": "VERSION",
       "bytes": 6,
-      "sha256": "a66780da23103beaf12432b418508966b31a2a3a787f9468a5b6cdaa8667c1ef"
+      "sha256": "179a5390966e85c2071a87c1b31de13df67460665196f6529f8c4986842f81e5"
     },
     {
       "path": "catalog.json",
-      "bytes": 34633,
-      "sha256": "50716d1dfc7fbffd5e3cd7ecf374807ff1e63142ff6db811554f7b2fa1f3590d"
+      "bytes": 40673,
+      "sha256": "337afa647c1c769fb20b90d3f564174095df393bb9c535ced0f7fc4d519d29a4"
     },
     {
       "path": "examples/README.md",
@@ -269,23 +304,28 @@
     },
     {
       "path": "models/pi/README.md",
-      "bytes": 915,
-      "sha256": "2401d2a14d912b832e199afe60a84ebe94fc910d4ef078efd157d16e7ffc093e"
+      "bytes": 6928,
+      "sha256": "806fe56a25e1aca3eb11a57090a42b6e5d0773e42c2495e61f55d8da84f2e527"
     },
     {
       "path": "models/pi/auth.example.json",
-      "bytes": 139,
-      "sha256": "cbdbf3d9ca2d2cc896d70cb69089f4e5800996e93fd4b8cbba182211880e47a9"
+      "bytes": 358,
+      "sha256": "5455e8aa87b629e4e6320268d55fe444007057593fba6cf658bd1008a7710952"
+    },
+    {
+      "path": "models/pi/connect.mjs",
+      "bytes": 4872,
+      "sha256": "25f264099d4d18838d527af52a1e8b2a417d488feba66912bf1c69101f7042a2"
     },
     {
       "path": "models/pi/models.json",
-      "bytes": 1476,
-      "sha256": "f3758e0b3cab867a5a28f4bbdbe44a703f0ab7205969d8b49a260b4711a4f38e"
+      "bytes": 10925,
+      "sha256": "fc74b2415a0b83e5b03e6ef035856e245910d1def8c68383a4c70c048b0d8e43"
     },
     {
       "path": "plugins/README.md",
-      "bytes": 5071,
-      "sha256": "87681dcdd1f54ef823fafaec40a51f8f649137ec9dbdd010ed99ecd6ca7e56b2"
+      "bytes": 5322,
+      "sha256": "cbe418567f5ad453985e68de9bbb98f72500375f25418866f1feb180c750652e"
     },
     {
       "path": "plugins/artifacts/LICENSE",
@@ -1424,8 +1464,8 @@
     },
     {
       "path": "plugins/limit-guard/README.md",
-      "bytes": 12792,
-      "sha256": "4d45536827f8eb5c3e37bc946f795643e5aa4b43ec5f28ce7368804218274a95"
+      "bytes": 13031,
+      "sha256": "d0e9332b2d5fedec73d0ecf0e8c128ba4e6a048dfecd9258e7a4bde5096d75e4"
     },
     {
       "path": "plugins/limit-guard/app.css",
@@ -1436,6 +1476,21 @@
       "path": "plugins/limit-guard/app.tsx",
       "bytes": 18017,
       "sha256": "9dd44d12d2b14311ae89d6628b8f1d50e92aec109f706fce7d57c7c58be42961"
+    },
+    {
+      "path": "plugins/limit-guard/docs/README.md",
+      "bytes": 229,
+      "sha256": "e01665042205086dca76a7bc359fc3e771eff580f1ae2fcd3e40307a905a8b19"
+    },
+    {
+      "path": "plugins/limit-guard/docs/screens/README.md",
+      "bytes": 221,
+      "sha256": "1533468ef0ff37f32e09156b1024d3b2b75b213ac9490cf0af0fc7b3ac57bb91"
+    },
+    {
+      "path": "plugins/limit-guard/docs/screens/guard.png",
+      "bytes": 77680,
+      "sha256": "65eaef0b398baee1cac64565e63ebb19976c1472235e08bebf28af3c0644c8a9"
     },
     {
       "path": "plugins/limit-guard/lib/antigravity.ts",
@@ -2133,6 +2188,131 @@
       "sha256": "7bf7fd1d1c4ddc5971dc4ef130be2f74326933603807a16c56714c007b0360b1"
     },
     {
+      "path": "plugins/pi-models/LICENSE",
+      "bytes": 1070,
+      "sha256": "b89c1394c40952ae54f2333fcef1d45dda360fbf8ea27b4d20361ba2794e3373"
+    },
+    {
+      "path": "plugins/pi-models/README.md",
+      "bytes": 3783,
+      "sha256": "f78d067cf116ea03795f5ef7343ec14a75b323b38f608edabe3920b8e375869f"
+    },
+    {
+      "path": "plugins/pi-models/app.css",
+      "bytes": 9042,
+      "sha256": "32ee9bd39110f2660a136d664dc45fbec59cae394af2883db5586718b28f4f22"
+    },
+    {
+      "path": "plugins/pi-models/app.tsx",
+      "bytes": 19723,
+      "sha256": "c031e5abdce5984ae2844d2ceb5342905c8ad91bd1c7fbdea044b643a6ecc5a2"
+    },
+    {
+      "path": "plugins/pi-models/contract.ts",
+      "bytes": 3007,
+      "sha256": "479da8e4bd2bd38575ccde28c54c794f3162fa095cf8fbf7b331b35d1412232f"
+    },
+    {
+      "path": "plugins/pi-models/directory-view.tsx",
+      "bytes": 6770,
+      "sha256": "b4af4b379eb7ae0c182c81047a0f3358a176c2f3224967ecbb501b73da28ea3b"
+    },
+    {
+      "path": "plugins/pi-models/directory.test.ts",
+      "bytes": 2867,
+      "sha256": "bdc9d990781bbf0b672d5ec34503d8244ae9c0eaf418ea318de08e7e5da0928f"
+    },
+    {
+      "path": "plugins/pi-models/directory.ts",
+      "bytes": 2861,
+      "sha256": "d1ce40fde6cf9405d8c64b085e0646f8de27adea5222d245e2f09d2f7322ac8a"
+    },
+    {
+      "path": "plugins/pi-models/docs/README.md",
+      "bytes": 388,
+      "sha256": "87cdb9f73d0a0550192322f9af04e963ef1b70cdba4db4c8cd9d853b2c4ac3fb"
+    },
+    {
+      "path": "plugins/pi-models/docs/screens/README.md",
+      "bytes": 372,
+      "sha256": "07378716b5f837b3794c389ad9d77e0bcefa3d193a0a2613af4683547c951821"
+    },
+    {
+      "path": "plugins/pi-models/docs/screens/api.png",
+      "bytes": 200124,
+      "sha256": "e27a35882b9969364dba8bc0d49138aa58b9c333c0af1418576285fef218441a"
+    },
+    {
+      "path": "plugins/pi-models/docs/screens/local.png",
+      "bytes": 141639,
+      "sha256": "f504ec6edd2ec55404edd74f316bd0d3ce498ed049b045abfa79d015ea8eacee"
+    },
+    {
+      "path": "plugins/pi-models/group.test.ts",
+      "bytes": 3497,
+      "sha256": "38ba39222a01ce13618a3f7011d12dd5beb792979d46fbf4490be733a36d95ba"
+    },
+    {
+      "path": "plugins/pi-models/ocr-sample.ts",
+      "bytes": 2117,
+      "sha256": "58868d2affd2b0b6759f3a07e3cb2e7c6f12793e4ac6944d2bf76e6cc88b3b55"
+    },
+    {
+      "path": "plugins/pi-models/order.test.ts",
+      "bytes": 5081,
+      "sha256": "3c6f677ca2998af9170d8020eebf8324b0d9a542dfddcfcb521f49b36cfcd8ac"
+    },
+    {
+      "path": "plugins/pi-models/order.ts",
+      "bytes": 12948,
+      "sha256": "8409c9808c7268f1b009041cc083ef22eb0c24619ddf34c8381ef5f02a5afaa5"
+    },
+    {
+      "path": "plugins/pi-models/package-lock.json",
+      "bytes": 7994,
+      "sha256": "630e17cdef2f16a55f9447860ae04be235edd32b2695e36c8ad76bcdb479ffe0"
+    },
+    {
+      "path": "plugins/pi-models/package.json",
+      "bytes": 771,
+      "sha256": "e74d8e98c1f76c90fe75117a2c97a5dda1f6aea89b157585af17f415a61dc038"
+    },
+    {
+      "path": "plugins/pi-models/pi.ts",
+      "bytes": 7991,
+      "sha256": "7f5c6b70277c130c9a215cf3f124ecaa93dc58f81cb7cedae80c86d17b669de8"
+    },
+    {
+      "path": "plugins/pi-models/server.ts",
+      "bytes": 11806,
+      "sha256": "01beefa38b5b04b1a04ad0c264cc6da9ae54c02f0973b3213234c8f63274ce09"
+    },
+    {
+      "path": "plugins/pi-models/tsconfig.json",
+      "bytes": 269,
+      "sha256": "b6e40ad346bfb8d1ab52dc8490bb8d3ac37070bf149f3475772283cecdb1daa6"
+    },
+    {
+      "path": "plugins/provider-usage/README.md",
+      "bytes": 425,
+      "sha256": "029ea3fe1071d1fd7e0e81890819689a2be9312271e565f8b9af3819664dce90"
+    },
+    {
+      "path": "plugins/provider-usage/docs/README.md",
+      "bytes": 235,
+      "sha256": "75a758561326115af552d8d707a5e3111d71362ca859a741e67119949840c7d4"
+    },
+    {
+      "path": "plugins/provider-usage/docs/screens/README.md",
+      "bytes": 227,
+      "sha256": "1e1078156d703c5cecacbd56bc0b3d12da1d53b75dba41ef4130eab2256cd203"
+    },
+    {
+      "path": "plugins/provider-usage/docs/screens/usage.png",
+      "bytes": 54617,
+      "sha256": "9607fdcc5a27f8dacd6bb401994e05115a2ae57107c49c799ae4cbb423445308"
+    },
+    {
       "path": "plugins/pult/LICENSE",
       "bytes": 1070,
       "sha256": "b89c1394c40952ae54f2333fcef1d45dda360fbf8ea27b4d20361ba2794e3373"
@@ -2574,8 +2754,8 @@
     },
     {
       "path": "plugins/russifier/GLOSSARY.md",
-      "bytes": 20824,
-      "sha256": "f0a1c9eac7ff85749f663e5baa1eb25be7b9e1c3a21cfe5d6590b925b52a01a3"
+      "bytes": 21884,
+      "sha256": "8258765d78e76cda27f998d7ed9378d8ee35cef52271629cec61268080929924"
     },
     {
       "path": "plugins/russifier/LICENSE",
@@ -2584,8 +2764,8 @@
     },
     {
       "path": "plugins/russifier/README.md",
-      "bytes": 2909,
-      "sha256": "8f9f1cc7d95ddc759d6b0478b5d33580e78519072666440c37d92d2957d05f22"
+      "bytes": 3186,
+      "sha256": "c71a822eb2830c0f92a3127cf0e35885a8f9ecf31c4689a8cef571a73dea989c"
     },
     {
       "path": "plugins/russifier/app.tsx",
@@ -2609,18 +2789,18 @@
     },
     {
       "path": "plugins/russifier/dict/builtin.json",
-      "bytes": 121665,
-      "sha256": "92ee2793a06ca6c5aa0c7f06584e36f7e956ddfd7c17fd59357740d931a53fe8"
+      "bytes": 122159,
+      "sha256": "8d34dc390753f4b594bad3c40608bfecd763f9b71f5c73250a946e7228533115"
     },
     {
       "path": "plugins/russifier/dict/core.json",
-      "bytes": 291545,
-      "sha256": "04e59412dd8fde11a2d54c921cb71d58dc7987b03288d69a7957d2da17baf879"
+      "bytes": 292883,
+      "sha256": "2f1f13b6b0f544385b730b075eaaf50c3cea9be938ff98e5cef3122094a3a93b"
     },
     {
       "path": "plugins/russifier/dict/extra.json",
-      "bytes": 4447,
-      "sha256": "58bae6c360c36e536a29a3addb7fb594a21786944b16ccb3c23307ed94af7dff"
+      "bytes": 5233,
+      "sha256": "5e64c9c26629cc5012e3706187d75bee75f13f3885300f3bb51ab821a10410ee"
     },
     {
       "path": "plugins/russifier/dict/skip.json",
@@ -2629,8 +2809,8 @@
     },
     {
       "path": "plugins/russifier/dict/vibecom.json",
-      "bytes": 27716,
-      "sha256": "7dde712a2c1a4a3331c0873dea74b18e2c38ac90f154fb876263aff90f31d317"
+      "bytes": 27700,
+      "sha256": "9c57492fffc558d897eaf3527c62ad68a70bb2f67bcfad3d59e0d6951861caf3"
     },
     {
       "path": "plugins/russifier/lib/controller.ts",
@@ -2649,8 +2829,8 @@
     },
     {
       "path": "plugins/russifier/lib/engine.ts",
-      "bytes": 11157,
-      "sha256": "cb53a3a13230daf79fe0198d0ccce35348f5f2d16657b2438b8ea458a2aec67e"
+      "bytes": 11449,
+      "sha256": "8c9347016028d673da2dff27bdb2966a3ad2d934d2845d597f7376fca0d7aacd"
     },
     {
       "path": "plugins/russifier/lib/icu.ts",
@@ -2664,23 +2844,23 @@
     },
     {
       "path": "plugins/russifier/lib/nouns.ts",
-      "bytes": 7940,
-      "sha256": "1820f24ff00159e2e5747cc0c8e0d9a6d4e1ac8ce30360b285458e7cca3cb7da"
+      "bytes": 7952,
+      "sha256": "1a8ddfb1346cc0a874c53ff37f662f4ba4f3d8f7766b8432ad8881023334c516"
     },
     {
       "path": "plugins/russifier/lib/protect.ts",
-      "bytes": 6565,
-      "sha256": "cf82e7f1c404c27de9b5a2087345c8af16a8d013368de700c911031ff35596dc"
+      "bytes": 6804,
+      "sha256": "2e818e6373c1dcb043d1e50ead52df6c46b8d2776c38ce1b1e9c5c0644ccdf1a"
     },
     {
       "path": "plugins/russifier/package-lock.json",
       "bytes": 25606,
-      "sha256": "54b0dec60d4f8bf91aeb179173a236b5717319a90d53c6fc0a2e54fe57cc8ec0"
+      "sha256": "c0b1b44449f27b41d2614768cbd264e8d6b820cc1b8c2f0043afe5e3effe11a9"
     },
     {
       "path": "plugins/russifier/package.json",
       "bytes": 1305,
-      "sha256": "a195676006065b1f410e7f405ad5d588f8650795075a2b4d6f495f1f2cbab281"
+      "sha256": "8d34c946a80c5385e43d26fb38d27ccbcf5b8dcc52dc9452e3561816abc34fdf"
     },
     {
       "path": "plugins/russifier/rpc.ts",
@@ -2689,8 +2869,8 @@
     },
     {
       "path": "plugins/russifier/scripts/check-dict.mjs",
-      "bytes": 4061,
-      "sha256": "c6cf10b17c7d2b5ca231e01f1c228ff90a8fe9cdb0f12391d2441acc2af76507"
+      "bytes": 4334,
+      "sha256": "7ce0ae9ffeba49f52c10f4ac791013ed8aeaba6166788fb55cba345a3a62b9cb"
     },
     {
       "path": "plugins/russifier/scripts/coverage.mjs",
@@ -2714,28 +2894,28 @@
     },
     {
       "path": "plugins/russifier/skills/russifier/SKILL.md",
-      "bytes": 4345,
-      "sha256": "704f8bdb72010e760f3ebf84ef63449b1440515aa0aa19ce9c40dc23527642cb"
+      "bytes": 4347,
+      "sha256": "86fd36949a4f5f20a7dcb2e9dc1973cb5af4f26da371adb43d1a09696e1631fc"
     },
     {
       "path": "plugins/russifier/tests/dom.test.ts",
-      "bytes": 7215,
-      "sha256": "f3dd7e08978c0b6ef689300b48a968e07a8dd134bbaa1137fd30094654cbdbcc"
+      "bytes": 7227,
+      "sha256": "a67378aa88cdde25bda0257b7197fc04c2cc60611249389fa8d91fc987c7f3d5"
     },
     {
       "path": "plugins/russifier/tests/effort.test.ts",
-      "bytes": 2614,
-      "sha256": "d4ee59e2ddbbb46a6dc6460163fac4c0997bfc993da790ab92fb3644158c5c2d"
+      "bytes": 3447,
+      "sha256": "03d6d6e8f28b10b861bf5854c6b352ed3acac045428cd6dc5f4c15833c97bf21"
     },
     {
       "path": "plugins/russifier/tests/engine.test.ts",
-      "bytes": 5573,
-      "sha256": "489fc9700128456d169051d19a928163fb81db4400e60601db3ac766b62ad939"
+      "bytes": 5906,
+      "sha256": "c482762b63f1ecd3943cb49f7420d3fc6240a6306607a07b777a85365ebc5445"
     },
     {
       "path": "plugins/russifier/tests/user-data.test.ts",
-      "bytes": 9090,
-      "sha256": "5b40a4efcaaa9c7a96fc74be3b35eb6d7a70c85b025cbfafb24364ef8ea30707"
+      "bytes": 9338,
+      "sha256": "67f90753aa44d48a722d887f3b33de66ce52e983b6e89877bd1436a83a5df9a6"
     },
     {
       "path": "plugins/russifier/tsconfig.json",

@@ -13,8 +13,10 @@ const quiet = process.argv.includes("--quiet");
 const files = ["core.json", "builtin.json", "vibecom.json", "extra.json", "skip.json"];
 
 // Rejected words: the user's decisions of 2026-10-13/14 (GLOSSARY.md).
+// A third item limits a rule to some keys: «чат» stays for bb's chat
+// (Side chat, chat pane), the thread itself is «тред» (the user, 2026-12-16).
 const REJECTED = [
-  [/тред/i, "thread → «чат»"],
+  [/(?<![а-яё])чат/i, "thread → «тред»", (en) => /\bthreads?\b|thread's/i.test(en) && !/chat/i.test(en)],
   [/сайдбар/i, "sidebar → «боковая панель»"],
   [/одобр/i, "approval → «подтверждение»"],
   [/дифф/i, "diff → «изменения»"],
@@ -27,7 +29,7 @@ const REJECTED = [
   [/\bслить\b|\bслито\b|\bсмерж/i, "merge → «влить»"],
   [/пожалуйста/i, "без «Пожалуйста»"],
   [/воркспейс|рабоч\S* пространств/i, "workspace → «рабочая папка»"],
-  [/чекаут/i, "checkout → «основная копия»"],
+  [/основн\S* копи/i, "checkout → «чекаут»"],
 ];
 
 const errors = [];
@@ -70,8 +72,8 @@ for (const file of files) {
     }
     if ((ru.match(/\{/g) ?? []).length !== (ru.match(/\}/g) ?? []).length) errors.push(`${file}: «${en}» → «${ru}»: unbalanced braces`);
 
-    for (const [re, rule] of REJECTED) {
-      if (re.test(ru)) warnings.push(`${file}: «${en}» → «${ru}»: ${rule}`);
+    for (const [re, rule, applies] of REJECTED) {
+      if ((!applies || applies(en)) && re.test(ru)) warnings.push(`${file}: «${en}» → «${ru}»: ${rule}`);
     }
     if (en.length <= 16 && !keyArgs.size && ru.length > Math.max(en.length * 2, en.length + 12)) {
       warnings.push(`${file}: long label «${en}» → «${ru}» (${en.length} → ${ru.length})`);

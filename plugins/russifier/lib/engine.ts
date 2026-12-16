@@ -154,6 +154,13 @@ export class Engine {
     const pattern: Pattern = { key, re, message: parseMessage(ru), startsWithArg, literal, tokens };
     const bucket = startsWithArg ? "*" : firstWord(key);
     const list = this.buckets.get(bucket);
+    // The same template in a later dictionary replaces the earlier one, as for
+    // exact strings: extra.json fixes must win over builtin.json.
+    const same = list?.findIndex((p) => p.key === key) ?? -1;
+    if (list && same >= 0) {
+      list[same] = pattern;
+      return false;
+    }
     if (list) list.push(pattern);
     else this.buckets.set(bucket, [pattern]);
     return true;

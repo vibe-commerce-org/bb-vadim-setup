@@ -5,11 +5,11 @@ import { DomTranslator } from "../lib/dom.ts";
 import { Engine } from "../lib/engine.ts";
 
 const engine = new Engine({
-  "New thread": "Новый чат",
+  "New thread": "Новый тред",
   "Ask a follow-up": "Напишите следующее сообщение",
   Archive: "В архив",
   "Toggle sidebar": "Показать или скрыть боковую панель",
-  "Search threads": "Поиск чатов",
+  "Search threads": "Поиск тредов",
   Settings: "Настройки",
   "Explored {0}": "Изучено: {0}",
   "Open {0}": "Открыть {0}",
@@ -60,9 +60,9 @@ test("translates the interface and leaves the user's data byte for byte", () => 
   assert.equal(doc.querySelector("a[data-sidebar-thread-id]")!.getAttribute("aria-label"), "Открыть Settings");
   assert.equal(doc.querySelector("[data-bb-plugin=thread-list] span")!.textContent, "В архив");
   assert.equal(doc.querySelector("[data-timeline-row-id] span")!.textContent, "Изучено: 4 списка, 1 файл");
-  assert.equal(doc.querySelector("input")!.getAttribute("placeholder"), "Поиск чатов");
+  assert.equal(doc.querySelector("input")!.getAttribute("placeholder"), "Поиск тредов");
   assert.equal((doc.querySelector("input") as HTMLInputElement).value, "Archive");
-  assert.equal(doc.querySelector("textarea")!.getAttribute("placeholder"), "Поиск чатов");
+  assert.equal(doc.querySelector("textarea")!.getAttribute("placeholder"), "Поиск тредов");
   assert.equal(doc.querySelector("textarea")!.textContent, "Archive");
 
   const protectedAfter = [...doc.querySelectorAll("[data-message-column], [data-plan-step-status], [role=tree], .ProseMirror, .bb-thread-title, [data-bb-plugin=simple-notes]")].map((el) => el.outerHTML);
@@ -73,7 +73,7 @@ test("the prompt editor is translated by CSS, not by touching it", () => {
   const { doc, translator } = setup();
   translator.start();
   const style = doc.querySelector("style[data-russifier]")!;
-  assert.match(style.textContent ?? "", /\[data-placeholder="New thread"\]::before\{content:"Новый чат"\}/);
+  assert.match(style.textContent ?? "", /\[data-placeholder="New thread"\]::before\{content:"Новый тред"\}/);
   assert.equal(doc.querySelector("p.is-editor-empty")!.getAttribute("data-placeholder"), "New thread");
   const form = doc.querySelector("form[data-promptbox]") as HTMLElement;
   assert.equal(form.style.getPropertyValue("--promptbox-container-compact-placeholder"), JSON.stringify("Напишите следующее сообщение"));
@@ -96,7 +96,7 @@ test("what React renders later is translated; its own updates too", async () => 
   added.textContent = "New thread";
   doc.querySelector("nav")!.appendChild(added);
   await tick();
-  assert.equal(added.textContent, "Новый чат");
+  assert.equal(added.textContent, "Новый тред");
 
   const label = doc.querySelector("nav > span")!.firstChild as Text;
   label.data = "Archive"; // React sets nodeValue on its next render

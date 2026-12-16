@@ -1,11 +1,8 @@
 # Как установить и настроить bb как у Вадима
 
-Last Updated: 2026-12-01 · Комплект **0.8.0** (история версий — `CHANGELOG.md` в комплекте)
-Проверенная среда: **bb 0.50.1, macOS на Apple Silicon** (21.11 все двенадцать плагинов комплекта собраны с нуля
-и прошли тесты; до 07.11 комплект проверялся на 0.46.1, до 11.10 — на 0.45.0). **На bb 0.48** (вышел 28.10) комплект проверен только
-сборкой и тестами против его SDK, живой bb 0.48 не запускался — [раздел 21](#21-как-проверена-инструкция). **Windows проверена Вадимом 08.10.2026** на 0.45.0;
-маршрут установки (нативная Windows или WSL) не уточнён. Linux-сервер описан по официальной
-документации; на настоящем сервере эти шаги не проверялись.
+Last Updated: 2026-12-17 · Комплект **0.9.1** · [История версий](CHANGELOG.md)
+
+Сборка проверена на macOS с bb 0.52.0. Для «Управления LLM-моделями» нужен bb 0.51+. Проверки прежних версий, Windows и Linux описаны в [разделе 21](#21-как-проверена-инструкция).
 
 bb — приложение, в котором вы даёте задания ИИ-агентам и рядом читаете и правите их результаты:
 документы, таблицы, папки, терминал. Инструкция ведёт от чистого компьютера до среды как у Вадима.
@@ -14,7 +11,7 @@ bb — приложение, в котором вы даёте задания И
 Инструкция состоит из двух файлов. Пересылайте **оба**:
 
 - **этот файл** — `08-BB-VADIM-SETUP.md`;
-- **комплект** `08-BB-VADIM-KIT.zip` — тема, двенадцать плагинов, шаблоны
+- **комплект** `08-BB-VADIM-KIT.zip` — тема, тринадцать плагинов, шаблоны
   для подключения российских моделей и правила для агентов. Внутри нет ключей, паролей и личных данных.
 
 Внутри ZIP лежит `GUIDE.md` — этот же текст. Команды удобнее копировать оттуда, а не из PDF.
@@ -52,15 +49,17 @@ bb — приложение, в котором вы даёте задания И
 
 | Возможность | Что используется | Откуда |
 |---|---|---|
-| Агенты Claude Code и Codex по подписке | провайдеры bb | официальные установщики |
-| Российские модели Яндекса и Cloud.ru без VPN, локальные модели | агент Pi | установщик Pi + шаблоны из ZIP |
+| Claude Code, Codex, Kimi Code, Google Antigravity | Вход по аккаунту | Интеграции bb |
+| NeuralDeep, Яндекс Cloud с Алисой, MWS, Cloud.ru, LM Studio и oMLX | Pi | Шаблоны и скрипт из ZIP |
+| Каталог по агентам и семействам, настройка Pi | Управление LLM-моделями | ZIP |
+| Квоты и сроки сброса | Расход провайдеров | Встроено в bb |
 | Цвета интерфейса и подсветка кода | тема `atom-one_vibecom` (One Dark / One Light) | ZIP |
 | Терминал рядом с чатом, в том числе с телефона | встроенный терминал + Terminal_vibecom 0.6.2: вкладка в правой панели, исправленная вставка | ZIP |
 | Дерево проекта или домашней папки, поиск, редактор, операции с файлами, загрузка и скачивание; PDF, офис и Markdown открываются рядом с деревом | Explorer_vibecom (копия Files editor 0.1.6) | ZIP |
 | Markdown как в Typora, правка, ссылки между файлами и репозиториями | Markdown_vibecom | ZIP |
 | Excel, Word, PowerPoint рядом с чатом | Office_vibecom | ZIP |
 | Клик по папке в ответе агента открывает её дерево | Folder links_vibecom | ZIP; на Windows — проверено тестами |
-| Интерфейс bb на русском; effort, режимы доступа и названия моделей — по-английски | Русификатор_vibecom | ZIP |
+| Интерфейс bb на русском, включая «Усилие» и режимы доступа; уровни усилия и названия моделей — по-английски | Русификатор_vibecom | ZIP |
 | Тег репозитория у каждого треда в боковой панели | Repo tags_vibecom | ZIP |
 | Какие треды ждут вас, приоритеты задач Сейчас / Дальше / Потом | Пульт_vibecom | ZIP |
 | Бриф, план и важные файлы треда во вкладке справа | Важные артефакты_vibecom (бета) | ZIP |
@@ -548,19 +547,16 @@ Get-ChildItem "$env:USERPROFILE\Developer\bb-vadim-kit"
 
 ## Часть 2. Подключить модель
 
-bb — среда для работы с агентами. Сама языковая модель — «мозги» агента — работает
-в облаке или на вашем компьютере. Есть три пути, их можно совмещать.
+Сначала выберите, чем решать задачу. Например, код можно писать с помощью Claude в Claude Code. Если закончилась квота, можно передать краткий итог в новый тред с DeepSeek через Pi. Убедитесь, что данные можно передавать другому сервису.
 
-| | **Путь 1. Claude или ChatGPT по подписке** | **Путь 2. Российское облако: Яндекс или Cloud.ru** | **Путь 3. Локальная модель** |
-|---|---|---|---|
-| VPN | Нужен: из РФ поставщик доступ закрыл | Не нужен | Не нужен, работает без интернета |
-| Оплата | Около $20 в месяц, зарубежной картой или через посредника | Рублями, российской картой; компании — по счёту | Бесплатно |
-| Чтобы попробовать | Сразу платно | Яндекс: грант новым пользователям, 4 000 ₽ на 60 дней. Cloud.ru: приветственный грант на модели не тратится | Нужен мощный компьютер |
-| Агент в bb | Claude Code или Codex | Pi | Pi |
-| Модели | Claude Opus, GPT | DeepSeek V4.1 Flash (Яндекс), GLM-5.2 и Kimi K2.6 (Cloud.ru) | Qwen3.8 27B, Qwen3.6 35B |
-| Где проверено | ✅ Mac · ⚠️ Windows, Linux — не проверены | ✅ Mac · ⚠️ Windows, Linux — не проверены | ✅ Mac · ⚠️ Windows — не проверена · ✗ VPS без видеокарты не подходит |
+| Способ | Что выбрать | Когда подойдёт |
+|---|---|---|
+| По аккаунту | Claude Code, Codex, Kimi Code, Google Antigravity | Уже есть доступ у одного из агентов |
+| По API через Pi | NeuralDeep, Яндекс Cloud, MWS GPT, Cloud.ru | Нужна другая модель или запасной вариант с отдельным балансом |
+| Локально через Pi | LM Studio, oMLX | Модель уже работает на вашем компьютере |
+| Инструменты | Управление LLM-моделями, Сторож лимитов, Расход провайдеров | Сравнить подключения и следить за квотами |
 
-Не знаете, что выбрать, — начните с пути 2 в Яндексе: на старте его оплачивает грант, и VPN не нужен.
+Можно начать с одного аккаунта без Pi. На странице выбора комплекта каждое облако доступно отдельно. Даже для четырёх API устанавливаются только два общих плагина и проверяется встроенная панель расходов. Дополнительно можно выбрать «Модель и эффорт» и «Повтор после лимита».
 
 ### 5. Путь 1. Claude Code или Codex по подписке
 
@@ -575,8 +571,11 @@ bb — среда для работы с агентами. Сама языков
 → «Sign in with ChatGPT». На сервере без браузера см. блок Linux, шаг L5.
 После входа полностью перезапустите bb: агент появится в списке провайдеров.
 
-Если упрётесь в лимит подписки, bb подождёт обновления лимита и продолжит работу сам
-(плагин Provider retry, раздел 16).
+«Повтор после лимита» работает для поддерживаемых ошибок Claude Code и Codex. При пустом балансе или неизвестном сроке сброса автоматическое продолжение не гарантируется.
+
+#### Google Antigravity
+
+Проверьте Settings → Providers и доступность интеграции Google Antigravity через ACP. Выполните вход в Google. Команда `bb provider models acp-antigravity` показывает доступные вашему аккаунту модели. Если интеграция выключена или отсутствует, значок Gemini не даёт доступа сам по себе.
 
 #### Kimi Code по подписке — модели K3.1
 
@@ -611,89 +610,28 @@ Kimi Code — агент Moonshot AI. В bb он подключается как
 
 Проверка: `pi --version` показывает номер версии (у Вадима 1.1.0).
 
-**2. Получите ключ облака.** Ключ показывают **один раз**: сразу сохраните в менеджер паролей.
-Подойдёт любое облако, можно оба.
+**2. Выберите облако и получите ключ.** Храните ключ в менеджере паролей. У NeuralDeep и Cloud.ru ниже реферальные ссылки Вадима, у Яндекса и MWS обычные.
 
-*Яндекс AI Studio — DeepSeek V4.1 Flash*
+- [NeuralDeep](https://hub.neuraldeep.ru/login?ref=8BFR2XQ). Для DeepSeek V4.1 Flash используется `deepseek-v4.1-flash`. В набор также входят DeepSeek V4 Pro, Qwen 4, Qwen3.7 Flash, GLM-5.4 и 5.3 Flash, Kimi K3.1 Pro. Для Qwen3.6 без рассуждения предусмотрен отдельный ключ Free. Проверьте доступ своего тарифа.
+- [Яндекс Cloud][yandex-ai-studio]. В AI Studio создайте API-ключ и запишите ID каталога. Доступны DeepSeek V4.1 Flash, Qwen3.6 и [Алиса](https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/generation/models). У Алисы ID `aliceai-llm` и временное ограничение 65 536 токенов на 16.12.2026.
+- [MWS GPT](https://mws.ru/services/mws-gpt/). Создайте ключ сервисного аккаунта с ролью gpt.inferencer. В GPT Model Hub нужны имя проекта и имена развёртываний со статусом Active. В примере GLM-5.3 и Kimi K2.6. Достаточно одного.
+- [Cloud.ru][cloud-ru]. В Evolution → Foundation Models нужен Key Secret сервисного аккаунта уровня проекта. Шаблон содержит DeepSeek V4 Pro, V4.1 Flash-1017, OCR-2 для сканов, GLM-5.3, Flash, FlashX и Kimi K3.
 
-1. Зарегистрируйтесь в [Yandex AI Studio][yandex-ai-studio] с Яндекс ID и создайте платёжный аккаунт.
-   **Карту привяжите сразу при создании**: если привязать позже, грант 4 000 ₽ не начислят.
-2. В AI Studio нажмите «Создать API-ключ» справа вверху → выберите срок → «Создать». Сохраните секретный ключ.
-3. Запишите **ID каталога**: он нужен в шаге 3.
+**3. Подключите только выбранные сервисы.** В папке профиля Pi (обычно `~/.pi/agent`, на Windows — `%USERPROFILE%\.pi\agent`) заполните `auth.json` по образцу `models/pi/auth.example.json`. Внесите ключи в локальном редакторе и сохраните остальные записи. Не передавайте ключи агенту. На macOS и Linux ограничьте доступ к файлу через `chmod 600 ~/.pi/agent/auth.json`.
 
-*Cloud.ru — GLM-5.2 и Kimi K2.6*
+В корне распакованного комплекта выполните нужные команды. Замените ID каталога, имя проекта и имена активных развёртываний своими. У MWS оставьте только имеющиеся развёртывания.
 
-1. Зарегистрируйтесь в [Cloud.ru][cloud-ru] по телефону и почте или через Сбер ID.
-2. Привяжите карту в разделе «Контроль затрат». Придут 4 000 приветственных бонусов на 60 дней, но
-   **на модели они не тратятся**: по правилам акции Cloud.ru грант не распространяется на Foundation
-   Models. Модели оплачиваются рублями по токенам.
-   Компании и ИП подключаются по договору и платят по счёту.
-3. В личном кабинете: **Evolution → Foundation Models**.
-4. Создайте сервисный аккаунт: меню (девять точек) → «Пользователи» → «Сервисные аккаунты» →
-   «Создать аккаунт», уровень — **«Проект»**.
-5. Откройте аккаунт → «Учетные данные доступа» → «Создать API-ключ». Сервис — Foundation Models, срок — 90 дней.
-6. Скопируйте **Key Secret**: после закрытия окна его больше не покажут.
-
-Нужен ключ **сервисного аккаунта уровня «Проект»**. С другим ключом список моделей виден,
-а запрос к модели падает с ошибкой 401.
-
-**3. Подключите модели к Pi.** У Pi два файла в папке `.pi/agent` в домашней папке:
-`models.json` — какие модели подключены, без ключей; `auth.json` — ваши ключи.
-Готовые шаблоны лежат в комплекте: `models/pi/models.json` и `models/pi/auth.example.json`.
-
-Если файла `~/.pi/agent/models.json` у вас ещё нет — скопируйте шаблон. Если есть, не перезаписывайте:
-добавьте нужные блоки из шаблона внутрь `"providers"` своего файла.
-
-macOS и Linux, из папки распакованного комплекта ([как распаковать](#распакуйте-комплект)):
-
-```bash
-cd ~/Developer/bb-vadim-kit
+```sh
+node models/pi/connect.mjs neuraldeep
+node models/pi/connect.mjs neuraldeep-free
+node models/pi/connect.mjs yandex --folder YOUR_FOLDER_ID
+node models/pi/connect.mjs mws --project YOUR_MWS_PROJECT --glm YOUR_MWS_GLM --kimi YOUR_MWS_KIMI
+node models/pi/connect.mjs cloudru
 ```
 
+Скрипт работает без сети. Существующие модели сохраняются. Если нет ключа, проект не указан или адрес отличается, скрипт объяснит, что осталось сделать. При добавлении моделей в существующий файл сохраняет резервную копию. Подробности и откат — [Подключение Pi](models/pi/README.md).
 
-```bash
-mkdir -p ~/.pi/agent
-cp -n models/pi/models.json ~/.pi/agent/models.json
-cp -n models/pi/auth.example.json ~/.pi/agent/auth.json
-chmod 600 ~/.pi/agent/auth.json
-```
-
-Windows (PowerShell):
-
-```powershell
-cd "$env:USERPROFILE\Developer\bb-vadim-kit"
-```
-
-
-```powershell
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.pi\agent" | Out-Null
-if (-not (Test-Path "$env:USERPROFILE\.pi\agent\models.json")) { Copy-Item models\pi\models.json "$env:USERPROFILE\.pi\agent\models.json" }
-if (-not (Test-Path "$env:USERPROFILE\.pi\agent\auth.json")) { Copy-Item models\pi\auth.example.json "$env:USERPROFILE\.pi\agent\auth.json" }
-```
-
-Папка `.pi` скрыта в Finder и Проводнике, поэтому откройте файлы командой:
-macOS — `open -e ~/.pi/agent/models.json ~/.pi/agent/auth.json`;
-Linux — `nano ~/.pi/agent/models.json`, затем `nano ~/.pi/agent/auth.json`;
-Windows — `notepad "$env:USERPROFILE\.pi\agent\models.json"` и `notepad "$env:USERPROFILE\.pi\agent\auth.json"`.
-
-Замените:
-
-- в `models.json` — `YOUR_FOLDER_ID` на ID каталога Яндекса (встречается два раза). ID каталога —
-  строка вида `b1g…`, её видно на странице каталога в [консоли Yandex Cloud](https://console.yandex.cloud).
-  ⚠️ Где он показан в самом AI Studio, не проверялось;
-- в `auth.json` — `YOUR_YANDEX_API_KEY` и `YOUR_CLOUD_RU_KEY_SECRET` на свои ключи.
-  Подключили одно облако — удалите строку второго и запятую перед закрывающей скобкой.
-
-Удалите из `models.json` блоки провайдеров, которыми не пользуетесь (`yandex`, `cloudru` или `lmstudio`):
-иначе их модели будут в списке и падать с ошибкой. Если `auth.json` у вас уже был, команда выше его
-не тронула — допишите в него нужные строки из `models/pi/auth.example.json`.
-
-У Яндекса модель указывается только полным ID с `/latest` на конце: короткое имя даёт ошибку.
-Файл `auth.json` никому не пересылайте и не кладите в репозиторий.
-
-**4. Проверьте в bb.** Перезапустите bb, создайте тред, выберите агента **Pi** и модель,
-например **DeepSeek V4.1 Flash · Yandex** или **GLM-5.2 · Cloud.ru**. Список моделей виден и командой
-`bb provider models pi`.
+**4. Проверьте в bb.** Посмотрите `bb provider models pi`. В разделе «Управление LLM-моделями» видны агенты, семейства моделей и способы доступа. Выбирайте модель в меню треда. Для скрытых моделей проверьте список «Настроить Pi». Кнопка проверки делает запрос, который может тарифицироваться. Ответ на запрос и работа инструментов проверяются отдельно.
 
 ### 7. Путь 3. Локальная модель
 
@@ -705,8 +643,9 @@ Windows — `notepad "$env:USERPROFILE\.pi\agent\models.json"` и `notepad "$env
 2. В настройках LM Studio поставьте контекст по умолчанию **от 64 тыс. токенов**: при стандартных 8 192 агент
    не помещается.
 3. Включите сервер: вкладка **Developer** → **Status** → **Running**.
-4. Блок `lmstudio` уже есть в шаблоне `models/pi/models.json`. Если у вас свой файл — добавьте этот блок
-   внутрь `"providers"`. Ключ `lm-studio` — заглушка, LM Studio его не проверяет.
+4. Сверьте ID моделей на сервере и в шаблоне. Запустите из папки комплекта `node models/pi/connect.mjs lmstudio`. Для сервера с собственным ключом настройте локальную авторизацию.
+
+**oMLX на Mac с Apple silicon.** Включите локальный сервер, проверьте адрес `http://127.0.0.1:8000/v1` и имена моделей. В комплекте Qwen3.5 2B и Qwen2.5 0.5B. Команда `node models/pi/connect.mjs omlx` добавляет настройки. Сами модели скачиваются отдельно по вашему выбору. Установка локального сервера не требует покупки доступа к облаку.
 
 **Честно о качестве.** Локальная модель медленнее и слабее облака. На одной задаче Qwen3.8-27B работала
 16 минут против 33 секунд у облачной DeepSeek V4.1 Flash, провалила 14 скрытых проверок из 49 и при этом
@@ -714,28 +653,11 @@ Windows — `notepad "$env:USERPROFILE\.pi\agent\models.json"` и `notepad "$env
 
 ### Сколько стоит
 
-- **Яндекс, DeepSeek V4.1 Flash:** 300 ₽ за миллион токенов на входе, 500 ₽ — на выходе, 75 ₽ — за кэш.
-- **Cloud.ru:** GLM-5.2 — 173 ₽ и 606 ₽; Kimi K2.6 — 176 ₽ и 726 ₽.
-- **Claude Pro, ChatGPT Plus:** около $20 в месяц.
-- **Локальная модель:** бесплатно.
-
-Для ориентира: учебная задача по коду в тесте 06.10 обошлась в 21 ₽ на Яндексе и 34 ₽ на Cloud.ru,
-карточка товара — в 2–11 ₽. Расход видно в личном кабинете облака. Цены — на 06–07.10.2026,
-перед оплатой сверяйте в кабинете.
+Подписка и API оплачиваются по условиям соответствующего аккаунта. Проверяйте актуальные цены и баланс в кабинете провайдера. У локального сервера нет оплаты за токены облаку. Встроенный «Расход провайдеров» отображает только квоты, переданные провайдерами.
 
 ### Безопасность данных
 
-- Ключ — как пароль: не публикуйте и не вставляйте в чаты. Засветили — удалите в кабинете и выпустите новый.
-- **Персональные данные покупателей** (ФИО, телефоны, адреса) — только в модели, про которые провайдер
-  письменно подтверждает работу в России: **DeepSeek V4.1 Flash у Яндекса** и **Kimi K2.6 у Cloud.ru**.
-  GLM-5.2 у Cloud.ru — партнёрская модель без такого подтверждения: ей — задачи без персональных данных.
-  В Claude и ChatGPT такие данные не отправляйте. С локальной моделью данные остаются на компьютере.
-  С провайдером нужен договор поручения обработки данных — покажите его юристу.
-- Россия не входит в список стран, где официально работают Anthropic и OpenAI. По пути 1 вы работаете
-  через VPN, и компании вправе ограничить такой аккаунт.
-
-Справочно: у MWS GPT (МТС) модель GLM-5.3, ЦОДы в РФ подтверждены письменно. Подключение к bb
-не проверялось, поэтому шагов нет.
+Не публикуйте ключи и не вставляйте их в чат. При утечке отзовите ключ в кабинете и выпустите новый. Перед отправкой клиентских данных проверьте разрешение на их передачу именно выбранному сервису и условия обработки. Не переносите в другой тред секреты и личные данные.
 
 ## Часть 3. Настройка как у Вадима
 
@@ -904,7 +826,7 @@ HTML-страницы (`.html`, `.htm`) открываются свёрстан�
 
 ### 12. Мои плагины из комплекта
 
-В `plugins/` — исходники двенадцати плагинов с `package-lock.json`. Зависимости скачивает npm, собирает
+В `plugins/` — исходники тринадцати плагинов с `package-lock.json`. Зависимости скачивает npm, собирает
 bb. Они не привязаны к конкретному репозиторию. В bb они видны с суффиксом `_vibecom`, ID прежние.
 
 | Папка (ID) | Имя в bb | Версия | macOS | Linux-сервер | Windows |
@@ -914,16 +836,16 @@ bb. Они не привязаны к конкретному репозитор�
 | `folder-links` | Folder links_vibecom | 0.8.0 | ✅ | ⚠️ проверено тестами | ⚠️ проверено тестами; ссылки — `file:///C:/…` |
 | `floating-terminal` | Terminal_vibecom | 0.6.2 | ✅ | ⚠️ | ⚠️ |
 | `files-editor` | Explorer_vibecom | 0.1.6 с правками | ✅ | ⚠️ без `Mac app` | ⚠️ без `Mac app` |
-| `russifier` | Русификатор_vibecom | 0.3.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
+| `russifier` | Русификатор_vibecom | 0.4.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `repo-tag` | Repo tags_vibecom | 0.1.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `pult` | Пульт_vibecom | 0.4.6, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `artifacts` | Важные артефакты_vibecom | 0.1.0, **бета**, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `composer-labels` | Модель и эффорт_vibecom | 0.1.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 | `parakeet-voice` | Parakeet_vibecom | 0.2.0, **bb 0.50+** | ✅ Apple silicon | ⚠️ сборка движка самим, не проверялась | ✗ готового движка нет |
+| `pi-models` | Управление LLM-моделями | 0.2.0, bb 0.51+ | сборка и тесты | не проверялся | не проверялся |
 | `limit-guard` | Сторож лимитов_vibecom | 0.6.0, bb 0.46+ | ✅ | ⚠️ должен работать | ⚠️ не проверялся |
 
-Три просмотрщика нумеруются версией комплекта, у Русификатора, тега, Пульта, Артефактов, «Модели и эффорта», Parakeet и Сторожа лимитов — свои версии; у копий
-чужих плагинов версии продолжают версии их авторов.
+В комплекте 0.9.0 три просмотрщика сохранили версию 0.8.0. Остальные версии указаны в таблице.
 Explorer_vibecom показывает Markdown через сервер Markdown_vibecom — ставьте их вместе.
 
 **Первая установка из папки комплекта.** Откройте терминал **в папке плагина** и выполните:
@@ -974,18 +896,19 @@ bb plugin config files-editor set openDocumentsIn "This panel"
 зависимости, соберёт плагин и сможет обновлять его командой. Ставьте только нужные:
 
 ```text
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/markdown-view
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/office-preview
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/folder-links
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/files-editor
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/floating-terminal
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/russifier
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/repo-tag
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/pult
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/artifacts
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/composer-labels
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/limit-guard
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/parakeet-voice   # движок и модель — bash setup.sh из клона, нужен bb 0.50+
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/markdown-view
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/office-preview
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/folder-links
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/files-editor
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/floating-terminal
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/russifier
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/repo-tag
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/pult
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/artifacts
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/composer-labels
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/limit-guard
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/pi-models
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/parakeet-voice   # движок и модель — bash setup.sh из клона, нужен bb 0.50+
 ```
 
 bb покажет источник и попросит подтвердить. Диапазон `~0.6.0` принимает выпуски 0.6.x: новую совместимую
@@ -1054,12 +977,13 @@ bb покажет источник и попросит подтвердить. �
 #### Русификатор_vibecom — интерфейс bb на русском
 
 Переводит подписи, меню, подсказки и ленту действий агента bb, встроенные плагины, Explorer_vibecom и
-Terminal_vibecom — в приложении и в браузере телефона. Переписку, код, поле ввода, названия чатов, проектов и
-файлов не трогает. Тред в переводе — «чат».
+Terminal_vibecom — в приложении и в браузере телефона. Переписку, код, поле ввода, названия тредов, проектов и
+файлов не трогает. Тред в переводе — «тред», effort — «Усилие», project checkout — «чекаут». Режимы доступа —
+«Полный доступ», «Правки без подтверждения», «Автоподтверждение», «Режим планирования».
 
-По-английски остаётся то, что так видно в документации, интерфейсе провайдера и командах: **effort** и его
-уровни (Low, Medium, High, Extra High, Max, Ultracode) в меню модели и на кнопке у поля ввода, режимы доступа
-(Full Access, Accept Edits, Approve for me, Plan Mode), Fast mode, названия продуктов, моделей и команд.
+По-английски остаётся то, что так видно в документации, интерфейсе провайдера и командах: уровни усилия
+(Low, Medium, High, Extra High, Max, Ultracode) в меню модели и на кнопке у поля ввода, Fast mode, названия
+продуктов, моделей и команд.
 Полный список — раздел «Не переводим» в `plugins/russifier/GLOSSARY.md`.
 
 - **Вернуть английский** везде: **Settings → Plugins → Русификатор_vibecom → «Язык интерфейса» → English** или
@@ -1188,8 +1112,7 @@ Ultra (740 МБ, 25 языков, русский WER 5,6 %); на Mac с Apple s
 - **Бюджеты Gemini (Vertex), Яндекса, Cloud.ru** (включены): недельный лимит в деньгах для тредов агента Pi — $50,
   1 000 ₽, 1 000 ₽; на 80 % предупреждение, на 100 % ходы ждут вашего согласия. Лимит — `bb limit-guard limit yandex 1500`.
   У Gemini при ошибке 429 тред автоматически переходит на следующую модель цепочки (настройка `geminiFallback`).
-  Расход — оценка по ценам из `~/.pi/agent/models.json`. **В шаблоне `models/pi/models.json` комплекта цен нет**, поэтому
-  у Яндекса и Cloud.ru блок покажет «расход не прочитан», пока вы не впишете цены; Vertex в шаблонах нет совсем.
+  Расход — оценка по ценам из `~/.pi/agent/models.json`. У Cloud.ru в шаблоне есть ориентиры в российских рублях за миллион токенов, сверьте их с тарифом. Для Яндекса заполните цены своего тарифа. Vertex в шаблоне нет. У NeuralDeep и MWS недельный бюджет не поддерживается.
   Ненужный бюджет выключите: `bb limit-guard off yandex`.
 - **Kimi Code** (включён, с 0.5.0): квоты подписки Kimi — 5 часов, месяц, у старых тарифов неделя — полосами в карточке, в
   `bb limit-guard status kimi` и в панели bb «Расход провайдеров»; на 85 % и 100 % — уведомление. Ничего не переключает.
@@ -1352,11 +1275,13 @@ bb provider-retry status
 
 ### 17. Полный снимок настроек Вадима на 01.12
 
+Исторический снимок комплекта 0.8.0. Актуальный выбор подключений описан в части 2.
+
 | Группа | Значения |
 |---|---|
 | bb | 0.50.1, приложение на Mac |
 | Плагины | 62 всего: 51 running, 11 disabled |
-| Свои (в bb — `_vibecom`) | все двенадцать из комплекта. Версии у Вадима: `parakeet-voice` 0.2.0, `limit-guard` 0.6.0, `russifier` 0.3.0, `repo-tag` 0.1.0, `artifacts` 0.1.0, `composer-labels` 0.1.0, `floating-terminal` 0.6.2, `files-editor` 0.1.6, `pult` 0.4.6 — как в комплекте; `folder-links` 0.4.0, `markdown-view` и `office-preview` 0.1.0 из рабочей папки — код тот же, в комплекте нумеруются по комплекту, 0.8.0 |
+| Свои (в bb — `_vibecom`) | все двенадцать из комплекта. Версии у Вадима: `parakeet-voice` 0.2.0, `limit-guard` 0.6.0, `russifier` 0.4.0, `repo-tag` 0.1.0, `artifacts` 0.1.0, `composer-labels` 0.1.0, `floating-terminal` 0.6.2, `files-editor` 0.1.6, `pult` 0.4.6 — как в комплекте; `folder-links` 0.4.0, `markdown-view` и `office-preview` 0.1.0 из рабочей папки — код тот же, в комплекте нумеруются по комплекту, 0.8.0 |
 | Свои, не в комплекте | `provider-icons` 0.1.2 — иконка Gemini у провайдера Google Antigravity, самого провайдера в комплекте нет; `image-viewer` и `media-player` 0.1.0 — просмотр картинок и видео в Explorer, ещё в работе; `focus-probe` 0.1.0 — личная диагностика; `seller-workplace` 0.1.1 — рабочее место селлера из другого репозитория |
 | Внешние | `media-viewer` 0.1.0 из Git (`dhiyaancnirmal/bb-plugin-media-viewer`); `file-tree` 0.19.4 из Git — выключен; `file-manager` удалён, его заменяет Explorer_vibecom |
 | Настройки плагинов | `floating-terminal`: `fontSize=13`; `files-editor`: `excludedDirectories` по умолчанию, `openDocumentsIn=This panel`; `russifier`: `language=ru`, `collectMissing=true`; `repo-tag`: `tagLength=3`, `compactTagLength=3`; `pult`: `llmTriage=false` (в комплекте этот разбор отключён в коде), `llmModel` по умолчанию; `provider-retry`: `maximumWait=24 hours`; `bb-guide`: всё включено; у `composer-labels`, `artifacts`, `folder-links`, `markdown-view`, `office-preview` настроек нет |
@@ -1433,7 +1358,7 @@ bb provider-retry status
 10. Дочерний тред появился под родителем с заданными моделью и effort.
 11. Enter во время работы агента ставит сообщение в очередь.
 12. С телефона по мобильному интернету видны треды и уходит короткое сообщение.
-13. С Русификатором интерфейс русский, а в меню модели заголовок Reasoning и уровни Low … Max — по-английски;
+13. С Русификатором интерфейс русский: в меню модели заголовок «Усилие», а уровни Low … Max — по-английски;
     у тредов в боковой панели — цветные теги репозиториев; страница «Пульт» открывается из боковой панели;
     в треде кнопка-закладка в заголовке открывает «Важные артефакты».
 
@@ -1469,6 +1394,7 @@ Get-Content -Path "$env:USERPROFILE\.bb\logs\host-daemon-stdio.log" -Tail 40
 - **Mac Вадима, bb 0.45.0, 04–11.10.2026; bb 0.46.0 — 11.10:** настройки и плагины сняты командами `bb settings`,
   `bb plugin list/source/config`, `bb provider models`; 11.10 снимок повторён на 0.46.0 и совпал, кроме
   списка встроенных плагинов (раздел 17).
+- **Комплект 0.9.0, bb 0.52.0, 16.12.** Собраны 13 плагинов. Проверены 15 сочетаний API в отдельных профилях Pi, включая повторную установку. Без платных запросов. Подробнее в [результатах](VALIDATION.md).
 - **Комплект 0.8.0, bb 0.50.1, 01.12 (Сторож лимитов 0.6.0 — сводка провайдеров в карточке, узкая панель «Расход
   провайдеров»):** двенадцать плагинов собраны с нуля, тесты прошли: Сторож лимитов 185/185 (+ `tsc --noEmit`), Explorer
   393/393, остальные — с теми же числами, что в 0.7.0; установка как у bb из Git — все двенадцать. Сторож 0.6.0 работает у
@@ -1546,11 +1472,11 @@ Get-Content -Path "$env:USERPROFILE\.bb\logs\host-daemon-stdio.log" -Tail 40
 - Лицензии: комплект — MIT (`LICENSE`), чужой код и шрифты — `THIRD_PARTY_NOTICES.md`.
 - В ZIP нет аккаунтов, ключей, `auth.json`, `.env`, баз bb, личных путей и клиентских данных.
   Шаблон `models.json` — без ID каталога и ключей.
-- Цены моделей — на 06–07.10.2026; перед оплатой сверяйте в кабинете облака.
+- Цены Cloud.ru и NeuralDeep в шаблоне отражают настройки на 16.12.2026. Сверяйте их с тарифом в кабинете облака.
 
 Компоненты комплекта — снимок, а не автообновление. После обновления bb пройдите раздел 19.
 Справка по командам: `bb guide commands settings`, `bb guide commands plugin`,
 `bb guide commands thread`, `bb guide terminals`, `bb guide machines`.
 
-[yandex-ai-studio]: https://aistudio.yandex.ru
-[cloud-ru]: https://cloud.ru
+[yandex-ai-studio]: https://yandex.cloud/ru/services/ai-studio
+[cloud-ru]: https://cloud.ru/partners/referral/form?referralCode=761019344822

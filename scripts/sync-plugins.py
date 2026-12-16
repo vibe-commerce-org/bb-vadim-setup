@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "scripts" / "plugins-source-commit.txt"
 OWN = ("markdown-view", "office-preview", "folder-links")
-NEW_OWN = ("russifier", "pult", "repo-tag", "artifacts", "composer-labels", "parakeet-voice", "limit-guard")
+NEW_OWN = ("russifier", "pult", "repo-tag", "artifacts", "composer-labels", "parakeet-voice", "limit-guard", "pi-models")
 PLUGINS = OWN + ("files-editor", "floating-terminal") + NEW_OWN
 KIT_ADDED = {"LICENSE", "package-lock.json"}
 EXCLUDED_TOP = {"README.md", "CHANGELOG.md", "PLUGIN_OVERVIEW.md", ".gitignore"}

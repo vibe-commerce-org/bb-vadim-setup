@@ -4,10 +4,10 @@ import { Engine } from "../lib/engine.ts";
 import { translateCount } from "../lib/nouns.ts";
 
 const engine = new Engine({
-  "New thread": "Новый чат",
+  "New thread": "Новый тред",
   Archive: "В архив",
   "Toggle sidebar": "Показать или скрыть боковую панель",
-  "Search threads": "Поиск чатов",
+  "Search threads": "Поиск тредов",
   Settings: "Настройки",
   "Explored {0}": "Изучено: {0}",
   "Ran {0}": "Выполнено: {0}",
@@ -24,8 +24,8 @@ const engine = new Engine({
 });
 
 test("exact match keeps the surrounding spaces", () => {
-  assert.equal(engine.translate("New thread"), "Новый чат");
-  assert.equal(engine.translate("  New thread "), "  Новый чат ");
+  assert.equal(engine.translate("New thread"), "Новый тред");
+  assert.equal(engine.translate("  New thread "), "  Новый тред ");
 });
 
 test("letter case, apostrophes and ellipsis are normalised", () => {
@@ -44,9 +44,9 @@ test("templates with the Russian plural", () => {
 
 test("counted nouns bb pluralises itself", () => {
   assert.equal(translateCount("1 file"), "1 файл");
-  assert.equal(translateCount("2 threads"), "2 чата");
-  assert.equal(translateCount("5 threads"), "5 чатов");
-  assert.equal(translateCount("21 threads"), "21 чат");
+  assert.equal(translateCount("2 threads"), "2 треда");
+  assert.equal(translateCount("5 threads"), "5 тредов");
+  assert.equal(translateCount("21 threads"), "21 тред");
   assert.equal(translateCount("193 files"), "193 файла");
   assert.equal(translateCount("1.5 files"), "1,5 файла");
   assert.equal(translateCount("1,234 files"), "1 234 файла");
@@ -64,7 +64,7 @@ test("activity summaries glued from pieces", () => {
 });
 
 test("shortcut hints stay as they are", () => {
-  assert.equal(engine.translate("Search threads (⌘ K)"), "Поиск чатов (⌘ K)");
+  assert.equal(engine.translate("Search threads (⌘ K)"), "Поиск тредов (⌘ K)");
   assert.equal(engine.translate("Settings (⌘ ,)"), "Настройки (⌘ ,)");
 });
 
@@ -94,4 +94,10 @@ test("unknown text, Russian text and empty translations give null", () => {
   assert.equal(engine.translate("Уже по-русски"), null);
   assert.equal(engine.translate("Skipped"), null);
   assert.equal(engine.translate("anything goes"), null); // «{0} {1}» is too loose to load
+});
+
+test("a template in a later dictionary wins, as an exact string does", () => {
+  const e = new Engine({ "Expand {0} threads": "Первый: {0}" }, { "Expand {0} threads": "Второй: {0}" });
+  assert.equal(e.translate("Expand Clients threads"), "Второй: Clients");
+  assert.equal(e.patternCount, 1);
 });

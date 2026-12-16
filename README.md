@@ -1,7 +1,7 @@
 # BB как у Вадима — комплект настройки
 
-Last Updated: 2026-12-01
-Версия: 0.8.0 · Лицензия: [MIT](LICENSE) для собственных материалов ·
+Last Updated: 2026-12-16
+Версия: 0.9.1 · Лицензия: [MIT](LICENSE) для собственных материалов ·
 Сторонние части: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 Инструкция и комплект, чтобы установить [bb](https://github.com/get-bb/bb) и настроить
@@ -15,7 +15,9 @@ Last Updated: 2026-12-01
 Это единственный источник комплекта: из него собираются архив `08-BB-VADIM-KIT.zip`,
 инструкция `08-BB-VADIM-SETUP.md` и файл для агента `08-BB-AGENT-SETUP.md`.
 
-**Проверено на macOS, bb 0.50.1:** сборка двенадцати плагинов с нуля и их тесты, установка
+**Модели нейронок как у Вадима.** Выберите [вход по аккаунту, API или локальный сервер](models/pi/README.md). Для каждого из четырёх API нужны Управление LLM-моделями (bb 0.51+), Сторож лимитов и проверка встроенного Расхода провайдеров. Все 13 плагинов проверены сборкой на bb 0.52.0.
+
+**Предыдущая версия 0.8.0 на macOS, bb 0.50.1.** сборка двенадцати плагинов с нуля и их тесты, установка
 так, как это делает bb при установке из Git, тот же код плагинов работает у автора. На bb 0.48
 проверена только сборка и тесты против его SDK, живой bb 0.48 не запускался.
 Установка из публичного Git проверяется после публикации; Windows проверял автор
@@ -29,8 +31,8 @@ Last Updated: 2026-12-01
 | [PHONE.md](PHONE.md) | Как пользоваться bb с телефона: подключение, голос, документы, терминал |
 | [AGENT-TASK.md](AGENT-TASK.md) | Готовое задание кодинговому агенту: настроить bb по комплекту |
 | [theme/](theme/README.md) | Тема `atom-one_vibecom` (One Dark / One Light) |
-| [plugins/](plugins/README.md) | Исходники плагинов Markdown_vibecom, Office_vibecom, Folder links_vibecom, Explorer_vibecom, Terminal_vibecom, Русификатор_vibecom, Repo tags_vibecom, Модель и эффорт_vibecom, Пульт_vibecom, Важные артефакты_vibecom (бета), Parakeet_vibecom (голос без облака), Сторож лимитов_vibecom |
-| [models/pi/](models/pi/README.md) | Шаблоны агента Pi для моделей Яндекса, Cloud.ru и LM Studio, без ключей |
+| [plugins/](plugins/README.md) | Исходники плагинов Markdown_vibecom, Office_vibecom, Folder links_vibecom, Explorer_vibecom, Terminal_vibecom, Русификатор_vibecom, Repo tags_vibecom, Модель и эффорт_vibecom, Пульт_vibecom, Важные артефакты_vibecom (бета), Parakeet_vibecom (голос без облака), Сторож лимитов_vibecom, Управление LLM-моделями |
+| [models/pi/](models/pi/README.md) | Подключение NeuralDeep, Яндекс Cloud с Алисой, MWS, Cloud.ru, LM Studio и oMLX, без ключей |
 | [instructions/](instructions/README.md) | Универсальный шаблон `AGENTS.md` для агентов в bb |
 | [examples/](examples/README.md) | Искусственный `demo.md` для проверки |
 | [VALIDATION.md](VALIDATION.md) | Что проверено и что нет |
@@ -53,18 +55,19 @@ Last Updated: 2026-12-01
 и потом обновляет командой; ставьте только нужные:
 
 ```sh
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/markdown-view
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/office-preview
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/folder-links
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/files-editor
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/floating-terminal
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/russifier
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/repo-tag
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/pult
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/artifacts
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/composer-labels
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/limit-guard
-bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.8.0" --subdirectory plugins/parakeet-voice   # движок и модель — bash setup.sh из клона, нужен bb 0.50+
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/markdown-view
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/office-preview
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/folder-links
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/files-editor
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/floating-terminal
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/russifier
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/repo-tag
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/pult
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/artifacts
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/composer-labels
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/limit-guard
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/pi-models
+bb plugin install "git:https://github.com/vibe-commerce-org/bb-vadim-setup.git@semver:~0.9.0" --subdirectory plugins/parakeet-voice   # движок и модель — bash setup.sh из клона, нужен bb 0.50+
 bb plugin list
 ```
 
@@ -88,10 +91,10 @@ Explorer_vibecom показывает `.md` через Markdown_vibecom — ст
 
 Выпуски 0.7.x будут совместимы между собой; опубликованные теги не передвигаются.
 Диапазоны `~0.2.0`…`~0.6.0` выпуски 0.7.x не принимают: переустановите плагин
-(`bb plugin remove ИМЯ`, затем установка с `@semver:~0.8.0`). Тема с 0.2.0 называется
+(`bb plugin remove ИМЯ`, затем установка с `@semver:~0.9.0`). Тема с 0.2.0 называется
 `atom-one_vibecom`. ИМЯ — id из `bb plugin list`: `markdown-view`, `office-preview`,
 `folder-links`, `files-editor`, `floating-terminal`, `russifier`, `repo-tag`, `composer-labels`, `pult`,
-`artifacts`, `limit-guard`, `parakeet-voice`.
+`artifacts`, `limit-guard`, `pi-models`, `parakeet-voice`.
 `bb plugin remove` удаляет настройки, секреты, расписания и базу плагина (настройки есть у Explorer_vibecom,
 Terminal_vibecom, Русификатора и тега репозитория; база — у Пульта и Артефактов);
 папка комплекта остаётся на диске.
@@ -117,6 +120,8 @@ Terminal_vibecom, Русификатора и тега репозитория; �
 - Плагины bb — код с полным доверием. Перед установкой прочитайте источник.
 
 ## Каталог для сайта
+
+Снимки панелей расхода и лимитов, а также выбора моделей Pi в каталоге сняты с демонстрационными данными. Для API `href` хранит ссылку подключения, `ref` отмечает реферальную ссылку, `requires` задаёт обязательные инструменты. `recommends` у аккаунтов оставляет выбор пользователю.
 
 `catalog.json` (схема 1) читает страница выбора на сайте: разделы, пункты, наборы и промпты установки. У пункта
 есть необязательное поле `screens` — снимки интерфейса, массив объектов `{ "file", "alt", "caption", "demo" }`:

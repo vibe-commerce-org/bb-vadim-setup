@@ -107,12 +107,14 @@ test("names in pickers, the sidebar, git rows, the «/» menu and queued message
   assert.equal(text("[data-queued-message-row] [title]"), "Continue");
   assert.equal(text("[data-queued-message-row] > span"), "Повторить");
   assert.equal(doc.querySelector("[data-bb-plugin=navigation] a")!.getAttribute("aria-label"), "Главная");
-  assert.equal(text("[data-bb-plugin=navigation] span"), "Новый чат");
+  assert.equal(text("[data-bb-plugin=navigation] span"), "Новый тред");
   assert.equal(text(".tabular-nums"), "21% занято79% осталось");
 });
 
 test("token amounts inside templates and child-thread toggles", () => {
   assert.equal(engine.translate("Compact 210k tokens before sending"), "Сжать историю (210 тыс. токенов) перед отправкой");
   assert.equal(engine.translate("Keep all 1.2m tokens of history"), "Оставить всю историю (1,2 млн токенов)");
-  assert.equal(engine.translate("Collapse 3 child threads"), "Свернуть дочерние чаты: 3");
+  assert.equal(engine.translate("Collapse 3 child threads"), "Свернуть дочерние треды: 3");
+  assert.equal(engine.translate("Expand 📦 Clients threads"), "Развернуть треды: 📦 Clients");
+  assert.equal(engine.translate("New thread in 📦 Clients section"), "Новый тред в разделе «📦 Clients»");
 });
