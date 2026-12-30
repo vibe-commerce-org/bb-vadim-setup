@@ -63,7 +63,7 @@ bb и хотя бы один агент уже должны работать. В
    удалённого плагина пропадут. Если плагин уже стоит из этой же папки комплекта (прошлый ZIP), не
    переустанавливай, а пересобери: `npm ci` (для `files-editor` и `floating-terminal` — `npm ci --ignore-scripts`),
    `bb plugin build .`, `bb plugin reload <id>` (ID — имя папки, не имя с `_vibecom`); сверь версию
-   в `bb plugin list` (`floating-terminal@0.6.2`, `files-editor@0.1.6`, `russifier@0.4.1`, `pult@0.4.6`,
+   в `bb plugin list` (`floating-terminal@0.6.2`, `files-editor@0.1.6`, `russifier@0.8.0`, `pult@0.4.6`,
    `repo-tag@0.1.0`, `artifacts@0.1.0`, `composer-labels@0.1.0`, `limit-guard@0.6.0`, `pi-models@0.2.0`, `parakeet-voice@0.2.0`, три просмотрщика — `@0.8.0`). Explorer_vibecom показывает
    Markdown через сервер Markdown_vibecom: без `markdown-view` его не ставь. Lockfile и версии не меняй. `files-editor` ставь npm 11 или новее: npm 10 (идёт с Node 22) падает на
    `Missing: pdfjs-dist@… from lock file`. Если `npm --version` ниже 11 — возьми npm из bb: bb из npm (сервер) —
@@ -109,7 +109,7 @@ Id — как в `catalog.json` и на странице выбора. Пунк�
 |---|---|
 | `theme` | шаг 6 |
 | `markdown-view`, `office-preview`, `folder-links`, `floating-terminal`, `files-editor` | шаг 5 для папки с этим именем и настройки плагина из «Общих настроек»; `files-editor` требует `markdown-view` |
-| `russifier` | шаг 5 для `plugins/russifier`; интерфейс сразу становится русским: треды, «Усилие», режимы доступа; уровни усилия (Low … Max) остаются по-английски. Скажи, как вернуть английский: `bb plugin config russifier set language en` |
+| `russifier` | шаг 5 для `plugins/russifier`; интерфейс сразу становится русским: треды, «Усилие размышлений», режимы доступа; уровни усилия (Low … Ultra) и термины Git (Fork, Diff, Merge, Pull request, Worktree) остаются по-английски. Скажи, как вернуть английский: `bb plugin config russifier set language en` |
 | `repo-tag` | шаг 5 для `plugins/repo-tag`; настройки по умолчанию (3 символа) |
 | `pult` | шаг 5 для `plugins/pult`; открывается на вкладке «Лента» (все треды одной таблицей); маркер «⏸ Ход за тобой» в ответах агентов даёт пункт `rules` — не выбран, скажи, что Пульт будет распознавать ход только по тексту |
 | `artifacts` | шаг 5 для `plugins/artifacts`; это бета — перескажи пользователю «что пока не работает» из `plugins/artifacts/README.md` |

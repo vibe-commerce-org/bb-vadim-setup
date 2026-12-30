@@ -9,15 +9,6 @@
 //   in a loop, so even its placeholder is translated with CSS (see dom.ts);
 // - [role="tree"] lists file and folder names (Explorer, bb's file panels);
 // - code, terminals, editors and inputs hold the user's data as is.
-// Effort levels stay in English (the user, 2026-10-21 and 2026-12-16: the word
-// itself is «Усилие», the levels Low … Max, Ultracode are not translated).
-// Low / Medium / High are also task priorities, which stay Russian, so the
-// places that show effort levels are protected instead (bb 0.46.1 DOM):
-// - the «Reasoning» radio group of the model menu (a protected element keeps
-//   its own aria-label, so it stays «Reasoning»; «Усилие» is matched too in
-//   case bb renders the group inside an already translated branch);
-// - the level next to the model in the composer button: its wrapper's
-//   title reads «Claude Code: Opus 5.5 · High reasoning».
 // Git branch names stay as they are (author, 2026-11-22): «main» is not
 // «основная область», «local» is not «локально». Places in bb 0.50.1 DOM:
 // - the branch chip under the composer of a thread;
@@ -65,9 +56,6 @@ export const PROTECTED_SELECTOR = [
   "[data-plan-step-status]",
   '[role="tree"]',
   '[role="treeitem"]',
-  '[role="radiogroup"][aria-label="Reasoning"]',
-  '[role="radiogroup"][aria-label="Усилие"]',
-  '[title*=" reasoning"] > [data-promptbox-hide-compact]',
   "[data-promptbox-hide-branch-compact] > span",
   '[role="combobox"] [data-promptbox-hide-compact] + span',
   '[data-branch-picker-row]:not([data-value^="intent:"]):not([data-value="use-query"])',

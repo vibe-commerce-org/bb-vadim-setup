@@ -1,8 +1,8 @@
 {
   "format": 3,
-  "created": "2026-12-17",
+  "created": "2026-12-30",
   "name": "bb-vadim-kit",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "license": "MIT",
   "checked_environment": [
     {
@@ -134,10 +134,10 @@
     {
       "id": "russifier",
       "name": "Русификатор_vibecom",
-      "version": "0.4.1",
+      "version": "0.8.0",
       "path": "plugins/russifier",
       "pinned_sdk": "0.6.37",
-      "tests": 27,
+      "tests": 32,
       "requires_bb": "0.46"
     },
     {
@@ -234,18 +234,18 @@
   "files": [
     {
       "path": "AGENT-TASK.md",
-      "bytes": 32570,
-      "sha256": "f211b489e452c8af25a0083616906bb66ea142882f62dc64cbfffeb4a03fb56d"
+      "bytes": 32661,
+      "sha256": "148d1201bffa3d71c47bb5ef2c5d81666a1b67b7b4e583fdb2f7224c239b81f4"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 41756,
-      "sha256": "c96d852f080a9e8daa5810f99348cfcded2f2cbdc5841c822089801fc08c8e6b"
+      "bytes": 42686,
+      "sha256": "085af991b3cc2d34596abe524da40653fa86e3d161cb5d1d6b777d7a593f529e"
     },
     {
       "path": "GUIDE.md",
-      "bytes": 145804,
-      "sha256": "2a2d887d5283f116447661dd55b07c6418800499b997b9e0dd6ecada4f1428e3"
+      "bytes": 146325,
+      "sha256": "4f510e1d2cace0a1c4039b7764421fa5fd87733edf90be9468f3fb1b112b2ea6"
     },
     {
       "path": "LICENSE",
@@ -260,7 +260,7 @@
     {
       "path": "README.md",
       "bytes": 14940,
-      "sha256": "5194a37f7bd88d057773332d553fd8ffe766e9df96b906d0ef096f22e6e933ca"
+      "sha256": "400cec5555d252ce9f573fd87864fa5cf36f8d2267b7faa9e270afc0e6b99859"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -269,18 +269,18 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 56452,
-      "sha256": "6d628ccd7c20bf545cf7ccc4da56fbf20dee96a1271e9e2bc44ecd732ae24352"
+      "bytes": 58725,
+      "sha256": "ddc21445669ef8668c5f2aa16542cbf59d1a9e809c121f75de560d28d6a69fe8"
     },
     {
       "path": "VERSION",
       "bytes": 6,
-      "sha256": "f34248c2449a022d41c918d1e995ad85859a1e9f0e6f89d0af23ae4a55519f71"
+      "sha256": "38ecaa1e4c36c6691944c83df7671fca8b86f5cbf2d4e22c0012aa52df14b149"
     },
     {
       "path": "catalog.json",
-      "bytes": 40673,
-      "sha256": "0fd837369b1445ebed7bb7df9b6137f3622b1353a069deaeb28da8b43914c7d7"
+      "bytes": 40716,
+      "sha256": "5aad8e02031def7d75781e8f5883a4613ae7125665a0d0eaf269a879003b5beb"
     },
     {
       "path": "examples/README.md",
@@ -324,8 +324,8 @@
     },
     {
       "path": "plugins/README.md",
-      "bytes": 5322,
-      "sha256": "2f7d811905ffc7dcec52440f9bbb17831262e56667be8570f7b58c4664f48e43"
+      "bytes": 5365,
+      "sha256": "fee4bad01790029f2b96b63c5ca87854d96f604596f398931f9b5bb245b296fd"
     },
     {
       "path": "plugins/artifacts/LICENSE",
@@ -2754,8 +2754,8 @@
     },
     {
       "path": "plugins/russifier/GLOSSARY.md",
-      "bytes": 22119,
-      "sha256": "c1571d8b32edf9f0fc8d6b7c345cb889a0b478c308e2842c30991d6a473d9cf4"
+      "bytes": 23955,
+      "sha256": "dc0bc344cba580946e866c1d549e283ea3960f280309703acd1f02469bfc9e69"
     },
     {
       "path": "plugins/russifier/LICENSE",
@@ -2764,8 +2764,8 @@
     },
     {
       "path": "plugins/russifier/README.md",
-      "bytes": 3271,
-      "sha256": "a7f59b6fa9505f6f58b29af2c6a26466379b56898d542204746598a878063d4e"
+      "bytes": 3461,
+      "sha256": "aba1f3acc753f50c76aabbb186cf3b9e2c484c888506bae043a8a400df7cb65c"
     },
     {
       "path": "plugins/russifier/app.tsx",
@@ -2783,34 +2783,39 @@
       "sha256": "57f9c9379f63daf7b061c598a2bd0ca5abe11b1d586e3a88efe664b9cc95c50e"
     },
     {
+      "path": "plugins/russifier/catalog/bb-0.52.1.json",
+      "bytes": 1607115,
+      "sha256": "e046ce2403346f6b6213aef14fdd1ad48cc138cb48ce2ac8e46ff7bfd78354f5"
+    },
+    {
       "path": "plugins/russifier/catalog/scope.json",
       "bytes": 1276,
       "sha256": "769f22cb92d8f057d589529a1c4f91f5b51833f897323e4f2674a2d7faa9291f"
     },
     {
       "path": "plugins/russifier/dict/builtin.json",
-      "bytes": 122171,
-      "sha256": "58638cfc69716a62d4fa0489e23003226c26587a41cd8b723bc0ff2e288b3e23"
+      "bytes": 129022,
+      "sha256": "2cc1d7de980fbff649fa70293e971576241572561f46369494ad59a83f2be874"
     },
     {
       "path": "plugins/russifier/dict/core.json",
-      "bytes": 292931,
-      "sha256": "f6783782e66c83336a0f5f525b711cfcb3d7cadbd9ed98873603b24b3ea217cb"
+      "bytes": 326140,
+      "sha256": "1aca2632744a8ffd6aab68a54d800df7381e962303f871ca5852a1e442450b94"
     },
     {
       "path": "plugins/russifier/dict/extra.json",
-      "bytes": 5235,
-      "sha256": "492c6185f3c24cd15c6a5b020c7faf2e24e5a26f0e4b427c3a130601ab11b124"
+      "bytes": 25192,
+      "sha256": "9ebff64c208ed8fd13915030fdc6a668678a8970398bd8a5992cc4c1a91943a5"
     },
     {
       "path": "plugins/russifier/dict/skip.json",
-      "bytes": 57531,
-      "sha256": "1ddbcd72ccbfdab080fd08cce908b80c8430b6e2e56a98b72164e2387f6e178d"
+      "bytes": 74179,
+      "sha256": "2e93723e25482cd85984184594b3180f81704d6e84a9628585ea11317bf23134"
     },
     {
       "path": "plugins/russifier/dict/vibecom.json",
-      "bytes": 27702,
-      "sha256": "9f909e232b3e1cf42c3bb938590d1022a42e5f029cc770c0be9c10bca8f778fe"
+      "bytes": 27681,
+      "sha256": "88e064cac4d891be4c10bb7f0a1941baa9681a3076eccf9146192f0ced16d188"
     },
     {
       "path": "plugins/russifier/lib/controller.ts",
@@ -2819,13 +2824,18 @@
     },
     {
       "path": "plugins/russifier/lib/dictionary.ts",
-      "bytes": 455,
-      "sha256": "a7f198eb2454e86c4d386820f10218b336a66a80a31060c4690909d8569c0803"
+      "bytes": 517,
+      "sha256": "88b1be1badbbfab37c4ff93b581d429de367e858918ef03381385d9a75ded939"
     },
     {
       "path": "plugins/russifier/lib/dom.ts",
-      "bytes": 14081,
-      "sha256": "1353180e83318ad365e4780d0db4a0cb29554bf75618d3acf5e6ecc4b5f8d47c"
+      "bytes": 14374,
+      "sha256": "e284a3f4fd51c29f8aee9f3d1506598f40fa9b5026577e52e640e51ec22f9e21"
+    },
+    {
+      "path": "plugins/russifier/lib/effort.ts",
+      "bytes": 2931,
+      "sha256": "355467691c142ee95b9a9a1ad31a04431a9ae5cd351c9af5dc09a203f18b30de"
     },
     {
       "path": "plugins/russifier/lib/engine.ts",
@@ -2844,23 +2854,23 @@
     },
     {
       "path": "plugins/russifier/lib/nouns.ts",
-      "bytes": 7952,
-      "sha256": "1a8ddfb1346cc0a874c53ff37f662f4ba4f3d8f7766b8432ad8881023334c516"
+      "bytes": 7856,
+      "sha256": "55ce8f51ef9d5d680b1944d9008139e171457fba5c7047e6af971261bdc9ab7e"
     },
     {
       "path": "plugins/russifier/lib/protect.ts",
-      "bytes": 6804,
-      "sha256": "2e818e6373c1dcb043d1e50ead52df6c46b8d2776c38ce1b1e9c5c0644ccdf1a"
+      "bytes": 5960,
+      "sha256": "89e4c47eb0786835469900a63b27226152d57e5cf0f1898ec12a9e6b4ed1d387"
     },
     {
       "path": "plugins/russifier/package-lock.json",
       "bytes": 25606,
-      "sha256": "2e90e996e766d45e96852071c5db721961b81fe87e041f23706ccee3e3959ebb"
+      "sha256": "e04b7fe608666f74b64207a6ffdfc2e0770068318679047b7ab287bc34bf1529"
     },
     {
       "path": "plugins/russifier/package.json",
       "bytes": 1305,
-      "sha256": "9f7a7a695fae1b276204752310dfb248ad77c6da076ce563827ca5d37a9a0353"
+      "sha256": "51f60862868164cde5ce59f44853e9ea6136f1ffca81df83241cf437c749a1bf"
     },
     {
       "path": "plugins/russifier/rpc.ts",
@@ -2869,8 +2879,8 @@
     },
     {
       "path": "plugins/russifier/scripts/check-dict.mjs",
-      "bytes": 4268,
-      "sha256": "9a8f607424b10a68814ea19591680d72e891e066a2b09d97289779f3e83690a5"
+      "bytes": 4516,
+      "sha256": "1673debf7654fcdab9675c0554df2128eb5b3e5d69117d2fce5002c1fb391528"
     },
     {
       "path": "plugins/russifier/scripts/coverage.mjs",
@@ -2894,8 +2904,8 @@
     },
     {
       "path": "plugins/russifier/skills/russifier/SKILL.md",
-      "bytes": 4454,
-      "sha256": "fbbd49c761c7cd8e1c26811fc1588a5c463bd66bdd97ad2d5013154c906e5a94"
+      "bytes": 4781,
+      "sha256": "631cf8a0f0dc19d4dcafa476284ae4f8340e2a106e40cc37bb660dbaeb988fe4"
     },
     {
       "path": "plugins/russifier/tests/dom.test.ts",
@@ -2904,8 +2914,8 @@
     },
     {
       "path": "plugins/russifier/tests/effort.test.ts",
-      "bytes": 3984,
-      "sha256": "fa2692ff19236b6111cd18e7da8662ab416f665c4df9eb598cb84a697ede06bd"
+      "bytes": 10769,
+      "sha256": "eefb3f87022d86b70643a807980ed843afeec130631ed786eeffe92507c1fd88"
     },
     {
       "path": "plugins/russifier/tests/engine.test.ts",

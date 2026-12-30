@@ -204,7 +204,7 @@
  "That pattern is too slow to run — it backtracks badly on some of these files. Try a simpler one.": "Этот шаблон поиска слишком медленный — на некоторых из этих файлов он работает очень долго. Попробуйте шаблон попроще.",
  "That project no longer exists.": "Этого проекта больше нет.",
  "That tab is no longer open.": "Эта вкладка уже закрыта.",
- "The Files panel: project and worktree pickers over a file tree, tabs, find-in-file, and the open file": "Панель «Файлы»: выбор проекта и отдельной копии над деревом файлов, вкладки, поиск в файле и открытый файл",
+ "The Files panel: project and worktree pickers over a file tree, tabs, find-in-file, and the open file": "Панель «Файлы»: выбор проекта и worktree над деревом файлов, вкладки, поиск в файле и открытый файл",
  "The chat could not take it.": "Не удалось добавить это в тред.",
  "The connection dropped.": "Соединение прервалось.",
  "The file": "Файл",

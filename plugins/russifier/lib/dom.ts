@@ -11,6 +11,7 @@
 //   compact one a CSS variable on the form around it;
 // - the observer drops mutations inside protected zones first (an agent's
 //   streaming reply lives there), batches the rest and keeps to a time budget.
+import { isEffortLevel } from "./effort.ts";
 import { formatTokenAmount, type Engine } from "./engine.ts";
 import { ATTRIBUTES_ONLY_SELECTOR, PROTECTED_SELECTOR, isForeignPluginRoot, isInsideProtected } from "./protect.ts";
 
@@ -283,12 +284,17 @@ export class DomTranslator {
     return false;
   }
 
+  /** The name of an effort level stays as it is, the rest goes to the dictionaries. */
+  private lookup(value: string, el: Element | null): string | null {
+    return el && isEffortLevel(value, el) ? value : this.engine.translate(value);
+  }
+
   private translateText(node: Text): void {
     const value = node.data;
     if (value.length < 2 || value.length > MAX_TEXT || !LATIN.test(value)) return;
     const rec = this.texts.get(node);
     if (rec && rec.tr === value) return;
-    const tr = COMPACT_NUMBER.test(value) && besideTokens(node) ? formatTokenAmount(value) : this.engine.translate(value);
+    const tr = COMPACT_NUMBER.test(value) && besideTokens(node) ? formatTokenAmount(value) : this.lookup(value, node.parentElement);
     if (tr === null) {
       this.hooks.onMissing?.(value);
       return;
@@ -305,7 +311,7 @@ export class DomTranslator {
     let map = this.attrs.get(el);
     const rec = map?.get(name);
     if (rec && rec.tr === value) return;
-    const tr = this.engine.translate(value);
+    const tr = this.lookup(value, el);
     if (tr === null) {
       this.hooks.onMissing?.(value);
       return;

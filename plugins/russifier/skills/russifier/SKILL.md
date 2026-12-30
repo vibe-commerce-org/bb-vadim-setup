@@ -28,7 +28,8 @@ description: "Русификатор_vibecom — русский интерфей
    - Для чисел — ICU plural.
    - Служебное, код и названия — пустой строкой.
 4. `node scripts/merge.mjs "$TMPDIR/todo.ru.json"` — раскладывает перевод по `dict/core.json`, `builtin.json`, `extra.json`.
-5. Добавить подписи из `bb russifier missing` в `dict/extra.json`, если их нет в каталоге.
+5. Подписей ленты агента («Reading file» / «Read file») в каталоге нет: они в `host.js` и `server.js` встроенных плагинов, пары `{pending, completed}`, а ошибки провайдера — в `start-server.js`. Новые добавить в `dict/extra.json`.
+   Добавить подписи из `bb russifier missing` в `dict/extra.json`, если их нет в каталоге.
 6. `node scripts/check-dict.mjs && npm test && npx tsc --noEmit` — должно пройти без ошибок. Предупреждения глоссария исправить.
 7. `bb plugin build . && bb plugin reload russifier`, затем глазами проверить два-три экрана.
 8. Закоммитить файлы плагина по именам, если папка — git-репозиторий. Обновление комплекта затрёт ваши правки словаря: держите их в `dict/extra.json` и переносите заново.
